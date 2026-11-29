@@ -5,7 +5,7 @@ const i18n = {
         "header-title": "포토 드림 트래블", "header-subtitle": "가상 포토 스튜디오 - 클릭 한 번으로 세계 여행!",
         "planner-title": "🧭 스마트 여행 테마 디스커버리", "planner-subtitle": "선호하는 여행 스타일을 선택하여 맞춤형 세계 랜드마크와 사진 일정을 확인하세요.",
         "studio-title": "📸 가상 포토 스튜디오", "studio-selected": "선택된 여행지:", "studio-processing": "배경 제거 중... (AI)",
-        "studio-tip": "* 인물 사진이 선명할수록 배경 제거 결과가 좋습니다",
+        "studio-tip": "* 남은 배경이나 어색한 경계는 '🧽 지우개 붓'과 '✨ 정밀도'로 다듬어 보세요! 살짝 합성 티가 나도 유쾌한 방구석 여행 재미가 살아납니다.",
         "ctrl-size": "📏 크기:", "ctrl-horiz": "↔️ 좌우:", "ctrl-vert": "↕️ 상하:", "ctrl-precision": "✨ 정밀도:",
         "btn-reset-pos": "위치 초기화", "btn-reset": "사진 삭제", "btn-upload": "👤 내 사진 업로드", "btn-save": "💾 사진 저장", "btn-exit": "❌ 스튜디오 종료",
         "btn-close": "닫기", "btn-travel": "여행(사진)", "btn-details": "상세 정보",
@@ -111,7 +111,100 @@ const i18n = {
         "faq-q3": "📱 모바일이나 태블릿에서도 사용 가능한가요?",
         "faq-a3": "네, 모바일 사파리, 크롬, 삼성 인터넷 등 최신 모바일 브라우저를 완벽하게 지원합니다. 스마트폰 카메라를 켜서 셀카를 촬영하거나 앨범의 여행 사진을 바로 불러와 터치 제스처로 크기와 위치를 손쉽게 조절할 수 있습니다.",
         "faq-q4": "💰 모든 기능과 다운로드가 무료인가요?",
-        "faq-a4": "네, 50여 개 전 세계 랜드마크 여행과 AI 배경 제거 스튜디오, 고화질 사진 저장 기능까지 모든 서비스를 회원가입이나 비용 없이 100% 무료로 이용하실 수 있습니다."
+        "faq-a4": "네, 50여 개 전 세계 랜드마크 여행과 AI 배경 제거 스튜디오, 고화질 사진 저장 기능까지 모든 서비스를 회원가입이나 비용 없이 100% 무료로 이용하실 수 있습니다.",
+        "hero-brand": "방구석 세계여행 포토스튜디오 · 포토 드림 트래블",
+        "hero-title": "여행 가지 않아도 괜찮아!<br>내 사진 한 장으로 세계 명소 인생샷",
+        "hero-subtitle": "집에서 찍은 사진으로 파리, 스위스, 뉴욕, 도쿄까지! 살짝 합성 티가 나도 유쾌한 방구석 여행 인증샷의 재미를 바로 만들어 보세요.",
+        "hero-cta-primary": "지금 바로 내 사진 합성하기",
+        "hero-cta-sample": "✨ 샘플 사진으로 바로 체험",
+        "hero-trust": "브라우저 로컬 AI 정밀 누끼 · 살짝 티 나도 유쾌한 합성 재미 · 서버 저장 없이 100% 무료",
+        "btn-recommend-friend": "💌 친구에게 사이트 추천",
+        "btn-copy-invite": "🔗 초대 링크 복사하기",
+        "btn-sample-model": "✨ AI 모델 샘플 사진으로 체험하기",
+        "btn-share-sns": "📤 SNS에 결과물 공유",
+        "sc-tab-paris": "파리에서 인생샷",
+        "sc-tab-swiss": "스위스에서 인생샷",
+        "sc-tab-newyork": "뉴욕에서 인생샷",
+        "sc-tab-kyoto": "일본에서 인생샷",
+        "sc-before-label": "BEFORE · 집에서 찍은 평범한 내 사진",
+        "sc-after-paris": "AFTER · 파리 에펠탑 앞에서",
+        "sc-after-swiss": "AFTER · 스위스 알프스 설산에서",
+        "sc-after-newyork": "AFTER · 뉴욕 타임스퀘어 거리에서",
+        "sc-after-kyoto": "AFTER · 일본 교토 벚꽃 명소에서",
+        "sc-caption-paris": "집에서 찍은 평범한 사진 한 장으로 파리 에펠탑 앞 감성 인생샷 완성",
+        "sc-caption-swiss": "집 안 셀카가 눈부신 스위스 알프스 설산 여행 기념 사진으로 변신",
+        "sc-caption-newyork": "방 안에서 뉴욕 타임스퀘어 한복판의 시티 라이트 화보를 연출해 보세요",
+        "sc-caption-kyoto": "봄바람 흩날리는 일본 교토 벚꽃 거리 속 감성 여행 스냅을 만들어 보세요",
+        "sc-launch-btn": "이 명소 촬영하기 →",
+        "studio-ratio-label": "📐 SNS 공유용 비율:",
+        "ratio-auto": "원본 비율",
+        "ratio-square": "1:1 인스타 피드",
+        "ratio-reels": "9:16 릴스/쇼츠",
+        "ratio-wide": "16:9 와이드",
+        "studio-url-toggle": "사진 하단에 작은 사이트 주소 표시 (product-bakone.pages.dev)",
+        "steps-title": "딱 3단계로 완성하는 방구석 세계여행 인생샷",
+        "steps-subtitle": "복잡한 편집 프로그램 없이 클릭 몇 번으로 자연스러운 여행 기념 사진을 만들어 보세요.",
+        "step1-title": "원하는 세계 명소 선택",
+        "step1-desc": "파리 에펠탑, 스위스 알프스, 뉴욕 타임스퀘어, 일본 교토 등 50여 개 랜드마크 중 떠나고 싶은 곳을 고르세요.",
+        "step2-title": "내 사진 올리기 · AI 배경제거 & 정밀 보정",
+        "step2-desc": "셀카를 업로드하면 브라우저 로컬 AI가 배경을 지워줍니다. 남거나 지워진 부분은 '✨ 정밀도' 슬라이더와 '🧽 지우개 붓·🖌️ 복원 붓'으로 섬세하게 다듬어 합성 완성도를 높여보세요.",
+        "step3-title": "비율·필터 조정 후 저장 & 공유",
+        "step3-desc": "인스타 1:1 또는 릴스 9:16 비율, 골든 아워 필터와 여행 스탬프를 더해 저장하고 SNS에 바로 공유하세요.",
+        "tech-diff-title": "생성형 AI 이미지와 무엇이 다른가요?",
+        "tech-diff-lead": "포토 드림 트래블은 AI가 가짜 얼굴을 새로 그려내는 서비스가 아닙니다. MediaPipe & TensorFlow.js로 내 실제 모습만 분리해 올리기 때문에 살짝 합성한 듯한 유쾌한 B급 감성 재미까지 그대로 살아납니다.",
+        "tech-d1-title": "1. 내 얼굴과 표정 왜곡 없이 100% 보존",
+        "tech-d1-desc": "생성형 AI처럼 닮았지만 다른 사람처럼 변하지 않습니다. 내 실제 사진 속 표정, 옷차림, 분위기를 그대로 세계 명소 배경 위에 올려 자연스러운 합성을 완성합니다.",
+        "tech-d2-title": "2. 서버 전송 ZERO · 내 브라우저 안에서 즉시 처리",
+        "tech-d2-desc": "내 사진이 외부 서버로 절대 전송되거나 저장되지 않습니다. 모든 인체 세그멘테이션 연산이 내 기기에서 직접 실행되어 개인정보가 안전하게 보호됩니다.",
+        "tech-d3-title": "3. 세밀한 위치·정밀도·색감 톤 매칭",
+        "tech-d3-desc": "단순 자동 결과물에 그치지 않고, 크기·위치 드래그, 경계 정밀도 슬라이더, 골든 아워·빈티지 필터로 배경 조명과 자연스럽게 어우러지도록 직접 다듬을 수 있습니다.",
+        "event-kicker": "TODAY'S LANDMARK EVENT · 오늘의 명소 사진 이벤트",
+        "event-default-title": "오늘의 미션: 파리 에펠탑 앞에서 감성 여행 사진 남기기",
+        "event-default-desc": "오늘의 추천 명소 배경에 내 사진을 합성해 보세요. 골든 아워 필터와 사이트 주소 옵션을 켜고 친구들과 공유해 보세요!",
+        "event-btn-go": "오늘의 명소 촬영하기 →",
+        "popular-title": "인기 명소 사진 갤러리 · 인생샷 베스트 6",
+        "popular-subtitle": "방문자들이 가장 많이 찾는 인기 여행지입니다. 마음에 드는 장소를 눌러 바로 스튜디오를 열어보세요.",
+        "toast-link-copied": "초대 링크가 클립보드에 복사되었습니다! 친구에게 공유해 보세요.",
+        "toast-share-ready": "공유 창이 열렸습니다!",
+        "toast-share-fallback": "사진이 저장되었고 사이트 초대 링크가 복사되었습니다. SNS에 업로드해 보세요!",
+        "recommend-share-text": "여행 가지 않아도 내 사진 한 장으로 파리·스위스·뉴욕 인생샷 완성! 방구석 세계여행 포토스튜디오를 체험해 보세요:",
+        "sns-bar-title": "📤 완성 사진 저장 & 각종 SNS 공유",
+        "sns-bar-hint": "사진을 올리거나 샘플로 합성한 뒤 원하는 SNS 버튼을 눌러 바로 공유하세요.",
+        "btn-save-and-share": "💾 저장 + 공유창",
+        "sns-copy-image": "📋 사진 복사",
+        "sns-mobile-share": "📱 모바일 공유",
+        "sns-instagram": "📸 인스타그램",
+        "sns-tiktok": "🎵 틱톡",
+        "sns-kakao-blog": "💬 카톡/블로그",
+        "sns-x": "𝕏 X(트위터)",
+        "sns-facebook": "📘 페이스북",
+        "sns-threads": "🧵 스레드",
+        "sns-naver": "🟩 네이버 공유",
+        "sns-reddit": "🟠 레딧(Reddit)",
+        "sns-open-modal": "🖼️ 미리보기·전체공유",
+        "landing-sns-title": "📲 내가 만든 세계여행 인생샷, 각종 SNS에 바로 자랑하세요",
+        "landing-sns-desc": "합성 완료 후 사진 복사 또는 저장 버튼으로 인스타그램, 틱톡, 카카오톡, 네이버 블로그, X, 페이스북, 스레드에 손쉽게 올릴 수 있습니다.",
+        "landing-sns-try-sample": "✨ 샘플 사진으로 SNS 공유 체험",
+        "sns-modal-title": "📤 완성된 여행 사진 SNS 공유하기",
+        "sns-modal-subtitle": "아래 합성 사진을 저장하거나 복사한 뒤 원하는 SNS 플랫폼에 바로 올려보세요.",
+        "sns-modal-empty": "아직 합성된 인물 사진이 없습니다. 스튜디오에서 사진을 올리면 여기에 완성 미리보기가 표시됩니다.",
+        "sns-caption-label": "✍️ 추천 해시태그 & 글 문구 (수정 가능):",
+        "sns-copy-caption": "📋 글·해시태그 복사",
+        "toast-image-copied": "완성된 사진이 클립보드에 복사되었습니다! 카톡·블로그·SNS에 Ctrl+V로 바로 붙여넣으세요.",
+        "toast-caption-copied": "추천 문구와 해시태그가 복사되었습니다!",
+        "toast-insta-ready": "사진 저장 및 문구 복사 완료! 인스타그램 앱에서 방금 저장한 사진을 선택해 올려보세요.",
+        "toast-tiktok-ready": "사진 저장 및 문구 복사 완료! 틱톡(TikTok) 앱이나 업로드 화면에서 방금 저장한 사진을 올려보세요.",
+        "toast-kakao-ready": "사진이 클립보드에 복사(및 저장)되었습니다! 카카오톡·네이버 블로그에 바로 붙여넣기 하세요.",
+        "toast-external-ready": "사진도 함께 저장·복사되었습니다! 새로 열린 SNS 창에 사진을 첨부하거나 붙여넣어 보세요.",
+        "toast-need-photo": "먼저 내 사진이나 AI 샘플 사진을 올려 합성해 주세요!",
+        "studio-tool-label": "🖌️ 터치 보정 & 이동 도구:",
+        "tool-move": "✋ 위치 이동",
+        "tool-erase": "🧽 지우개 붓",
+        "tool-restore": "🖌️ 복원 붓",
+        "btn-undo-brush": "↩️ 실행취소",
+        "ctrl-brush-size": "⭕ 붓 크기:",
+        "toast-brush-erase-hint": "지우개 붓 모드입니다. 사진 위 남는 배경 부분을 문질러 지우세요!",
+        "toast-brush-restore-hint": "복원 붓 모드입니다. 지워진 머리카락이나 손 부분을 문질러 복원하세요!"
     },
     en: {
         "nav-home": "Home", "nav-planner": "Travel Planner", "nav-destinations": "Landmarks", "nav-guide": "Travel Guides",
@@ -119,7 +212,7 @@ const i18n = {
         "header-title": "Photo Dream Travel", "header-subtitle": "Virtual Photo Studio - Travel the World in a Click!",
         "planner-title": "🧭 Smart Travel Theme Discovery", "planner-subtitle": "Select your preferred travel style to discover curated world landmarks and photography itineraries.",
         "studio-title": "📸 Virtual Photo Studio", "studio-selected": "Selected Destination:", "studio-processing": "Removing Background... (AI)",
-        "studio-tip": "* Clearer person photos yield better background removal results",
+        "studio-tip": "* Clean up any tricky spots with '🧽 Eraser Brush' & '✨ Precision'! Even a playful cutout vibe adds to the fun of an instant travel snapshot.",
         "ctrl-size": "📏 Size:", "ctrl-horiz": "↔️ Horiz:", "ctrl-vert": "↕️ Vert:", "ctrl-precision": "✨ Precision:",
         "btn-reset-pos": "Reset Pos", "btn-reset": "Clear Photo", "btn-upload": "👤 Upload My Photo", "btn-save": "💾 Save Photo", "btn-exit": "❌ Exit Studio",
         "btn-close": "Close", "btn-travel": "Travel Here", "btn-details": "Details",
@@ -225,7 +318,100 @@ const i18n = {
         "faq-q3": "📱 Can I use this on mobile phones or tablets?",
         "faq-a3": "Yes. Our platform fully supports mobile browsers (iOS Safari, Android Chrome, etc.). You can capture a selfie directly from your device camera or upload photos from your camera roll.",
         "faq-q4": "💰 Are all features and image downloads free?",
-        "faq-a4": "Yes, all 50+ virtual destinations, AI background removal tools, filter presets, and high-resolution photo downloads are 100% free with no registration required."
+        "faq-a4": "Yes, all 50+ virtual destinations, AI background removal tools, filter presets, and high-resolution photo downloads are 100% free with no registration required.",
+        "hero-brand": "Couch-to-World Photo Studio · Photo Dream Travel",
+        "hero-title": "No Flight Needed!<br>Iconic World Landmark Photos From One Selfie",
+        "hero-subtitle": "Turn an everyday photo at home into Paris, the Swiss Alps, New York, or Tokyo! Even with a cheeky cut-and-paste vibe, half the fun is making hilarious, instant landmark snapshots.",
+        "hero-cta-primary": "Create My Travel Photo",
+        "hero-cta-sample": "✨ Try With Sample Photo",
+        "hero-trust": "On-device AI cutout · Fun, cheeky travel edits · Zero uploads & 100% free",
+        "btn-recommend-friend": "💌 Recommend to a Friend",
+        "btn-copy-invite": "🔗 Copy Invite Link",
+        "btn-sample-model": "✨ Try With Sample AI Model Photo",
+        "btn-share-sns": "📤 Share Result to Social",
+        "sc-tab-paris": "Shot in Paris",
+        "sc-tab-swiss": "Shot in Swiss Alps",
+        "sc-tab-newyork": "Shot in New York",
+        "sc-tab-kyoto": "Shot in Kyoto",
+        "sc-before-label": "BEFORE · Everyday Photo at Home",
+        "sc-after-paris": "AFTER · In Front of the Eiffel Tower",
+        "sc-after-swiss": "AFTER · Snowy Swiss Alps Peak",
+        "sc-after-newyork": "AFTER · New York Times Square",
+        "sc-after-kyoto": "AFTER · Kyoto Cherry Blossoms",
+        "sc-caption-paris": "Transform a casual indoor selfie into an Eiffel Tower travel portrait",
+        "sc-caption-swiss": "Place your real portrait directly onto breathtaking Swiss Alpine scenery",
+        "sc-caption-newyork": "Step right into glowing New York Times Square from your living room",
+        "sc-caption-kyoto": "Blend into blooming spring cherry blossoms in historic Kyoto, Japan",
+        "sc-launch-btn": "Shoot This Landmark →",
+        "studio-ratio-label": "📐 Social Share Aspect Ratio:",
+        "ratio-auto": "Original",
+        "ratio-square": "1:1 Instagram",
+        "ratio-reels": "9:16 Reels / Shorts",
+        "ratio-wide": "16:9 Wide",
+        "studio-url-toggle": "Show small site URL at bottom (product-bakone.pages.dev)",
+        "steps-title": "Travel the World in 3 Simple Steps",
+        "steps-subtitle": "No complicated editing tools—create realistic landmark travel keepsakes in seconds.",
+        "step1-title": "Pick Any World Landmark",
+        "step1-desc": "Choose from 50+ iconic destinations including Paris, the Swiss Alps, New York, and Kyoto.",
+        "step2-title": "Upload Photo · Auto Cutout & Precision Brush",
+        "step2-desc": "Upload a selfie and on-device AI removes the background instantly. Refine tricky edges or held items using the '✨ Precision' slider, '🧽 Erase Brush', and '🖌️ Restore Brush' for a clean composite.",
+        "step3-title": "Pick Ratio, Filter & Share",
+        "step3-desc": "Select 1:1 or 9:16 social framing, match lighting with tone filters, save, and share right away.",
+        "tech-diff-title": "How Is This Different From Generative AI?",
+        "tech-diff-lead": "Unlike generative AI that invents a synthetic face, Photo Dream Travel cuts out your real portrait via MediaPipe & TensorFlow.js—preserving your genuine expression and even the playful charm of a fun travel composite.",
+        "tech-d1-title": "1. Your Real Face, Zero AI Distortion",
+        "tech-d1-desc": "Generative AI often alters facial features into someone else. We isolate your exact silhouette so your real expression and outfit stay 100% authentic.",
+        "tech-d2-title": "2. Zero Uploads · Private On-Device Processing",
+        "tech-d2-desc": "Your photos never leave your device or touch a cloud server. All segmentation runs inside local browser memory for complete privacy.",
+        "tech-d3-title": "3. Precision Controls & Color Harmonizing",
+        "tech-d3-desc": "Fine-tune scale, position, edge precision threshold, and Golden Hour or Vintage filters so your portrait blends naturally with the scene.",
+        "event-kicker": "TODAY'S LANDMARK EVENT · Daily Photo Challenge",
+        "event-default-title": "Today's Challenge: Capture Your Shot at the Eiffel Tower, Paris",
+        "event-default-desc": "Try today's featured destination backdrop! Turn on the Golden Hour filter and site URL tag to share with friends.",
+        "event-btn-go": "Shoot Today's Landmark →",
+        "popular-title": "Popular Landmark Gallery · Top 6 Shots",
+        "popular-subtitle": "Our most-visited backdrops worldwide. Click any destination card to open the studio immediately.",
+        "toast-link-copied": "Invite link copied to clipboard! Share it with friends.",
+        "toast-share-ready": "Share sheet opened!",
+        "toast-share-fallback": "Photo saved & invite link copied — ready to post on social media!",
+        "recommend-share-text": "Turn a home selfie into a Paris, Swiss Alps, or New York travel photo in your browser — 100% free & private:",
+        "sns-bar-title": "📤 Save & Share to Social Media",
+        "sns-bar-hint": "Upload a photo or try the sample, then post directly to your favorite social apps.",
+        "btn-save-and-share": "💾 Save + Share",
+        "sns-copy-image": "📋 Copy Image",
+        "sns-mobile-share": "📱 Mobile Share",
+        "sns-instagram": "📸 Instagram",
+        "sns-tiktok": "🎵 TikTok",
+        "sns-kakao-blog": "💬 Chat / Blog",
+        "sns-x": "𝕏 X (Twitter)",
+        "sns-facebook": "📘 Facebook",
+        "sns-threads": "🧵 Threads",
+        "sns-naver": "🟩 Naver Share",
+        "sns-reddit": "🟠 Reddit",
+        "sns-open-modal": "🖼️ Preview & All SNS",
+        "landing-sns-title": "📲 Share Your Travel Composite Across All Social Media",
+        "landing-sns-desc": "Save high-res images or copy straight to clipboard for Instagram, TikTok, X, Facebook, Threads, Reddit, and blogs.",
+        "landing-sns-try-sample": "✨ Try Sample & Share Now",
+        "sns-modal-title": "📤 Share Your Travel Photo to SNS",
+        "sns-modal-subtitle": "Download or copy your composite photo below, then post directly to any social platform.",
+        "sns-modal-empty": "No portrait uploaded yet. Upload your photo or load the sample in the studio to preview here.",
+        "sns-caption-label": "✍️ Suggested Caption & Hashtags (Editable):",
+        "sns-copy-caption": "📋 Copy Caption & Hashtags",
+        "toast-image-copied": "Composite image copied! Paste (Ctrl+V) directly into chats, blogs, or social posts.",
+        "toast-caption-copied": "Caption & hashtags copied!",
+        "toast-insta-ready": "Photo saved & caption copied! Select the saved photo in Instagram to post.",
+        "toast-tiktok-ready": "Photo saved & caption copied! Upload your saved photo in TikTok to post.",
+        "toast-kakao-ready": "Image copied & saved! Paste it directly into your chat app or blog editor.",
+        "toast-external-ready": "Photo saved & copied too — attach or paste it in the social composer tab!",
+        "toast-need-photo": "Please upload a photo or try the sample model first!",
+        "studio-tool-label": "🖌️ Move & Touch-Up Brush:",
+        "tool-move": "✋ Move / Drag",
+        "tool-erase": "🧽 Eraser Brush",
+        "tool-restore": "🖌️ Restore Brush",
+        "btn-undo-brush": "↩️ Undo",
+        "ctrl-brush-size": "⭕ Brush Size:",
+        "toast-brush-erase-hint": "Eraser Brush active — paint over any leftover background to erase it!",
+        "toast-brush-restore-hint": "Restore Brush active — paint over missing hair or hands to bring them back!"
     },
     ja: {
         "nav-home": "ホーム", "nav-planner": "旅行プランナー", "nav-destinations": "名所図鑑", "nav-guide": "旅行ガイド",
@@ -233,7 +419,7 @@ const i18n = {
         "header-title": "フォト・ドリーム・トラベル", "header-subtitle": "仮想フォトスタジオ - クリック一つで世界旅行！",
         "planner-title": "🧭 スマート旅行テーマディスカバリー", "planner-subtitle": "お好みの旅行スタイルを選択して、おすすめの世界のランドマークと写真日程をご確認ください。",
         "studio-title": "📸 仮想フォトスタジオ", "studio-selected": "選択された目的地:", "studio-processing": "背景を 削除中... (AI)",
-        "studio-tip": "* 人物写真が鮮明であるほど、背景削除の結果が良くなります",
+        "studio-tip": "* 気になる背景は「🧽 消しゴム」や「✨ 精度」でさっと調整できます！少し合成感があってもおうち旅行ならではの楽しさが魅力です。",
         "ctrl-size": "📏 サイズ:", "ctrl-horiz": "↔️ 左右:", "ctrl-vert": "↕️ 上下:", "ctrl-precision": "✨ 精度:",
         "btn-reset-pos": "位置リセット", "btn-reset": "写真クリア", "btn-upload": "👤 写真をアップロード", "btn-save": "💾 写真を保存", "btn-exit": "❌ スタジオ終了",
         "btn-close": "閉じる", "btn-travel": "ここへ旅行 (写真)", "btn-details": "詳細情報",
@@ -339,7 +525,100 @@ const i18n = {
         "faq-q3": "📱 モバイルやタブレットでも利用できますか？",
         "faq-a3": "はい、iOS Safari、Android Chrome、Samsung Internetなどの最新モバイルブラウザに完全対応しています。スマホのカメラを起動して自撮り写真を撮ったり、アルバムから旅行写真を読み込み、タッチ操作でサイズや位置を簡単に調整できます。",
         "faq-q4": "💰 すべての機能とダウンロードは無料ですか？",
-        "faq-a4": "はい、50以上の世界の名所旅行、AI背景削除スタジオ、高画質写真保存機能まで、会員登録や費用なしで100%無料でご利用いただけます。"
+        "faq-a4": "はい、50以上の世界の名所旅行、AI背景削除スタジオ、高画質写真保存機能まで、会員登録や費用なしで100%無料でご利用いただけます。",
+        "hero-brand": "おうちで世界旅行フォトスタジオ · フォト・ドリーム・トラベル",
+        "hero-title": "飛行機に乗らなくても大丈夫！<br>写真1枚で世界の絶景ベストショット",
+        "hero-subtitle": "自宅で撮った写真でパリ、スイス、ニューヨーク、東京まで！少し合成っぽさがあってもそれがまた面白い、おうち世界旅行ショットを気軽に作ってみましょう。",
+        "hero-cta-primary": "今すぐ自分の写真を合成する",
+        "hero-cta-sample": "✨ サンプル写真で体験する",
+        "hero-trust": "ブラウザ内ローカルAI切り抜き · ちょっと合成感があっても楽しい思い出 · 登録不要100%無料",
+        "btn-recommend-friend": "💌 友達にサイトを紹介",
+        "btn-copy-invite": "🔗 招待リンクをコピー",
+        "btn-sample-model": "✨ AIサンプル写真で試してみる",
+        "btn-share-sns": "📤 SNSで結果をシェア",
+        "sc-tab-paris": "パリで一枚",
+        "sc-tab-swiss": "スイスで一枚",
+        "sc-tab-newyork": "ニューヨークで一枚",
+        "sc-tab-kyoto": "京都で一枚",
+        "sc-before-label": "BEFORE · 自宅で撮った普通の写真",
+        "sc-after-paris": "AFTER · パリ・エッフェル塔の前で",
+        "sc-after-swiss": "AFTER · スイス・アルプス雪山にて",
+        "sc-after-newyork": "AFTER · ニューヨーク・タイムズスクエア",
+        "sc-after-kyoto": "AFTER · 京都の桜名所にて",
+        "sc-caption-paris": "部屋の自撮り写真1枚がパリ・エッフェル塔前の旅行写真に変身",
+        "sc-caption-swiss": "自宅のポートレートを雄大なスイス・アルプスの景色へ自然に合成",
+        "sc-caption-newyork": "自宅にいながらニューヨーク・タイムズスクエアの夜景ショットを撮影",
+        "sc-caption-kyoto": "満開の桜が舞う京都の風景とあなたの写真を美しく組み合わせます",
+        "sc-launch-btn": "この名所で撮影する →",
+        "studio-ratio-label": "📐 SNS共有用アスペクト比:",
+        "ratio-auto": "オリジナル",
+        "ratio-square": "1:1 インスタ",
+        "ratio-reels": "9:16 リール/ショート",
+        "ratio-wide": "16:9 ワイド",
+        "studio-url-toggle": "写真の下部にサイトURLを表示 (product-bakone.pages.dev)",
+        "steps-title": "たった3ステップで完成するおうち世界旅行",
+        "steps-subtitle": "難しい画像編集ソフトは不要。数回のクリックで自然な旅行記念写真が完成します。",
+        "step1-title": "行きたい世界の名所を選択",
+        "step1-desc": "パリ、スイス、ニューヨーク、京都など50以上の世界のランドマークから背景を選びます。",
+        "step2-title": "写真アップロード · 自動切り抜き＆精密補正",
+        "step2-desc": "写真を読み込むとブラウザ内AIが背景を自動で切り抜きます。細かな部分は「✨ 精度」スライダーと「🧽 消しゴムブラシ・🖌️ 復元ブラシ」で仕上げて合成の完成度を高められます。",
+        "step3-title": "比率・フィルター調整後に保存＆共有",
+        "step3-desc": "1:1や9:16のSNS比率、ゴールデンアワーフィルターやスタンプを加えて保存・シェアできます。",
+        "tech-diff-title": "生成AI画像との違いは何ですか？",
+        "tech-diff-lead": "顔を別人のように描き変える生成AIとは異なり、MediaPipe & TensorFlow.jsで本人の実写をそのまま切り抜くため、リアルな表情もちょっとした合成ならではの面白さも楽しめます。",
+        "tech-d1-title": "1. 本人の顔と表情を歪みなく100%保持",
+        "tech-d1-desc": "生成AIのように別人化することなく、あなたの自然な表情・服装・雰囲気をそのまま世界の絶景へ配置します。",
+        "tech-d2-title": "2. サーバー送信ゼロ · 端末内で完結する安心設計",
+        "tech-d2-desc": "写真が外部サーバーにアップロードされることは一切ありません。すべての処理がブラウザ内のローカルメモリで安全に完了します。",
+        "tech-d3-title": "3. 精密な位置・境界・色味トーン調整",
+        "tech-d3-desc": "ドラッグ配置、境界の精度スライダー、ゴールデンアワーやヴィンテージフィルターで背景の光と自然に馴染ませることができます。",
+        "event-kicker": "TODAY'S LANDMARK EVENT · 本日の名所イベント",
+        "event-default-title": "本日のミッション：パリ・エッフェル塔前で記念ショットを撮ろう",
+        "event-default-desc": "今日のおすすめ名所に写真を合成してみましょう。ゴールデンアワーとサイトURL表示をオンにして友達とシェア！",
+        "event-btn-go": "本日の名所を撮影する →",
+        "popular-title": "人気名所フォトギャラリー · ベスト6選",
+        "popular-subtitle": "特に人気の高いランドマークです。気になるスポットをクリックするとすぐにスタジオが開きます。",
+        "toast-link-copied": "招待リンクをコピーしました！ぜひお友達にも共有してください。",
+        "toast-share-ready": "共有メニューを開きました！",
+        "toast-share-fallback": "画像を保存し、招待リンクをコピーしました。SNSに投稿してみましょう！",
+        "recommend-share-text": "自宅の自撮り1枚でパリ・スイス・ニューヨーク旅行写真が作れる無料スタジオを体験しよう：",
+        "sns-bar-title": "📤 完成写真の保存 ＆ 各種SNSシェア",
+        "sns-bar-hint": "写真またはサンプルを合成したあと、下のSNSボタンからすぐに共有できます。",
+        "btn-save-and-share": "💾 保存＋共有",
+        "sns-copy-image": "📋 画像コピー",
+        "sns-mobile-share": "📱 スマホ共有",
+        "sns-instagram": "📸 Instagram",
+        "sns-tiktok": "🎵 TikTok",
+        "sns-kakao-blog": "💬 LINE/ブログ",
+        "sns-x": "𝕏 X (Twitter)",
+        "sns-facebook": "📘 Facebook",
+        "sns-threads": "🧵 Threads",
+        "sns-naver": "🟩 Naver共有",
+        "sns-reddit": "🟠 Reddit",
+        "sns-open-modal": "🖼️ プレビュー・全SNS",
+        "landing-sns-title": "📲 作った世界旅行ショットを各種SNSでシェアしよう",
+        "landing-sns-desc": "画像の保存・コピーボタンでInstagram、TikTok、X、Facebook、Threads、ブログへ簡単に投稿できます。",
+        "landing-sns-try-sample": "✨ サンプル写真でSNS共有を体験",
+        "sns-modal-title": "📤 完成した旅行写真をSNSにシェア",
+        "sns-modal-subtitle": "合成写真を保存またはコピーして、お好みのSNSへそのまま投稿してください。",
+        "sns-modal-empty": "まだ人物写真が合成されていません。スタジオで写真を読み込むとここにプレビューが表示されます。",
+        "sns-caption-label": "✍️ おすすめ投稿文 ＆ ハッシュタグ (編集可能):",
+        "sns-copy-caption": "📋 投稿文・タグをコピー",
+        "toast-image-copied": "合成画像をクリップボードにコピーしました！そのまま貼り付け(Ctrl+V)できます。",
+        "toast-caption-copied": "投稿文とハッシュタグをコピーしました！",
+        "toast-insta-ready": "画像を保存しキャプションをコピーしました！Instagramアプリで写真を選んで投稿してください。",
+        "toast-tiktok-ready": "画像を保存しキャプションをコピーしました！TikTokアプリまたは投稿画面からアップロードしてください。",
+        "toast-kakao-ready": "画像をコピー（および保存）しました！トークアプリやブログに貼り付けて共有できます。",
+        "toast-external-ready": "画像も保存・コピーされました！開いたSNS画面に画像を添付して投稿してください。",
+        "toast-need-photo": "先に自分の写真またはサンプル写真を読み込んでください！",
+        "studio-tool-label": "🖌️ 移動＆補正ブラシ:",
+        "tool-move": "✋ 位置移動",
+        "tool-erase": "🧽 消しゴム",
+        "tool-restore": "🖌️ 復元ブラシ",
+        "btn-undo-brush": "↩️ 元に戻す",
+        "ctrl-brush-size": "⭕ ブラシサイズ:",
+        "toast-brush-erase-hint": "消しゴムモードです。残った背景をなぞって消せます！",
+        "toast-brush-restore-hint": "復元ブラシモードです。消えた髪や手などをなぞって戻せます！"
     },
     zh: {
         "nav-home": "首页", "nav-planner": "旅游规划师", "nav-destinations": "世界名胜图鉴", "nav-guide": "旅游指南",
@@ -347,7 +626,7 @@ const i18n = {
         "header-title": "拍照梦想旅游", "header-subtitle": "虚拟摄影棚 - 点击一下即可环游世界！",
         "planner-title": "🧭 智能旅游主题探索", "planner-subtitle": "选择您偏好的旅行风格，发现精选的世界地标和摄影路线。",
         "studio-title": "📸 虚拟摄影棚", "studio-selected": "选定的目的地:", "studio-processing": "正在移除背景... (AI)",
-        "studio-tip": "* 人物照片越清晰，背景移除效果越好",
+        "studio-tip": "* 多余背景可用「🧽 橡皮擦画笔」和「✨ 精度」轻松修整！带点趣味合成感也是宅家环游世界独有的快乐。",
         "ctrl-size": "📏 大小:", "ctrl-horiz": "↔️ 左右:", "ctrl-vert": "↕️ 上下:", "ctrl-precision": "✨ 精度:",
         "btn-reset-pos": "重置位置", "btn-reset": "清除照片", "btn-upload": "👤 上传我的照片", "btn-save": "💾 保存照片", "btn-exit": "❌ 退出摄影棚",
         "btn-close": "关闭", "btn-travel": "去这里旅行 (照片)", "btn-details": "详细信息",
@@ -453,7 +732,100 @@ const i18n = {
         "faq-q3": "📱 手机或平板电脑上也可以正常使用吗？",
         "faq-a3": "完全可以。我们完美兼容iOS Safari、Android Chrome等各类主流移动端浏览器。您可以随时打开手机前置摄像头自拍，或直接从手机相册中导入人物照，并通过直观的手势轻松缩放与拖拽位置。",
         "faq-q4": "💰 所有功能和高画质下载都是免费的吗？",
-        "faq-a4": "是的，全部50多个全球著名地标、AI背景移除摄影棚、艺术滤镜以及高清照片保存下载功能，均无需注册账号，100%完全免费开放使用。"
+        "faq-a4": "是的，全部50多个全球著名地标、AI背景移除摄影棚、艺术滤镜以及高清照片保存下载功能，均无需注册账号，100%完全免费开放使用。",
+        "hero-brand": "宅家环游世界摄影棚 · Photo Dream Travel",
+        "hero-title": "不出门也能拍大片！<br>一张自拍打卡世界著名地标",
+        "hero-subtitle": "用家里拍的照片玩转巴黎、瑞士、纽约、东京！就算带点可爱的“拼贴合成感”也很有趣，一秒生成欢快的宅家环游世界打卡照。",
+        "hero-cta-primary": "立即合成我的旅行照",
+        "hero-cta-sample": "✨ 使用示例照片立即体验",
+        "hero-trust": "浏览器本地AI精细抠图 · 带点趣味合成感更欢乐 · 零上传100%免费",
+        "btn-recommend-friend": "💌 推荐给朋友",
+        "btn-copy-invite": "🔗 复制邀请链接",
+        "btn-sample-model": "✨ 使用AI示例照片体验",
+        "btn-share-sns": "📤 分享结果到社交平台",
+        "sc-tab-paris": "巴黎打卡照",
+        "sc-tab-swiss": "瑞士打卡照",
+        "sc-tab-newyork": "纽约打卡照",
+        "sc-tab-kyoto": "京都打卡照",
+        "sc-before-label": "BEFORE · 在家拍的普通照片",
+        "sc-after-paris": "AFTER · 巴黎埃菲尔铁塔前",
+        "sc-after-swiss": "AFTER · 瑞士阿尔卑斯雪山",
+        "sc-after-newyork": "AFTER · 纽约时代广场",
+        "sc-after-kyoto": "AFTER · 日本京都樱花胜地",
+        "sc-caption-paris": "一张室内日常自拍即可变身巴黎埃菲尔铁塔旅行大片",
+        "sc-caption-swiss": "将居家照自然融入壮丽洁白的瑞士阿尔卑斯雪山风光",
+        "sc-caption-newyork": "足不出户在纽约时代广场霓虹灯光中定格都市时尚瞬间",
+        "sc-caption-kyoto": "在樱花漫天飞舞的京都古韵街道留下春日纪念照",
+        "sc-launch-btn": "拍摄此地标 →",
+        "studio-ratio-label": "📐 社交分享画面比例:",
+        "ratio-auto": "原图比例",
+        "ratio-square": "1:1 方形图文",
+        "ratio-reels": "9:16 竖屏短视频",
+        "ratio-wide": "16:9 宽屏横版",
+        "studio-url-toggle": "在照片底部显示小巧网址水印 (product-bakone.pages.dev)",
+        "steps-title": "只需3步，轻松拍出环游世界大片",
+        "steps-subtitle": "无需复杂修图软件，点几下即可完成自然逼真的世界名胜合拍。",
+        "step1-title": "选择心仪的世界地标",
+        "step1-desc": "从巴黎埃菲尔铁塔、瑞士阿尔卑斯、纽约时代广场、京都等50余个热门景点中挑选背景。",
+        "step2-title": "上传照片 · 自动抠图与精细笔刷修边",
+        "step2-desc": "上传照片即可由本地浏览器AI自动去除背景，还可通过「✨ 精度」滑块和「🧽 橡皮擦笔刷·🖌️ 恢复笔刷」细修边缘与手持物品，大幅提升合成自然度。",
+        "step3-title": "调整比例滤镜 · 保存与分享",
+        "step3-desc": "切换 1:1 或 9:16 社交尺寸，搭配黄金时刻滤镜与旅行印章，一键保存并分享给好友。",
+        "tech-diff-title": "与生成式 AI 图像有什么区别？",
+        "tech-diff-lead": "不同于重新捏脸的生成式 AI，本站通过 MediaPipe 与 TensorFlow.js 精准抠出您的真实人像，保留原本神态，也自带轻松有趣的拼贴旅行趣味。",
+        "tech-d1-title": "1. 100% 保留真实面容与神态",
+        "tech-d1-desc": "不会像生成式 AI 那样把五官画走样。您的真实表情、穿搭和神韵完整保留，自然融入世界各地实景。",
+        "tech-d2-title": "2. 零上传 · 本地浏览器即时隐私运算",
+        "tech-d2-desc": "照片绝不会上传至任何外部服务器，所有人物分割与合成运算均在您的设备本地内存完成，安全无忧。",
+        "tech-d3-title": "3. 自由微调位置、边缘精度与光影色调",
+        "tech-d3-desc": "支持拖拽缩放、抠图精度滑块以及黄金时刻、复古胶片等艺术滤镜，让人物光影与景点背景自然统一。",
+        "event-kicker": "TODAY'S LANDMARK EVENT · 今日名胜打卡活动",
+        "event-default-title": "今日推荐挑战：在巴黎埃菲尔铁塔前拍下旅行纪念照",
+        "event-default-desc": "体验今日精选景点背景，开启黄金时刻滤镜与底部网址标识，邀请好友一起来打卡吧！",
+        "event-btn-go": "拍摄今日推荐景点 →",
+        "popular-title": "热门名胜照片画廊 · 人气精选 6 城",
+        "popular-subtitle": "最受访客欢迎的热门地标，点击卡片即可立刻进入虚拟摄影棚开始创作。",
+        "toast-link-copied": "邀请链接已复制！快分享给好友一起玩吧。",
+        "toast-share-ready": "已打开分享窗口！",
+        "toast-share-fallback": "照片已保存并已复制网址链接，可直接发布到社交平台！",
+        "recommend-share-text": "用一张居家照片即可在浏览器免费合成巴黎、瑞士、纽约旅行大片：",
+        "sns-bar-title": "📤 保存成品并分享到各大社交平台",
+        "sns-bar-hint": "上传照片或使用示例合成后，点击下方任意社交平台按钮即可立即分享。",
+        "btn-save-and-share": "💾 保存+分享窗",
+        "sns-copy-image": "📋 复制图片",
+        "sns-mobile-share": "📱 手机原生分享",
+        "sns-instagram": "📸 Instagram",
+        "sns-tiktok": "🎵 TikTok",
+        "sns-kakao-blog": "💬 聊天/博客",
+        "sns-x": "𝕏 X (Twitter)",
+        "sns-facebook": "📘 Facebook",
+        "sns-threads": "🧵 Threads",
+        "sns-naver": "🟩 Naver 分享",
+        "sns-reddit": "🟠 Reddit",
+        "sns-open-modal": "🖼️ 预览与全部平台",
+        "landing-sns-title": "📲 把制作好的环游世界大片分享到各大社交平台",
+        "landing-sns-desc": "一键保存或复制成品图片，轻松发布至 Instagram、TikTok、X、Facebook、Threads、微信或博客。",
+        "landing-sns-try-sample": "✨ 用示例图体验社交分享",
+        "sns-modal-title": "📤 分享您的旅行合成照片到社交平台",
+        "sns-modal-subtitle": "保存或复制下方的合成照片，然后直接发布到您常用的社交平台。",
+        "sns-modal-empty": "尚未上传人像照片，请先在摄影棚上传照片或加载示例图。",
+        "sns-caption-label": "✍️ 推荐配文与话题标签 (可编辑):",
+        "sns-copy-caption": "📋 复制配文与标签",
+        "toast-image-copied": "合成图片已复制到剪贴板！可在聊天或社交平台直接粘贴发送。",
+        "toast-caption-copied": "配文与标签已复制！",
+        "toast-insta-ready": "图片已保存且配文已复制！请打开 Instagram 相册选中刚保存的照片发布。",
+        "toast-tiktok-ready": "图片已保存且配文已复制！请打开 TikTok 或上传页面发布刚保存的照片。",
+        "toast-kakao-ready": "图片已复制并保存！可直接粘贴发送到聊天窗口或博客编辑器。",
+        "toast-external-ready": "已同步为您保存并复制图片！可在新打开的社交发布窗口中附上照片。",
+        "toast-need-photo": "请先上传照片或加载AI示例照片进行合成！",
+        "studio-tool-label": "🖌️ 移动与细节修补画笔:",
+        "tool-move": "✋ 移动位置",
+        "tool-erase": "🧽 橡皮擦画笔",
+        "tool-restore": "🖌️ 恢复画笔",
+        "btn-undo-brush": "↩️ 撤销",
+        "ctrl-brush-size": "⭕ 画笔大小:",
+        "toast-brush-erase-hint": "已切换橡皮擦画笔，在多余背景上涂抹即可擦除！",
+        "toast-brush-restore-hint": "已切换恢复画笔，涂抹被误擦的头发或手臂即可还原！"
     }
 };
 
@@ -928,15 +1300,127 @@ extraPlaces.forEach(p => {
 
 const container = document.getElementById("places");
 let net = null;
+let mcSegmenter = null;
+let mcInitPromise = null;
+let mcQueue = Promise.resolve();
+let mpSegmenter = null;
+let mpInitPromise = null;
+let mpQueue = Promise.resolve();
+let mpPendingResolver = null;
+let cachedSegmentation = null;
 let currentUserImg = null;
 let isStudioOpen = false;
 
-async function loadModel() {
-    if (typeof bodyPix === 'undefined') return;
-    if (net) return;
-    net = await bodyPix.load({ architecture: 'MobileNetV1', outputStride: 16, multiplier: 0.75, quantBytes: 2 });
+let currentStudioTool = 'move';
+
+async function loadMulticlassSegmenter() {
+    if (mcSegmenter) return mcSegmenter;
+    if (mcInitPromise) return mcInitPromise;
+    mcInitPromise = (async () => {
+        try {
+            const vision = await Promise.race([
+                import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"),
+                new Promise((_, rej) => setTimeout(() => rej(new Error('vision_bundle load timeout')), 8000))
+            ]);
+            const FilesetResolver = vision?.FilesetResolver;
+            const ImageSegmenter = vision?.ImageSegmenter;
+            if (!FilesetResolver || !ImageSegmenter) return null;
+
+            const fileset = await FilesetResolver.forVisionTasks(
+                "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+            );
+            const modelAssetPath = "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite";
+
+            const createWithDelegate = async (delegate) => {
+                return await Promise.race([
+                    ImageSegmenter.createFromOptions(fileset, {
+                        baseOptions: { modelAssetPath, delegate },
+                        runningMode: "IMAGE",
+                        outputCategoryMask: false,
+                        outputConfidenceMasks: true
+                    }),
+                    new Promise((_, rej) => setTimeout(() => rej(new Error(`ImageSegmenter(${delegate}) timeout`)), 10000))
+                ]);
+            };
+
+            try {
+                mcSegmenter = await createWithDelegate("GPU");
+            } catch (gpuErr) {
+                console.warn('Multiclass GPU delegate unavailable, falling back to CPU:', gpuErr);
+                mcSegmenter = await createWithDelegate("CPU");
+            }
+            return mcSegmenter;
+        } catch (err) {
+            console.warn('MediaPipe ImageSegmenter multiclass init failed, using fallback:', err);
+            mcSegmenter = null;
+            return null;
+        }
+    })();
+    return mcInitPromise;
 }
-if (typeof bodyPix !== "undefined") loadModel();
+
+async function loadMediaPipeSegmenter() {
+    if (mpSegmenter) return mpSegmenter;
+    if (mpInitPromise) return mpInitPromise;
+    mpInitPromise = (async () => {
+        try {
+            const Ctor = window.SelfieSegmentation || (typeof SelfieSegmentation !== 'undefined' ? SelfieSegmentation : null);
+            if (!Ctor) return null;
+            const seg = new Ctor({
+                locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/${file}`
+            });
+            seg.setOptions({
+                modelSelection: 0,
+                selfieMode: false
+            });
+            seg.onResults((results) => {
+                if (mpPendingResolver) {
+                    const resolve = mpPendingResolver;
+                    mpPendingResolver = null;
+                    resolve(results);
+                }
+            });
+            if (typeof seg.initialize === 'function') {
+                await Promise.race([
+                    seg.initialize(),
+                    new Promise((_, rej) => setTimeout(() => rej(new Error('MediaPipe init timeout')), 8000))
+                ]);
+            }
+            mpSegmenter = seg;
+            return mpSegmenter;
+        } catch (err) {
+            console.warn('MediaPipe SelfieSegmentation init failed:', err);
+            mpSegmenter = null;
+            return null;
+        }
+    })();
+    return mpInitPromise;
+}
+
+let bpLoadPromise = null;
+async function loadModel() {
+    if (typeof bodyPix === 'undefined') return null;
+    if (net) return net;
+    if (bpLoadPromise) return bpLoadPromise;
+    bpLoadPromise = bodyPix.load({
+        architecture: 'MobileNetV1',
+        outputStride: 16,
+        multiplier: 0.75,
+        quantBytes: 2
+    }).then((loaded) => {
+        net = loaded;
+        return net;
+    }).catch((err) => {
+        console.warn('BodyPix init failed:', err);
+        bpLoadPromise = null;
+        return null;
+    });
+    return bpLoadPromise;
+}
+if (typeof window !== 'undefined') {
+    loadMulticlassSegmenter();
+    loadMediaPipeSegmenter();
+}
 
 function changeLanguage(lang) {
     currentLang = lang;
@@ -990,6 +1474,9 @@ function changeLanguage(lang) {
         const p = places.find(x => x.id === sc.getAttribute("data-place-id"));
         if (p) sc.innerText = p.name[lang];
     }
+
+    if (typeof updateShowcaseUI === "function") updateShowcaseUI();
+    if (typeof renderTodayEventAndPopular === "function") renderTodayEventAndPopular();
 }
 
 function render(data){
@@ -1052,26 +1539,55 @@ function render(data){
     });
 }
 
-function travelToDestination(id, imgSrc) {
+let currentStudioBgSrc = "";
+let currentStudioBgNatW = 1600;
+let currentStudioBgNatH = 1000;
+let currentStudioRatio = "auto";
+let showSiteUrlWatermark = true;
+
+function travelToDestination(id, imgSrc, autoSample = false) {
     isStudioOpen = true;
     resetStudioUI();
-    const p = places.find(x => x.id === id);
+    const p = places.find(x => x.id === id) || places[0];
+    const resolvedSrc = imgSrc || p.customImage || `https://picsum.photos/seed/${p.id}/1920/1080`;
+    currentStudioBgSrc = resolvedSrc;
+
     const s = document.getElementById("studio-section");
     const ca = document.getElementById("composition-area");
     const sc = document.getElementById("selected-city-name");
-    sc.innerText = p.name[currentLang];
-    sc.setAttribute("data-place-id", id);
+    if (sc && p) {
+        sc.innerText = p.name[currentLang] || p.name.ko;
+        sc.setAttribute("data-place-id", p.id);
+    }
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = function() {
         if (!isStudioOpen) return;
-        ca.style.aspectRatio = `${img.naturalWidth}/${img.naturalHeight}`;
-        ca.style.backgroundImage = `url('${imgSrc}')`;
+        currentStudioBgNatW = img.naturalWidth || 1600;
+        currentStudioBgNatH = img.naturalHeight || 1000;
+        applyStudioAspectRatio();
+        ca.style.backgroundImage = `url('${resolvedSrc}')`;
         s.style.display = "flex";
         s.scrollTop = 0;
         document.body.style.overflow = "hidden";
+        if (autoSample) {
+            loadSampleAiModel();
+        }
     };
-    img.src = imgSrc;
+    img.onerror = function() {
+        if (!isStudioOpen) return;
+        currentStudioBgNatW = 1600;
+        currentStudioBgNatH = 1000;
+        applyStudioAspectRatio();
+        ca.style.backgroundImage = `url('${resolvedSrc}')`;
+        s.style.display = "flex";
+        s.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+        if (autoSample) {
+            loadSampleAiModel();
+        }
+    };
+    img.src = resolvedSrc;
 }
 
 let webcamStream = null;
@@ -1123,6 +1639,7 @@ function closeStudio() {
     if (o) o.style.display = "none";
     document.body.style.overflow = "auto";
     currentUserImg = null;
+    cachedSegmentation = null;
     if (webcamStream) {
         webcamStream.getTracks().forEach(t => t.stop());
         webcamStream = null;
@@ -1255,6 +1772,15 @@ function selectTheme(themeKey, btn) {
 function resetStudioUI() {
     setFilter('normal');
     setStamp('');
+    setStudioRatio('auto');
+    setStudioTool('move', null, true);
+    cachedSegmentation = null;
+    updateUndoBrushButton();
+    const urlToggle = document.getElementById("toggle-url-watermark");
+    if (urlToggle) {
+        urlToggle.checked = true;
+        toggleSiteUrlWatermark(true);
+    }
     const c = document.getElementById("user-canvas");
     if (c) {
         const ctx = c.getContext('2d');
@@ -1264,6 +1790,8 @@ function resetStudioUI() {
     if (ac) ac.style.display = "none";
     const dcb = document.getElementById("download-comp-btn");
     if (dcb) dcb.style.display = "none";
+    const scb = document.getElementById("share-comp-btn");
+    if (scb) scb.style.display = "none";
     const wv = document.getElementById("webcam-video");
     if (wv) wv.style.display = "none";
     const cb = document.getElementById("capture-btn");
@@ -1273,6 +1801,9 @@ function resetStudioUI() {
 
 function clearUserPhoto() {
     currentUserImg = null;
+    cachedSegmentation = null;
+    setStudioTool('move', null, true);
+    updateUndoBrushButton();
     const c = document.getElementById("user-canvas");
     if (c) {
         const ctx = c.getContext('2d');
@@ -1282,6 +1813,8 @@ function clearUserPhoto() {
     if (ac) ac.style.display = "none";
     const dcb = document.getElementById("download-comp-btn");
     if (dcb) dcb.style.display = "none";
+    const scb = document.getElementById("share-comp-btn");
+    if (scb) scb.style.display = "none";
     resetTransform();
 }
 
@@ -1314,43 +1847,1031 @@ async function loadSampleAiModel() {
 }
 window.loadSampleAiModel = loadSampleAiModel;
 
+function smoothProbabilityMask(prob, w, h) {
+    // Ultra-fast single-pass separable 3-tap blur [1, 2, 1] / 4
+    const tmp = new Float32Array(w * h);
+    const dst = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+            const xL = x > 0 ? x - 1 : 0;
+            const xR = x + 1 < w ? x + 1 : w - 1;
+            tmp[row + x] = (prob[row + xL] + 2 * prob[row + x] + prob[row + xR]) * 0.25;
+        }
+    }
+    for (let y = 0; y < h; y++) {
+        const yU = (y > 0 ? y - 1 : 0) * w;
+        const yC = y * w;
+        const yD = (y + 1 < h ? y + 1 : h - 1) * w;
+        for (let x = 0; x < w; x++) {
+            dst[yC + x] = (tmp[yU + x] + 2 * tmp[yC + x] + tmp[yD + x]) * 0.25;
+        }
+    }
+    return dst;
+}
+
+function pruneDisconnectedIslands(prob, w, h) {
+    // Strip only tiny stray background dust specks while keeping limbs and held objects intact
+    const scale = Math.min(1, 128 / Math.max(w, h));
+    const sw = Math.max(16, Math.round(w * scale));
+    const sh = Math.max(16, Math.round(h * scale));
+    const grid = new Uint8Array(sw * sh);
+    const cellCut = 0.22;
+
+    for (let gy = 0; gy < sh; gy++) {
+        const py = Math.min(h - 1, Math.floor((gy + 0.5) * h / sh));
+        const prow = py * w;
+        const grow = gy * sw;
+        for (let gx = 0; gx < sw; gx++) {
+            const px = Math.min(w - 1, Math.floor((gx + 0.5) * w / sw));
+            if (prob[prow + px] >= cellCut) {
+                grid[grow + gx] = 1;
+            }
+        }
+    }
+
+    const labels = new Int32Array(sw * sh);
+    const queue = new Int32Array(sw * sh);
+    const areas = [0];
+    let currentLabel = 0;
+    let largestArea = 0;
+
+    for (let i = 0; i < sw * sh; i++) {
+        if (grid[i] === 1 && labels[i] === 0) {
+            currentLabel++;
+            let head = 0, tail = 0;
+            queue[tail++] = i;
+            labels[i] = currentLabel;
+            while (head < tail) {
+                const idx = queue[head++];
+                const cx = idx % sw;
+                const cy = (idx - cx) / sw;
+                if (cx > 0 && grid[idx - 1] === 1 && labels[idx - 1] === 0) { labels[idx - 1] = currentLabel; queue[tail++] = idx - 1; }
+                if (cx + 1 < sw && grid[idx + 1] === 1 && labels[idx + 1] === 0) { labels[idx + 1] = currentLabel; queue[tail++] = idx + 1; }
+                if (cy > 0 && grid[idx - sw] === 1 && labels[idx - sw] === 0) { labels[idx - sw] = currentLabel; queue[tail++] = idx - sw; }
+                if (cy + 1 < sh && grid[idx + sw] === 1 && labels[idx + sw] === 0) { labels[idx + sw] = currentLabel; queue[tail++] = idx + sw; }
+            }
+            areas[currentLabel] = tail;
+            if (tail > largestArea) largestArea = tail;
+        }
+    }
+
+    if (largestArea === 0) return prob;
+
+    const minAreaKeep = Math.max(4, largestArea * 0.008);
+    const keptGrid = new Uint8Array(sw * sh);
+    for (let i = 0; i < sw * sh; i++) {
+        const lbl = labels[i];
+        if (lbl > 0 && areas[lbl] >= minAreaKeep) {
+            keptGrid[i] = 1;
+        }
+    }
+
+    const cleaned = new Float32Array(prob.length);
+    for (let y = 0; y < h; y++) {
+        const gy = Math.min(sh - 1, Math.floor((y * sh) / h));
+        const row = y * w;
+        const grow = gy * sw;
+        for (let x = 0; x < w; x++) {
+            const gx = Math.min(sw - 1, Math.floor((x * sw) / w));
+            cleaned[row + x] = keptGrid[grow + gx] ? prob[row + x] : 0;
+        }
+    }
+    return cleaned;
+}
+
+function upscaleBinaryMaskToProb(binaryData, sw, sh, tw, thh) {
+    const tmp = document.createElement('canvas');
+    tmp.width = sw;
+    tmp.height = sh;
+    const tctx = tmp.getContext('2d');
+    const idat = tctx.createImageData(sw, sh);
+    const pdat = idat.data;
+    for (let i = 0; i < binaryData.length; i++) {
+        const v = binaryData[i] ? 255 : 0;
+        const p = i * 4;
+        pdat[p] = v;
+        pdat[p + 1] = v;
+        pdat[p + 2] = v;
+        pdat[p + 3] = 255;
+    }
+    tctx.putImageData(idat, 0, 0);
+
+    const out = document.createElement('canvas');
+    out.width = tw;
+    out.height = thh;
+    const octx = out.getContext('2d');
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    octx.drawImage(tmp, 0, 0, tw, thh);
+    const odat = octx.getImageData(0, 0, tw, thh).data;
+    const prob = new Float32Array(tw * thh);
+    for (let i = 0; i < prob.length; i++) {
+        prob[i] = odat[i * 4] / 255;
+    }
+    return prob;
+}
+
+function bilinearUpsampleFloatMask(src, sw, sh, tw, th) {
+    if (sw === tw && sh === th) return src;
+    const dst = new Float32Array(tw * th);
+    const x0Arr = new Int32Array(tw);
+    const x1Arr = new Int32Array(tw);
+    const xWArr = new Float32Array(tw);
+    const scaleX = sw / tw;
+    const scaleY = sh / th;
+    for (let x = 0; x < tw; x++) {
+        const gx = Math.max(0, Math.min(sw - 1, (x + 0.5) * scaleX - 0.5));
+        const x0 = Math.floor(gx);
+        x0Arr[x] = x0;
+        x1Arr[x] = Math.min(sw - 1, x0 + 1);
+        xWArr[x] = gx - x0;
+    }
+    for (let y = 0; y < th; y++) {
+        const gy = Math.max(0, Math.min(sh - 1, (y + 0.5) * scaleY - 0.5));
+        const y0 = Math.floor(gy);
+        const y1 = Math.min(sh - 1, y0 + 1);
+        const wy = gy - y0;
+        const wyInv = 1 - wy;
+        const row0 = y0 * sw;
+        const row1 = y1 * sw;
+        const dRow = y * tw;
+        for (let x = 0; x < tw; x++) {
+            const x0 = x0Arr[x], x1 = x1Arr[x], wx = xWArr[x], wxInv = 1 - wx;
+            dst[dRow + x] = (src[row0 + x0] * wxInv + src[row0 + x1] * wx) * wyInv +
+                            (src[row1 + x0] * wxInv + src[row1 + x1] * wx) * wy;
+        }
+    }
+    return dst;
+}
+
+function isSkinPixel(r, g, b) {
+    if (r <= 70 || g <= 38 || b <= 20) return false;
+    if (r <= g || r <= b) return false;
+    if (Math.max(r, g, b) - Math.min(r, g, b) <= 15) return false;
+    return (r - g) >= 10 && (r - b) >= 18;
+}
+
+function recoverHeldPropsNearHands(prob, srcImageData, w, h, bodySkinProb = null) {
+    // Fast (~10ms) skin-seeded recovery for held objects (phones, cups, props) adjacent to hands/arms
+    // while strictly rejecting background walls, furniture, and hair gaps.
+    const maxDim = 180;
+    const scale = Math.min(1, maxDim / Math.max(w, h));
+    const sw = Math.max(24, Math.round(w * scale));
+    const sh = Math.max(24, Math.round(h * scale));
+    const N = sw * sh;
+
+    const fgGrid = new Uint8Array(N);
+    const skinFgGrid = new Uint8Array(N);
+    const nonSkinFgGrid = new Uint8Array(N);
+    const avgR = new Float32Array(N);
+    const avgG = new Float32Array(N);
+    const avgB = new Float32Array(N);
+    const bgProbGrid = new Float32Array(N);
+
+    for (let gy = 0; gy < sh; gy++) {
+        const py0 = Math.floor((gy * h) / sh);
+        const py1 = Math.max(py0 + 1, Math.floor(((gy + 1) * h) / sh));
+        for (let gx = 0; gx < sw; gx++) {
+            const px0 = Math.floor((gx * w) / sw);
+            const px1 = Math.max(px0 + 1, Math.floor(((gx + 1) * w) / sw));
+            let sr = 0, sg = 0, sb = 0, sp = 0, sbs = 0, cnt = 0;
+            for (let py = py0; py < py1; py++) {
+                const prow = py * w;
+                for (let px = px0; px < px1; px++) {
+                    const idx = prow + px;
+                    const p = idx * 4;
+                    sr += srcImageData[p];
+                    sg += srcImageData[p + 1];
+                    sb += srcImageData[p + 2];
+                    sp += prob[idx];
+                    if (bodySkinProb) sbs += bodySkinProb[idx];
+                    cnt++;
+                }
+            }
+            const gi = gy * sw + gx;
+            const r = sr / cnt, g = sg / cnt, b = sb / cnt, mp = sp / cnt;
+            avgR[gi] = r;
+            avgG[gi] = g;
+            avgB[gi] = b;
+            bgProbGrid[gi] = mp;
+            if (mp >= 0.45) {
+                fgGrid[gi] = 1;
+                const isSkin = bodySkinProb ? (sbs / cnt >= 0.35) : isSkinPixel(r, g, b);
+                if (isSkin) skinFgGrid[gi] = 1;
+                else nonSkinFgGrid[gi] = 1;
+            }
+        }
+    }
+
+    const q = new Int32Array(N);
+    if (!bodySkinProb) {
+        // Fallback mode: avoid seeding from face/cheeks directly framed by dark upper hair
+        const distHair = new Uint8Array(N).fill(255);
+        let h0 = 0, t0 = 0;
+        const upperLimit = Math.floor(sh * 0.45);
+        for (let gy = 0; gy < upperLimit; gy++) {
+            for (let gx = 0; gx < sw; gx++) {
+                const gi = gy * sw + gx;
+                if (nonSkinFgGrid[gi] && (avgR[gi] + avgG[gi] + avgB[gi]) < 260) {
+                    distHair[gi] = 0;
+                    q[t0++] = gi;
+                }
+            }
+        }
+        while (h0 < t0) {
+            const idx = q[h0++];
+            const d = distHair[idx];
+            if (d >= 6) continue;
+            const cx = idx % sw, cy = (idx - cx) / sw, nd = d + 1;
+            if (cx > 0 && distHair[idx - 1] > nd) { distHair[idx - 1] = nd; q[t0++] = idx - 1; }
+            if (cx + 1 < sw && distHair[idx + 1] > nd) { distHair[idx + 1] = nd; q[t0++] = idx + 1; }
+            if (cy > 0 && distHair[idx - sw] > nd) { distHair[idx - sw] = nd; q[t0++] = idx - sw; }
+            if (cy + 1 < sh && distHair[idx + sw] > nd) { distHair[idx + sw] = nd; q[t0++] = idx + sw; }
+        }
+        for (let i = 0; i < N; i++) {
+            if (skinFgGrid[i] && distHair[i] <= 5) skinFgGrid[i] = 0;
+        }
+    }
+
+    const farDist = Math.max(28, Math.round(Math.max(sw, sh) * 0.20));
+    const distFg = new Uint8Array(N).fill(255);
+    let head = 0, tail = 0;
+    for (let i = 0; i < N; i++) {
+        if (fgGrid[i]) { distFg[i] = 0; q[tail++] = i; }
+    }
+    while (head < tail) {
+        const idx = q[head++];
+        const d = distFg[idx];
+        if (d >= farDist + 2) continue;
+        const cx = idx % sw, cy = (idx - cx) / sw, nd = d + 1;
+        if (cx > 0 && distFg[idx - 1] > nd) { distFg[idx - 1] = nd; q[tail++] = idx - 1; }
+        if (cx + 1 < sw && distFg[idx + 1] > nd) { distFg[idx + 1] = nd; q[tail++] = idx + 1; }
+        if (cy > 0 && distFg[idx - sw] > nd) { distFg[idx - sw] = nd; q[tail++] = idx - sw; }
+        if (cy + 1 < sh && distFg[idx + sw] > nd) { distFg[idx + sw] = nd; q[tail++] = idx + sw; }
+    }
+
+    const distSkin = new Uint8Array(N).fill(255);
+    head = 0;
+    tail = 0;
+    for (let i = 0; i < N; i++) {
+        if (skinFgGrid[i]) { distSkin[i] = 0; q[tail++] = i; }
+    }
+    if (tail === 0) return prob;
+    while (head < tail) {
+        const idx = q[head++];
+        const d = distSkin[idx];
+        if (d >= 4) continue;
+        const cx = idx % sw, cy = (idx - cx) / sw, nd = d + 1;
+        if (cx > 0 && distSkin[idx - 1] > nd) { distSkin[idx - 1] = nd; q[tail++] = idx - 1; }
+        if (cx + 1 < sw && distSkin[idx + 1] > nd) { distSkin[idx + 1] = nd; q[tail++] = idx + 1; }
+        if (cy > 0 && distSkin[idx - sw] > nd) { distSkin[idx - sw] = nd; q[tail++] = idx - sw; }
+        if (cy + 1 < sh && distSkin[idx + sw] > nd) { distSkin[idx + sw] = nd; q[tail++] = idx + sw; }
+    }
+
+    const tilesX = 8, tilesY = 8;
+    const bgBuckets = Array.from({ length: tilesX * tilesY }, () => []);
+    const rowBuckets = Array.from({ length: tilesY }, () => []);
+    for (let gy = 0; gy < sh; gy++) {
+        const ty = Math.min(tilesY - 1, Math.floor((gy * tilesY) / sh));
+        const edgeY = Math.min(gy, sh - 1 - gy);
+        for (let gx = 0; gx < sw; gx++) {
+            const gi = gy * sw + gx;
+            if (fgGrid[gi] || bgProbGrid[gi] >= 0.14) continue;
+            const edgeD = Math.min(edgeY, gx, sw - 1 - gx);
+            if (distFg[gi] < farDist && !(edgeD <= 2 && distFg[gi] >= 8)) continue;
+            const tx = Math.min(tilesX - 1, Math.floor((gx * tilesX) / sw));
+            const r = avgR[gi], g = avgG[gi], b = avgB[gi];
+            const bucket = bgBuckets[ty * tilesX + tx];
+            if (bucket.length < 24) {
+                let dup = false;
+                for (let k = 0; k < bucket.length; k += 3) {
+                    if (Math.abs(bucket[k] - r) + Math.abs(bucket[k + 1] - g) + Math.abs(bucket[k + 2] - b) < 22) {
+                        dup = true;
+                        break;
+                    }
+                }
+                if (!dup) bucket.push(r, g, b);
+            }
+            const rb = rowBuckets[ty];
+            if (rb.length < 30) {
+                let dup = false;
+                for (let k = 0; k < rb.length; k += 3) {
+                    if (Math.abs(rb[k] - r) + Math.abs(rb[k + 1] - g) + Math.abs(rb[k + 2] - b) < 24) {
+                        dup = true;
+                        break;
+                    }
+                }
+                if (!dup) rb.push(r, g, b);
+            }
+        }
+    }
+
+    function minDist3x3(gx, gy, r, g, b) {
+        const tx = Math.min(tilesX - 1, Math.floor((gx * tilesX) / sw));
+        const ty = Math.min(tilesY - 1, Math.floor((gy * tilesY) / sh));
+        let minD2 = Infinity;
+        for (let by = Math.max(0, ty - 1); by <= Math.min(tilesY - 1, ty + 1); by++) {
+            for (let bx = Math.max(0, tx - 1); bx <= Math.min(tilesX - 1, tx + 1); bx++) {
+                const bucket = bgBuckets[by * tilesX + bx];
+                for (let k = 0; k < bucket.length; k += 3) {
+                    const dr = r - bucket[k], dg = g - bucket[k + 1], db = b - bucket[k + 2];
+                    const d2 = dr * dr + dg * dg + db * db;
+                    if (d2 < minD2) minD2 = d2;
+                }
+            }
+        }
+        if (!Number.isFinite(minD2)) {
+            const rb = rowBuckets[ty];
+            for (let k = 0; k < rb.length; k += 3) {
+                const dr = r - rb[k], dg = g - rb[k + 1], db = b - rb[k + 2];
+                const d2 = dr * dr + dg * dg + db * db;
+                if (d2 < minD2) minD2 = d2;
+            }
+        }
+        return minD2;
+    }
+
+    // Lazy-memoized background distance lookup so far background pixels are never evaluated
+    const bgDistSqCache = new Float32Array(N).fill(-1);
+    function getBgDistSq(gi) {
+        let d2 = bgDistSqCache[gi];
+        if (d2 >= 0) return d2;
+        const gx = gi % sw, gy = (gi - gx) / sw;
+        d2 = minDist3x3(gx, gy, avgR[gi], avgG[gi], avgB[gi]);
+        bgDistSqCache[gi] = d2;
+        return d2;
+    }
+
+    const visited = new Uint8Array(N);
+    const propGrid = new Uint8Array(N);
+    const holeGrid = new Uint8Array(N);
+    const maxCompArea = Math.floor(N * 0.065);
+    const seedThreshSq = 52 * 52;
+    const growThreshSq = 46 * 46;
+    const stepThreshSq = 72 * 72;
+    let recoveredPixels = 0;
+
+    for (let i = 0; i < N; i++) {
+        if (fgGrid[i] || visited[i]) continue;
+        if (distSkin[i] < 1 || distSkin[i] > 3) continue;
+        const sd2 = getBgDistSq(i);
+        if (!Number.isFinite(sd2) || sd2 < seedThreshSq) continue;
+
+        const gx0 = i % sw, gy0 = (i - gx0) / sw;
+        head = 0;
+        tail = 0;
+        q[tail++] = i;
+        visited[i] = 1;
+        let borderTouches = 0, skinAdj = 0, sumR = 0, sumG = 0, sumB = 0;
+        let minX = gx0, maxX = gx0, minY = gy0, maxY = gy0;
+
+        while (head < tail && tail <= maxCompArea) {
+            const idx = q[head++];
+            const cx = idx % sw, cy = (idx - cx) / sw;
+            if (cx === 0 || cx === sw - 1 || cy === 0 || cy === sh - 1) borderTouches++;
+            if (distSkin[idx] <= 2) skinAdj++;
+            if (cx < minX) minX = cx;
+            if (cx > maxX) maxX = cx;
+            if (cy < minY) minY = cy;
+            if (cy > maxY) maxY = cy;
+            const cr = avgR[idx], cg = avgG[idx], cb = avgB[idx];
+            sumR += cr; sumG += cg; sumB += cb;
+
+            if (cx > 0 && !fgGrid[idx - 1] && !visited[idx - 1]) {
+                const ni = idx - 1;
+                const nd2 = getBgDistSq(ni);
+                if (Number.isFinite(nd2) && nd2 >= growThreshSq &&
+                    (avgR[ni] - cr) ** 2 + (avgG[ni] - cg) ** 2 + (avgB[ni] - cb) ** 2 <= stepThreshSq) {
+                    visited[ni] = 1; q[tail++] = ni;
+                }
+            }
+            if (cx + 1 < sw && !fgGrid[idx + 1] && !visited[idx + 1]) {
+                const ni = idx + 1;
+                const nd2 = getBgDistSq(ni);
+                if (Number.isFinite(nd2) && nd2 >= growThreshSq &&
+                    (avgR[ni] - cr) ** 2 + (avgG[ni] - cg) ** 2 + (avgB[ni] - cb) ** 2 <= stepThreshSq) {
+                    visited[ni] = 1; q[tail++] = ni;
+                }
+            }
+            if (cy > 0 && !fgGrid[idx - sw] && !visited[idx - sw]) {
+                const ni = idx - sw;
+                const nd2 = getBgDistSq(ni);
+                if (Number.isFinite(nd2) && nd2 >= growThreshSq &&
+                    (avgR[ni] - cr) ** 2 + (avgG[ni] - cg) ** 2 + (avgB[ni] - cb) ** 2 <= stepThreshSq) {
+                    visited[ni] = 1; q[tail++] = ni;
+                }
+            }
+            if (cy + 1 < sh && !fgGrid[idx + sw] && !visited[idx + sw]) {
+                const ni = idx + sw;
+                const nd2 = getBgDistSq(ni);
+                if (Number.isFinite(nd2) && nd2 >= growThreshSq &&
+                    (avgR[ni] - cr) ** 2 + (avgG[ni] - cg) ** 2 + (avgB[ni] - cb) ** 2 <= stepThreshSq) {
+                    visited[ni] = 1; q[tail++] = ni;
+                }
+            }
+        }
+
+        const area = tail;
+        if (area < 5 || area > maxCompArea || borderTouches > 3 || skinAdj < 1) continue;
+        const mr = sumR / area, mg = sumG / area, mb = sumB / area;
+        const meanD2 = minDist3x3(Math.round((minX + maxX) / 2), Math.round((minY + maxY) / 2), mr, mg, mb);
+        if (!Number.isFinite(meanD2) || meanD2 < seedThreshSq) continue;
+
+        for (let k = 0; k < tail; k++) {
+            propGrid[q[k]] = 1;
+        }
+        recoveredPixels += area;
+    }
+
+    if (recoveredPixels === 0) return prob;
+
+    // Bridge narrow horizontal cutouts strictly between propGrid spans on the same row (never across fgGrid fingers/body)
+    const maxBridge = Math.max(6, Math.round(sw * 0.11));
+    for (let gy = 0; gy < sh; gy++) {
+        const row = gy * sw;
+        let lastProp = -1;
+        for (let gx = 0; gx < sw; gx++) {
+            const gi = row + gx;
+            if (fgGrid[gi]) {
+                lastProp = -1;
+            } else if (propGrid[gi]) {
+                if (lastProp >= 0 && gx - lastProp > 1 && gx - lastProp <= maxBridge) {
+                    for (let bx = lastProp + 1; bx < gx; bx++) {
+                        propGrid[row + bx] = 1;
+                        holeGrid[row + bx] = 1;
+                    }
+                }
+                lastProp = gx;
+            }
+        }
+    }
+
+    // Fill small enclosed interior holes inside (fgGrid || propGrid)
+    const holeVis = new Uint8Array(N);
+    const maxHole = Math.max(4, Math.floor(N * 0.006));
+    for (let i = 0; i < N; i++) {
+        if (fgGrid[i] || propGrid[i] || holeVis[i]) continue;
+        head = 0;
+        tail = 0;
+        let touchesBorder = false;
+        q[tail++] = i;
+        holeVis[i] = 1;
+        while (head < tail) {
+            const idx = q[head++], cx = idx % sw, cy = (idx - cx) / sw;
+            if (cx === 0 || cx === sw - 1 || cy === 0 || cy === sh - 1) touchesBorder = true;
+            if (cx > 0 && !fgGrid[idx - 1] && !propGrid[idx - 1] && !holeVis[idx - 1]) { holeVis[idx - 1] = 1; q[tail++] = idx - 1; }
+            if (cx + 1 < sw && !fgGrid[idx + 1] && !propGrid[idx + 1] && !holeVis[idx + 1]) { holeVis[idx + 1] = 1; q[tail++] = idx + 1; }
+            if (cy > 0 && !fgGrid[idx - sw] && !propGrid[idx - sw] && !holeVis[idx - sw]) { holeVis[idx - sw] = 1; q[tail++] = idx - sw; }
+            if (cy + 1 < sh && !fgGrid[idx + sw] && !propGrid[idx + sw] && !holeVis[idx + sw]) { holeVis[idx + sw] = 1; q[tail++] = idx + sw; }
+        }
+        if (!touchesBorder && tail <= maxHole) {
+            for (let k = 0; k < tail; k++) {
+                propGrid[q[k]] = 1;
+                holeGrid[q[k]] = 1;
+            }
+        }
+    }
+
+    const propFloat = new Float32Array(N);
+    const holeFloat = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+        if (propGrid[i]) propFloat[i] = 1;
+        if (holeGrid[i]) holeFloat[i] = 1;
+    }
+    const fullProp = bilinearUpsampleFloatMask(propFloat, sw, sh, w, h);
+    const fullHole = bilinearUpsampleFloatMask(holeFloat, sw, sh, w, h);
+
+    const out = new Float32Array(prob);
+    const fineBgThreshSq = 36 * 36;
+    for (let y = 0; y < h; y++) {
+        const gy = Math.min(sh - 1, Math.floor((y * sh) / h));
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+            const idx = row + x;
+            const pv = fullProp[idx];
+            if (pv <= 0.08) continue;
+            if (fullHole[idx] >= 0.45) {
+                out[idx] = Math.max(out[idx], 0.88 * pv);
+            } else {
+                const p = idx * 4;
+                const gx = Math.min(sw - 1, Math.floor((x * sw) / w));
+                const d2 = minDist3x3(gx, gy, srcImageData[p], srcImageData[p + 1], srcImageData[p + 2]);
+                if (!Number.isFinite(d2) || d2 >= fineBgThreshSq) {
+                    out[idx] = Math.max(out[idx], 0.88 * pv);
+                }
+            }
+        }
+    }
+    return out;
+}
+
+function computeAdjustedProb(rawP, delta) {
+    if (delta < 0) {
+        return Math.max(0, rawP + (delta / 100) * 0.95);
+    }
+    if (delta > 0) {
+        // Soft additive bias rather than locking to 1.0 so Precision slider can still adjust restored edges
+        return Math.min(0.95, Math.max(rawP, 0.28) + (delta / 100) * 0.62);
+    }
+    return rawP;
+}
+
+function computeMatteBounds(threshold) {
+    const low = Math.max(0.04, threshold - 0.08);
+    const high = Math.min(0.98, threshold + 0.07);
+    const span = Math.max(0.04, high - low);
+    return { low, high, span };
+}
+
+function computeAlphaFromProb(p, low, high, span) {
+    if (p >= high) return 255;
+    if (p <= low) return 0;
+    const t = (p - low) / span;
+    return Math.round(t * t * (3 - 2 * t) * 255);
+}
+
+function renderSegmentedMaskToCanvas(sourceCanvas, rawProb, w, h, threshold, manualDelta = null) {
+    const c = document.getElementById("user-canvas");
+    if (!c) return;
+
+    if (c.width !== w || c.height !== h) {
+        c.width = w;
+        c.height = h;
+    }
+    const ctx = c.getContext('2d');
+    ctx.drawImage(sourceCanvas, 0, 0, w, h);
+    const idat = ctx.getImageData(0, 0, w, h);
+    const pdat = idat.data;
+    const srcCopy = cachedSegmentation?.srcImageData || new Uint8ClampedArray(pdat);
+
+    const { low, high, span } = computeMatteBounds(threshold);
+    const alphaMap = new Uint8Array(w * h);
+
+    // 1. Soft hermite alpha matte
+    for (let i = 0; i < w * h; i++) {
+        const d = manualDelta ? manualDelta[i] : 0;
+        const p = computeAdjustedProb(rawProb[i], d);
+        const a = computeAlphaFromProb(p, low, high, span);
+        alphaMap[i] = a;
+        pdat[i * 4 + 3] = a;
+    }
+
+    // 2. Fast edge color decontamination (5x5 neighborhood on boundary pixels)
+    for (let y = 0; y < h; y++) {
+        const yMin = y > 2 ? -2 : -y;
+        const yMax = y + 2 < h ? 2 : h - 1 - y;
+        for (let x = 0; x < w; x++) {
+            const idx = y * w + x;
+            const a = alphaMap[idx];
+            if (a > 8 && a < 225) {
+                const xMin = x > 2 ? -2 : -x;
+                const xMax = x + 2 < w ? 2 : w - 1 - x;
+                let sumR = 0, sumG = 0, sumB = 0, wSum = 0;
+                for (let dy = yMin; dy <= yMax; dy++) {
+                    const nRow = (y + dy) * w;
+                    for (let dx = xMin; dx <= xMax; dx++) {
+                        if (dx === 0 && dy === 0) continue;
+                        const nIdx = nRow + x + dx;
+                        if (alphaMap[nIdx] >= 225) {
+                            const weight = 1 / (dx * dx + dy * dy);
+                            const pIdx = nIdx * 4;
+                            sumR += srcCopy[pIdx] * weight;
+                            sumG += srcCopy[pIdx + 1] * weight;
+                            sumB += srcCopy[pIdx + 2] * weight;
+                            wSum += weight;
+                        }
+                    }
+                }
+                if (wSum > 0) {
+                    const mix = Math.min(1, (225 - a) / 170);
+                    const pIdx = idx * 4;
+                    pdat[pIdx] = Math.round(srcCopy[pIdx] * (1 - mix) + (sumR / wSum) * mix);
+                    pdat[pIdx + 1] = Math.round(srcCopy[pIdx + 1] * (1 - mix) + (sumG / wSum) * mix);
+                    pdat[pIdx + 2] = Math.round(srcCopy[pIdx + 2] * (1 - mix) + (sumB / wSum) * mix);
+                } else if (a < 130) {
+                    pdat[idx * 4 + 3] = Math.round(a * 0.4);
+                }
+            }
+        }
+    }
+
+    ctx.putImageData(idat, 0, 0);
+}
+
+function applyPrecisionFromCache() {
+    if (!isStudioOpen) return;
+    if (cachedSegmentation) {
+        const thEl = document.getElementById("user-threshold");
+        const th = thEl ? (parseFloat(thEl.value) || 0.48) : 0.48;
+        renderSegmentedMaskToCanvas(
+            cachedSegmentation.sourceCanvas,
+            cachedSegmentation.prob,
+            cachedSegmentation.width,
+            cachedSegmentation.height,
+            th,
+            cachedSegmentation.manualDelta
+        );
+    } else if (currentUserImg) {
+        reprocessPhoto();
+    }
+}
+
+async function runMulticlassSegmentation(sourceCanvas) {
+    const seg = await loadMulticlassSegmenter();
+    if (!seg) return null;
+
+    const runCall = async () => {
+        let result = null;
+        try {
+            result = seg.segment(sourceCanvas);
+            const masks = result?.confidenceMasks;
+            if (!masks || masks.length === 0) return null;
+
+            const bgMask = masks[0];
+            const mw = bgMask.width;
+            const mh = bgMask.height;
+            const bgArr = bgMask.getAsFloat32Array();
+            const bodySkinArr = masks.length > 2 ? masks[2].getAsFloat32Array() : null;
+            const othersArr = masks.length > 5 ? masks[5].getAsFloat32Array() : null;
+
+            const fgRaw = new Float32Array(mw * mh);
+            for (let i = 0; i < fgRaw.length; i++) {
+                let fg = 1 - bgArr[i];
+                if (othersArr && othersArr[i] > 0.08) {
+                    fg = Math.max(fg, Math.min(1, othersArr[i] * 1.35));
+                }
+                fgRaw[i] = fg < 0 ? 0 : (fg > 1 ? 1 : fg);
+            }
+
+            const tw = sourceCanvas.width;
+            const thh = sourceCanvas.height;
+            const prob = bilinearUpsampleFloatMask(fgRaw, mw, mh, tw, thh);
+            const bodySkinProb = bodySkinArr
+                ? bilinearUpsampleFloatMask(bodySkinArr, mw, mh, tw, thh)
+                : null;
+            return { prob, bodySkinProb };
+        } catch (err) {
+            console.warn('Multiclass segmentation inference failed, using fallback:', err);
+            return null;
+        } finally {
+            if (result && typeof result.close === 'function') {
+                try { result.close(); } catch (_) {}
+            }
+        }
+    };
+
+    const nextTask = mcQueue.then(runCall, runCall);
+    mcQueue = nextTask.catch(() => {});
+    return await nextTask;
+}
+
+async function runMediaPipeSegmentation(sourceCanvas) {
+    const seg = await loadMediaPipeSegmenter();
+    if (!seg) return null;
+
+    const runCall = async () => {
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(() => {
+                mpPendingResolver = null;
+                reject(new Error('MediaPipe inference timeout'));
+            }, 10000);
+            mpPendingResolver = (res) => {
+                clearTimeout(timer);
+                resolve(res);
+            };
+            Promise.resolve(seg.send({ image: sourceCanvas })).catch((err) => {
+                clearTimeout(timer);
+                mpPendingResolver = null;
+                reject(err);
+            });
+        });
+    };
+
+    const nextTask = mpQueue.then(runCall, runCall);
+    mpQueue = nextTask.catch(() => {});
+    const results = await nextTask;
+    if (!results || !results.segmentationMask) return null;
+
+    const w = sourceCanvas.width;
+    const h = sourceCanvas.height;
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = w;
+    maskCanvas.height = h;
+    const mctx = maskCanvas.getContext('2d');
+    mctx.imageSmoothingEnabled = true;
+    mctx.imageSmoothingQuality = 'high';
+    mctx.clearRect(0, 0, w, h);
+    mctx.drawImage(results.segmentationMask, 0, 0, w, h);
+    const mdata = mctx.getImageData(0, 0, w, h).data;
+
+    let minA = 255, maxA = 0;
+    for (let i = 0; i < mdata.length; i += 16) {
+        const a = mdata[i + 3];
+        if (a < minA) minA = a;
+        if (a > maxA) maxA = a;
+    }
+
+    const useAlpha = (maxA - minA) > 16;
+    const prob = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+        prob[i] = (useAlpha ? mdata[i * 4 + 3] : mdata[i * 4]) / 255;
+    }
+    return prob;
+}
+
 async function reprocessPhoto() { if (currentUserImg && isStudioOpen) await performBackgroundRemoval(currentUserImg); }
 
 async function performBackgroundRemoval(img) {
     const o = document.getElementById("loading-overlay");
     if (o) o.style.display = "flex";
     try {
-        const c = document.getElementById("user-canvas");
         const thEl = document.getElementById("user-threshold");
-        const th = thEl ? (parseFloat(thEl.value) || 0.6) : 0.6;
-        if (!net) await loadModel();
-        const max = 1000;
+        const th = thEl ? (parseFloat(thEl.value) || 0.48) : 0.48;
+        const max = 720;
         let tw = img.width, thh = img.height;
-        if (tw > max || thh > max) { const s = max / Math.max(tw, thh); tw *= s; thh *= s; }
+        if (tw > max || thh > max) {
+            const s = max / Math.max(tw, thh);
+            tw = Math.round(tw * s);
+            thh = Math.round(thh * s);
+        } else {
+            tw = Math.round(tw);
+            thh = Math.round(thh);
+        }
+
         const os = document.createElement('canvas');
-        os.width = tw; os.height = thh;
+        os.width = tw;
+        os.height = thh;
         const octx = os.getContext('2d');
         octx.drawImage(img, 0, 0, tw, thh);
-        const seg = await net.segmentPerson(os, { internalResolution: 'medium', segmentationThreshold: th });
-        if (!isStudioOpen) { if (o) o.style.display = "none"; return; }
-        if (c) {
-            c.width = tw; c.height = thh;
-            const ctx = c.getContext('2d');
-            ctx.drawImage(os, 0, 0);
-            const idat = ctx.getImageData(0, 0, tw, thh);
-            const pdat = idat.data;
-            for (let i = 0; i < pdat.length; i += 4) { if (seg.data[i / 4] === 0) pdat[i + 3] = 0; }
-            ctx.putImageData(idat, 0, 0);
+        const srcImageData = octx.getImageData(0, 0, tw, thh).data;
+
+        let prob = null;
+        let bodySkinProb = null;
+
+        // 1. Primary model: MediaPipe ImageSegmenter (selfie_multiclass_256x256 with accessories + body-skin classes)
+        const mcResult = await runMulticlassSegmentation(os).catch(() => null);
+        if (mcResult && mcResult.prob) {
+            prob = mcResult.prob;
+            bodySkinProb = mcResult.bodySkinProb || null;
         }
+
+        // 2. Warm fallback: MediaPipe SelfieSegmentation
+        if (!prob) {
+            prob = await runMediaPipeSegmentation(os).catch(() => null);
+        }
+
+        // 3. Last-resort fallback: BodyPix on lightweight 320px canvas
+        if (!prob) {
+            const bpMax = 320;
+            const bpScale = Math.min(1, bpMax / Math.max(tw, thh));
+            const bw = Math.max(64, Math.round(tw * bpScale));
+            const bh = Math.max(64, Math.round(thh * bpScale));
+            const bpCanvas = document.createElement('canvas');
+            bpCanvas.width = bw;
+            bpCanvas.height = bh;
+            bpCanvas.getContext('2d').drawImage(os, 0, 0, bw, bh);
+
+            const bpNet = net || await loadModel();
+            if (bpNet) {
+                const bpSeg = await bpNet.segmentPerson(bpCanvas, {
+                    internalResolution: 'medium',
+                    segmentationThreshold: 0.36,
+                    maxDetections: 1,
+                    scoreThreshold: 0.30
+                }).catch(() => null);
+                if (bpSeg && bpSeg.data) {
+                    prob = upscaleBinaryMaskToProb(bpSeg.data, bw, bh, tw, thh);
+                }
+            }
+        }
+
+        if (!prob) {
+            throw new Error('Segmentation model unavailable');
+        }
+
+        if (!isStudioOpen) { if (o) o.style.display = "none"; return; }
+
+        prob = recoverHeldPropsNearHands(prob, srcImageData, tw, thh, bodySkinProb);
+        prob = smoothProbabilityMask(prob, tw, thh);
+        prob = pruneDisconnectedIslands(prob, tw, thh);
+        const manualDelta = new Int8Array(tw * thh);
+        cachedSegmentation = {
+            sourceCanvas: os,
+            srcImageData,
+            prob,
+            manualDelta,
+            brushHistory: [],
+            width: tw,
+            height: thh
+        };
+        updateUndoBrushButton();
+        renderSegmentedMaskToCanvas(os, prob, tw, thh, th, manualDelta);
+
         if (o) o.style.display = "none";
         const ac = document.getElementById("adjust-controls");
         if (ac) ac.style.display = "block";
         const dcb = document.getElementById("download-comp-btn");
         if (dcb) dcb.style.display = "block";
+        const scb = document.getElementById("share-comp-btn");
+        if (scb) scb.style.display = "block";
         updateUserTransform();
         const s = document.getElementById("studio-section");
         if (s) s.scrollTop = 0;
-    } catch (e) { console.error(e); if (o) o.style.display = "none"; alert(i18n[currentLang]["alert-error"]); }
+    } catch (e) { console.error(e); if (o) o.style.display = "none"; showToast(i18n[currentLang]["alert-error"]); }
+}
+
+function updateUndoBrushButton() {
+    const btn = document.getElementById("undo-brush-btn");
+    if (!btn) return;
+    const count = cachedSegmentation?.brushHistory?.length || 0;
+    btn.disabled = count === 0;
+}
+
+function setStudioTool(mode, btn, silent = false) {
+    currentStudioTool = mode || 'move';
+    document.querySelectorAll('.brush-tool-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-mode') === currentStudioTool);
+    });
+    const sizeRow = document.getElementById("brush-size-row");
+    if (sizeRow) sizeRow.style.display = currentStudioTool === 'move' ? 'none' : 'flex';
+
+    const ca = document.getElementById("composition-area");
+    const ring = document.getElementById("brush-cursor-ring");
+    if (ca) {
+        if (currentStudioTool === 'move') {
+            ca.classList.remove('brush-active');
+            ca.style.cursor = 'crosshair';
+        } else {
+            ca.classList.add('brush-active');
+        }
+    }
+    if (ring) {
+        if (currentStudioTool === 'move') {
+            ring.style.display = 'none';
+        } else {
+            ring.classList.toggle('restore-mode', currentStudioTool === 'restore');
+            const sizeVal = parseFloat(document.getElementById("brush-size")?.value || "32");
+            ring.style.width = `${sizeVal}px`;
+            ring.style.height = `${sizeVal}px`;
+        }
+    }
+    if (!silent) {
+        if (currentStudioTool === 'erase') {
+            showToast(i18n[currentLang]?.["toast-brush-erase-hint"] || "Eraser Brush active!");
+        } else if (currentStudioTool === 'restore') {
+            showToast(i18n[currentLang]?.["toast-brush-restore-hint"] || "Restore Brush active!");
+        }
+    }
+}
+
+function updateBrushSizeLabel(val) {
+    const span = document.getElementById("brush-size-val");
+    if (span) span.innerText = `${val}px`;
+    const ring = document.getElementById("brush-cursor-ring");
+    if (ring) {
+        ring.style.width = `${val}px`;
+        ring.style.height = `${val}px`;
+    }
+}
+
+function pushBrushHistory() {
+    if (!cachedSegmentation || !cachedSegmentation.manualDelta) return;
+    cachedSegmentation.brushHistory.push(new Int8Array(cachedSegmentation.manualDelta));
+    if (cachedSegmentation.brushHistory.length > 15) {
+        cachedSegmentation.brushHistory.shift();
+    }
+    updateUndoBrushButton();
+}
+
+function undoBrushStroke() {
+    if (!cachedSegmentation || !cachedSegmentation.brushHistory || cachedSegmentation.brushHistory.length === 0) return;
+    cachedSegmentation.manualDelta = cachedSegmentation.brushHistory.pop();
+    updateUndoBrushButton();
+    applyPrecisionFromCache();
+}
+
+function updateBrushRingPosition(clientX, clientY, visible) {
+    const ca = document.getElementById("composition-area");
+    const ring = document.getElementById("brush-cursor-ring");
+    if (!ca || !ring || currentStudioTool === 'move') return;
+    if (!visible) {
+        ring.style.display = 'none';
+        return;
+    }
+    const caRect = ca.getBoundingClientRect();
+    const sizeVal = parseFloat(document.getElementById("brush-size")?.value || "32");
+    ring.style.width = `${sizeVal}px`;
+    ring.style.height = `${sizeVal}px`;
+    ring.style.left = `${clientX - caRect.left}px`;
+    ring.style.top = `${clientY - caRect.top}px`;
+    ring.style.display = 'block';
+}
+
+let activeBrushStroke = null;
+
+function beginBrushStroke() {
+    if (!cachedSegmentation) return;
+    pushBrushHistory();
+    activeBrushStroke = new Uint8Array(cachedSegmentation.width * cachedSegmentation.height);
+}
+
+function endBrushStroke() {
+    activeBrushStroke = null;
+}
+
+function paintBrushAtSegment(clientX0, clientY0, clientX1, clientY1) {
+    if (!cachedSegmentation || currentStudioTool === 'move') return;
+    const c = document.getElementById("user-canvas");
+    if (!c || c.width === 0 || c.height === 0) return;
+    const rect = c.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+
+    const w = cachedSegmentation.width;
+    const h = cachedSegmentation.height;
+    const x0 = ((clientX0 - rect.left) / rect.width) * w;
+    const y0 = ((clientY0 - rect.top) / rect.height) * h;
+    const x1 = ((clientX1 - rect.left) / rect.width) * w;
+    const y1 = ((clientY1 - rect.top) / rect.height) * h;
+
+    const brushCss = parseFloat(document.getElementById("brush-size")?.value || "32");
+    const radius = Math.max(2, (brushCss / 2) * (w / rect.width));
+    const rCeil = Math.ceil(radius);
+
+    const minX = Math.max(0, Math.floor(Math.min(x0, x1) - rCeil));
+    const maxX = Math.min(w - 1, Math.ceil(Math.max(x0, x1) + rCeil));
+    const minY = Math.max(0, Math.floor(Math.min(y0, y1) - rCeil));
+    const maxY = Math.min(h - 1, Math.ceil(Math.max(y0, y1) + rCeil));
+    if (minX > maxX || minY > maxY) return;
+
+    const bw = maxX - minX + 1;
+    const bh = maxY - minY + 1;
+    const ctx = c.getContext('2d');
+    const idat = ctx.getImageData(minX, minY, bw, bh);
+    const pdat = idat.data;
+    const srcData = cachedSegmentation.srcImageData;
+    const rawProb = cachedSegmentation.prob;
+    const manualDelta = cachedSegmentation.manualDelta;
+
+    const thEl = document.getElementById("user-threshold");
+    const th = thEl ? (parseFloat(thEl.value) || 0.48) : 0.48;
+    const { low, high, span } = computeMatteBounds(th);
+
+    const dist = Math.hypot(x1 - x0, y1 - y0);
+    const steps = Math.max(1, Math.ceil(dist / Math.max(1, radius * 0.28)));
+    const innerR = radius * 0.55;
+    const isErase = currentStudioTool === 'erase';
+    const strokeStrength = isErase ? -85 : 85;
+
+    for (let s = 0; s <= steps; s++) {
+        const t = s / steps;
+        const cx = x0 + (x1 - x0) * t;
+        const cy = y0 + (y1 - y0) * t;
+        const sMinX = Math.max(minX, Math.floor(cx - rCeil));
+        const sMaxX = Math.min(maxX, Math.ceil(cx + rCeil));
+        const sMinY = Math.max(minY, Math.floor(cy - rCeil));
+        const sMaxY = Math.min(maxY, Math.ceil(cy + rCeil));
+
+        for (let py = sMinY; py <= sMaxY; py++) {
+            const dy = py - cy;
+            const dy2 = dy * dy;
+            for (let px = sMinX; px <= sMaxX; px++) {
+                const dx = px - cx;
+                const d = Math.sqrt(dx * dx + dy2);
+                if (d > radius) continue;
+
+                let weight = 1.0;
+                if (d > innerR && radius > innerR) {
+                    const ft = 1 - (d - innerR) / (radius - innerR);
+                    weight = ft * ft * (3 - 2 * ft);
+                }
+
+                const globalIdx = py * w + px;
+                const wByte = Math.round(weight * 100);
+                const prevW = activeBrushStroke ? activeBrushStroke[globalIdx] : 0;
+                if (activeBrushStroke && wByte <= prevW) continue;
+                const diffFrac = (wByte - prevW) / 100;
+                if (activeBrushStroke) activeBrushStroke[globalIdx] = wByte;
+
+                const nextDelta = Math.max(-100, Math.min(100, manualDelta[globalIdx] + Math.round(strokeStrength * diffFrac)));
+                manualDelta[globalIdx] = nextDelta;
+
+                const adjProb = computeAdjustedProb(rawProb[globalIdx], nextDelta);
+                const targetA = computeAlphaFromProb(adjProb, low, high, span);
+                const localIdx = ((py - minY) * bw + (px - minX)) * 4;
+
+                if (!isErase) {
+                    const srcIdx = globalIdx * 4;
+                    pdat[localIdx] = srcData[srcIdx];
+                    pdat[localIdx + 1] = srcData[srcIdx + 1];
+                    pdat[localIdx + 2] = srcData[srcIdx + 2];
+                }
+                pdat[localIdx + 3] = targetA;
+            }
+        }
+    }
+
+    ctx.putImageData(idat, minX, minY);
 }
 
 function updateUserTransform() {
@@ -1370,6 +2891,7 @@ function updateUserTransform() {
 
 // Mouse Interaction Logic
 let isDragging = false;
+let isBrushing = false;
 let lastMouseX = 0;
 let lastMouseY = 0;
 
@@ -1378,13 +2900,40 @@ function initMouseEvents() {
     if (!ca) return;
     
     ca.addEventListener('mousedown', (e) => {
+        if (currentStudioTool !== 'move') {
+            if (!cachedSegmentation) return;
+            isBrushing = true;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            beginBrushStroke();
+            updateBrushRingPosition(e.clientX, e.clientY, true);
+            paintBrushAtSegment(e.clientX, e.clientY, e.clientX, e.clientY);
+            return;
+        }
         isDragging = true;
         lastMouseX = e.clientX;
         lastMouseY = e.clientY;
         ca.style.cursor = 'grabbing';
     });
 
+    ca.addEventListener('mousemove', (e) => {
+        if (currentStudioTool !== 'move') {
+            updateBrushRingPosition(e.clientX, e.clientY, true);
+        }
+    });
+
+    ca.addEventListener('mouseleave', () => {
+        updateBrushRingPosition(0, 0, false);
+    });
+
     window.addEventListener('mousemove', (e) => {
+        if (isBrushing && currentStudioTool !== 'move') {
+            updateBrushRingPosition(e.clientX, e.clientY, true);
+            paintBrushAtSegment(lastMouseX, lastMouseY, e.clientX, e.clientY);
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            return;
+        }
         if (!isDragging) return;
         
         const dx = e.clientX - lastMouseX;
@@ -1404,8 +2953,10 @@ function initMouseEvents() {
     });
 
     window.addEventListener('mouseup', () => {
+        isBrushing = false;
+        endBrushStroke();
         isDragging = false;
-        ca.style.cursor = 'crosshair';
+        if (currentStudioTool === 'move') ca.style.cursor = 'crosshair';
     });
 
     // Wheel zoom support
@@ -1429,13 +2980,25 @@ let initialScale = 1.0;
 function initTouchEvents() {
     const ca = document.getElementById("composition-area"); if (!ca) return;
     if (!ca) return;
-    const canvas = document.getElementById("user-canvas");
     
     ca.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1 && currentStudioTool !== 'move') {
+            if (!cachedSegmentation) return;
+            e.preventDefault();
+            isBrushing = true;
+            lastTouchX = e.touches[0].clientX;
+            lastTouchY = e.touches[0].clientY;
+            beginBrushStroke();
+            updateBrushRingPosition(lastTouchX, lastTouchY, true);
+            paintBrushAtSegment(lastTouchX, lastTouchY, lastTouchX, lastTouchY);
+            return;
+        }
         if (e.touches.length === 1) {
             lastTouchX = e.touches[0].clientX;
             lastTouchY = e.touches[0].clientY;
         } else if (e.touches.length === 2) {
+            isBrushing = false;
+            endBrushStroke();
             initialPinchDist = Math.hypot(
                 e.touches[0].clientX - e.touches[1].clientX,
                 e.touches[0].clientY - e.touches[1].clientY
@@ -1447,6 +3010,15 @@ function initTouchEvents() {
 
     ca.addEventListener('touchmove', (e) => {
         e.preventDefault();
+        if (e.touches.length === 1 && currentStudioTool !== 'move' && isBrushing) {
+            const touchX = e.touches[0].clientX;
+            const touchY = e.touches[0].clientY;
+            updateBrushRingPosition(touchX, touchY, true);
+            paintBrushAtSegment(lastTouchX, lastTouchY, touchX, touchY);
+            lastTouchX = touchX;
+            lastTouchY = touchY;
+            return;
+        }
         if (e.touches.length === 1) {
             const touchX = e.touches[0].clientX;
             const touchY = e.touches[0].clientY;
@@ -1479,6 +3051,12 @@ function initTouchEvents() {
             }
         }
     }, { passive: false });
+
+    ca.addEventListener('touchend', () => {
+        isBrushing = false;
+        endBrushStroke();
+        updateBrushRingPosition(0, 0, false);
+    });
 }
 
 function resetTransform() {
@@ -1489,21 +3067,605 @@ function resetTransform() {
     if (s) s.value = 1.0;
     if (x) x.value = 50;
     if (y) y.value = 0;
-    if (t) t.value = 0.6;
+    if (t) t.value = 0.48;
     updateUserTransform();
-    if (currentUserImg) reprocessPhoto();
+    if (cachedSegmentation) {
+        applyPrecisionFromCache();
+    } else if (currentUserImg) {
+        reprocessPhoto();
+    }
 }
 
-function captureComposition() { if (typeof html2canvas === 'undefined') return;
-    if (typeof html2canvas === 'undefined') return;
+function applyStudioAspectRatio() {
     const ca = document.getElementById("composition-area");
     if (!ca) return;
-    html2canvas(ca, { useCORS: true, allowTaint: true }).then(cv => {
+    if (currentStudioRatio === "1:1") {
+        ca.style.aspectRatio = "1 / 1";
+        ca.classList.add("ratio-locked");
+    } else if (currentStudioRatio === "9:16") {
+        ca.style.aspectRatio = "9 / 16";
+        ca.classList.add("ratio-locked");
+    } else if (currentStudioRatio === "16:9") {
+        ca.style.aspectRatio = "16 / 9";
+        ca.classList.add("ratio-locked");
+    } else {
+        ca.style.aspectRatio = `${currentStudioBgNatW} / ${currentStudioBgNatH}`;
+        ca.classList.remove("ratio-locked");
+    }
+}
+
+function setStudioRatio(ratioKey, btn) {
+    currentStudioRatio = ratioKey || "auto";
+    applyStudioAspectRatio();
+    document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+    if (btn) {
+        btn.classList.add('active');
+    } else {
+        const match = document.querySelector(`.ratio-btn[onclick*="'${currentStudioRatio}'"]`);
+        if (match) match.classList.add('active');
+    }
+}
+
+function toggleSiteUrlWatermark(checked) {
+    showSiteUrlWatermark = !!checked;
+    const el = document.getElementById("site-url-watermark");
+    if (el) {
+        el.style.display = showSiteUrlWatermark ? "block" : "none";
+    }
+}
+
+function getFilterCssString(filterName) {
+    switch (filterName) {
+        case 'golden-hour': return 'sepia(0.25) saturate(1.3) contrast(1.05) brightness(1.02)';
+        case 'vintage-film': return 'sepia(0.35) contrast(1.1) brightness(0.95) saturate(0.85)';
+        case 'cyberpunk': return 'saturate(1.8) contrast(1.2) hue-rotate(-15deg)';
+        case 'noir-bw': return 'grayscale(1) contrast(1.35) brightness(0.95)';
+        default: return 'none';
+    }
+}
+
+async function renderCompositionToCanvas() {
+    const ca = document.getElementById("composition-area");
+    const userCanvas = document.getElementById("user-canvas");
+    if (!ca) return null;
+
+    let outW = 1280;
+    let outH = Math.round(outW * (currentStudioBgNatH / Math.max(1, currentStudioBgNatW)));
+    if (currentStudioRatio === "1:1") {
+        outW = 1080;
+        outH = 1080;
+    } else if (currentStudioRatio === "9:16") {
+        outW = 1080;
+        outH = 1920;
+    } else if (currentStudioRatio === "16:9") {
+        outW = 1600;
+        outH = 900;
+    }
+
+    try {
+        const bgImg = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = currentStudioBgSrc;
+        });
+
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = outW;
+        exportCanvas.height = outH;
+        const ctx = exportCanvas.getContext("2d");
+
+        // Apply active photo tone filter
+        ctx.filter = getFilterCssString(currentFilter);
+
+        // Cover-crop background to match CSS background-size: cover; background-position: center
+        const bgRatio = bgImg.naturalWidth / bgImg.naturalHeight;
+        const outRatio = outW / outH;
+        let sx = 0, sy = 0, sw = bgImg.naturalWidth, sh = bgImg.naturalHeight;
+        if (bgRatio > outRatio) {
+            sw = bgImg.naturalHeight * outRatio;
+            sx = (bgImg.naturalWidth - sw) / 2;
+        } else if (bgRatio < outRatio) {
+            sh = bgImg.naturalWidth / outRatio;
+            sy = (bgImg.naturalHeight - sh) / 2;
+        }
+        ctx.drawImage(bgImg, sx, sy, sw, sh, 0, 0, outW, outH);
+
+        // Draw segmented user canvas matching CSS transforms relative to composition-area
+        if (userCanvas && userCanvas.width > 0 && userCanvas.height > 0 && ca.clientWidth > 0 && ca.clientHeight > 0) {
+            const scaleVal = parseFloat(document.getElementById("user-scale")?.value || "1.0");
+            const posX = parseFloat(document.getElementById("user-pos-x")?.value || "50");
+            const posY = parseFloat(document.getElementById("user-pos-y")?.value || "0");
+
+            const userRatio = userCanvas.width / userCanvas.height;
+            const cssDisplayH = Math.min(ca.clientHeight * 0.9, (ca.clientWidth * 0.95) / userRatio);
+            const normH = (cssDisplayH / ca.clientHeight) * outH;
+            const normW = normH * userRatio;
+            const drawW = normW * scaleVal;
+            const drawH = normH * scaleVal;
+
+            const centerX = (posX / 100) * outW;
+            const bottomY = outH - (posY / 100) * outH;
+            const drawX = centerX - drawW / 2;
+            const drawY = bottomY - drawH;
+
+            ctx.drawImage(userCanvas, drawX, drawY, drawW, drawH);
+        }
+
+        // Draw overlays without filter distortion
+        ctx.filter = "none";
+
+        if (currentStampKey && stampTexts[currentStampKey]) {
+            const stampText = stampTexts[currentStampKey][currentLang] || stampTexts[currentStampKey].en;
+            ctx.save();
+            ctx.font = `700 ${Math.round(outW * 0.022)}px Poppins, sans-serif`;
+            const padX = Math.round(outW * 0.018);
+            const boxH = Math.round(outW * 0.045);
+            const textW = ctx.measureText(stampText).width;
+            const boxW = textW + padX * 2;
+            const bx = outW - boxW - Math.round(outW * 0.024);
+            const by = outH - boxH - Math.round(outW * 0.024);
+            ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, boxW, boxH, 8);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#ffffff";
+            ctx.textBaseline = "middle";
+            ctx.fillText(stampText, bx + padX, by + boxH / 2);
+            ctx.restore();
+        }
+
+        if (showSiteUrlWatermark) {
+            const urlText = "product-bakone.pages.dev";
+            ctx.save();
+            ctx.font = `600 ${Math.max(13, Math.round(outW * 0.016))}px Poppins, sans-serif`;
+            const padX = Math.round(outW * 0.014);
+            const boxH = Math.max(24, Math.round(outW * 0.034));
+            const textW = ctx.measureText(urlText).width;
+            const boxW = textW + padX * 2;
+            const bx = Math.round(outW * 0.022);
+            const by = outH - boxH - Math.round(outW * 0.022);
+            ctx.fillStyle = "rgba(15, 23, 42, 0.68)";
+            ctx.beginPath();
+            ctx.roundRect(bx, by, boxW, boxH, 6);
+            ctx.fill();
+            ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+            ctx.textBaseline = "middle";
+            ctx.fillText(urlText, bx + padX, by + boxH / 2);
+            ctx.restore();
+        }
+
+        // Verify canvas is not tainted
+        exportCanvas.toDataURL("image/png");
+        return exportCanvas;
+    } catch (err) {
+        if (typeof html2canvas !== 'undefined') {
+            return await html2canvas(ca, { useCORS: true, allowTaint: true });
+        }
+        return null;
+    }
+}
+
+function getDefaultSnsCaption() {
+    const cityName = document.getElementById("selected-city-name")?.innerText || "World Landmark";
+    const shareUrl = "https://product-bakone.pages.dev/";
+    const templates = {
+        ko: `방구석 세계여행 포토스튜디오로 만든 ${cityName} 인증샷! ✈️😂 살짝 합성 티가 나도 이게 바로 집구석 여행의 재미 👉 ${shareUrl} #방구석세계여행 #포토드림트래블 #합성인생샷 #틱톡 #릴스`,
+        en: `Couch-to-${cityName} travel composite! ✈️😂 Even a cheeky cutout vibe makes it hilarious—try yours free 👉 ${shareUrl} #PhotoDreamTravel #VirtualTravel #TikTok #TravelFun`,
+        ja: `おうちで世界旅行スタジオで作った${cityName}ショット！✈️😂 ちょっと合成感があってもそこが楽しい 👉 ${shareUrl} #おうちで世界旅行 #フォトドリームトラベル #TikTok`,
+        zh: `用宅家环游世界摄影棚合成的 ${cityName} 打卡照！✈️😂 带点趣味合成感反而更好玩 👉 ${shareUrl} #宅家环游世界 #PhotoDreamTravel #TikTok`
+    };
+    return templates[currentLang] || templates.ko;
+}
+
+async function captureComposition(openShareAfter = false) {
+    const cv = await renderCompositionToCanvas();
+    if (!cv) return;
+    const link = document.createElement("a");
+    link.download = `photo-dream-travel-${Date.now()}.png`;
+    link.href = cv.toDataURL("image/png");
+    link.click();
+    if (openShareAfter) {
+        openSnsShareModal(cv);
+    }
+}
+
+async function copyCompositeImageToClipboard() {
+    const cv = await renderCompositionToCanvas();
+    if (!cv) {
+        showToast(i18n[currentLang]?.["toast-need-photo"] || "Please upload a photo first!");
+        return;
+    }
+    try {
+        const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+        if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            showToast(i18n[currentLang]?.["toast-image-copied"] || "Image copied to clipboard!");
+            return;
+        }
+    } catch (_) {}
+    // Fallback download + caption copy when ClipboardItem image write is blocked
+    const link = document.createElement("a");
+    link.download = `photo-dream-travel-${Date.now()}.png`;
+    link.href = cv.toDataURL("image/png");
+    link.click();
+    try { await navigator.clipboard.writeText(getDefaultSnsCaption()); } catch (_) {}
+    showToast(i18n[currentLang]?.["toast-share-fallback"] || "Photo saved & caption copied!");
+}
+
+async function shareToSnsPlatform(platform) {
+    const cv = await renderCompositionToCanvas();
+    const caption = document.getElementById("sns-caption-text")?.value?.trim() || getDefaultSnsCaption();
+
+    if (cv) {
+        // Save PNG file so user has it ready in gallery/Downloads
         const link = document.createElement("a");
-        link.download = `travel-${Date.now()}.png`;
+        link.download = `photo-dream-travel-${Date.now()}.png`;
         link.href = cv.toDataURL("image/png");
         link.click();
+
+        // Attempt clipboard image copy as well for PC chat/blog paste
+        try {
+            const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+            if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
+                await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            } else if (navigator.clipboard) {
+                await navigator.clipboard.writeText(caption);
+            }
+            // If mobile supports native file sharing, offer it directly on Instagram/Kakao click
+            if (blob && navigator.share && navigator.canShare) {
+                const file = new File([blob], `travel-${Date.now()}.png`, { type: "image/png" });
+                if (navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: "Photo Dream Travel", text: caption });
+                    showToast(i18n[currentLang]?.["toast-share-ready"] || "Shared!");
+                    return;
+                }
+            }
+        } catch (e) {
+            if (e && e.name === "AbortError") return;
+            try { await navigator.clipboard.writeText(caption); } catch (_) {}
+        }
+    } else {
+        try { await navigator.clipboard.writeText(caption); } catch (_) {}
+    }
+
+    if (platform === "instagram") {
+        showToast(i18n[currentLang]?.["toast-insta-ready"] || "Saved for Instagram!");
+    } else if (platform === "tiktok") {
+        showToast(i18n[currentLang]?.["toast-tiktok-ready"] || "Saved for TikTok!");
+    } else {
+        showToast(i18n[currentLang]?.["toast-kakao-ready"] || "Saved & copied for chat/blog!");
+    }
+}
+
+function prepareExternalSnsShare(platform, anchorEl) {
+    const shareUrl = "https://product-bakone.pages.dev/";
+    const captionBox = document.getElementById("sns-caption-text");
+    const caption = (captionBox && captionBox.value.trim()) ? captionBox.value.trim() : getDefaultSnsCaption();
+    const encUrl = encodeURIComponent(shareUrl);
+    const encText = encodeURIComponent(caption);
+
+    if (anchorEl) {
+        if (platform === "x") {
+            anchorEl.href = `https://twitter.com/intent/tweet?text=${encText}`;
+        } else if (platform === "facebook") {
+            anchorEl.href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`;
+        } else if (platform === "threads") {
+            anchorEl.href = `https://www.threads.net/intent/post?text=${encText}`;
+        } else if (platform === "naver") {
+            const title = encodeURIComponent(document.title || "Photo Dream Travel");
+            anchorEl.href = `https://share.naver.com/web/shareView?url=${encUrl}&title=${title}`;
+        } else if (platform === "reddit") {
+            const cityName = document.getElementById("selected-city-name")?.innerText || "World Landmark";
+            const redditTitle = encodeURIComponent(`Photo Dream Travel — ${cityName} Virtual Photo Studio (100% In-Browser AI)`);
+            anchorEl.href = `https://www.reddit.com/submit?url=${encUrl}&title=${redditTitle}`;
+        }
+    }
+
+    // If user already has a composite in the studio, save & copy image asynchronously without blocking link navigation
+    if (isStudioOpen) {
+        renderCompositionToCanvas().then(async cv => {
+            if (!cv) return;
+            const link = document.createElement("a");
+            link.download = `photo-dream-travel-${Date.now()}.png`;
+            link.href = cv.toDataURL("image/png");
+            link.click();
+            try {
+                const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+                if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
+                    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+                }
+            } catch (_) {}
+        });
+        showToast(i18n[currentLang]?.["toast-external-ready"] || "Photo saved & copied!");
+    }
+    return true;
+}
+
+async function openSnsShareModal(preRenderedCanvas = null) {
+    const modal = document.getElementById("sns-share-modal");
+    const previewImg = document.getElementById("sns-share-preview-img");
+    const emptyNote = document.getElementById("sns-share-empty-note");
+    const captionBox = document.getElementById("sns-caption-text");
+    if (!modal) return;
+
+    if (captionBox) {
+        captionBox.value = getDefaultSnsCaption();
+    }
+
+    modal.style.display = "flex";
+    const cv = preRenderedCanvas || (isStudioOpen ? await renderCompositionToCanvas() : null);
+    if (cv && previewImg) {
+        try {
+            previewImg.src = cv.toDataURL("image/png");
+            previewImg.style.display = "block";
+            if (emptyNote) emptyNote.style.display = "none";
+        } catch (_) {
+            previewImg.style.display = "none";
+            if (emptyNote) emptyNote.style.display = "block";
+        }
+    } else {
+        if (previewImg) previewImg.style.display = "none";
+        if (emptyNote) emptyNote.style.display = "block";
+    }
+}
+
+function closeSnsShareModal() {
+    const modal = document.getElementById("sns-share-modal");
+    if (modal) modal.style.display = "none";
+}
+
+async function copySnsCaption() {
+    const captionBox = document.getElementById("sns-caption-text");
+    const text = captionBox?.value || getDefaultSnsCaption();
+    try {
+        await navigator.clipboard.writeText(text);
+        showToast(i18n[currentLang]?.["toast-caption-copied"] || "Caption copied!");
+    } catch (_) {
+        showToast(text);
+    }
+}
+
+async function shareCompositePhoto() {
+    const cv = await renderCompositionToCanvas();
+    const shareUrl = "https://product-bakone.pages.dev/";
+    const cityName = document.getElementById("selected-city-name")?.innerText || "Photo Dream Travel";
+    const shareTitle = `Photo Dream Travel · ${cityName}`;
+    const shareText = document.getElementById("sns-caption-text")?.value?.trim() || getDefaultSnsCaption();
+
+    if (cv && navigator.share) {
+        try {
+            const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+            if (blob) {
+                const file = new File([blob], `travel-${Date.now()}.png`, { type: "image/png" });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: shareTitle, text: shareText });
+                    showToast(i18n[currentLang]?.["toast-share-ready"] || "Shared!");
+                    return;
+                }
+            }
+            await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+            showToast(i18n[currentLang]?.["toast-share-ready"] || "Shared!");
+            return;
+        } catch (e) {
+            if (e && e.name === "AbortError") return;
+        }
+    }
+
+    // Desktop or browsers without Web Share API: open full SNS Share Modal with rendered preview + all platform buttons
+    await openSnsShareModal(cv);
+}
+
+function showToast(msg) {
+    const t = document.getElementById("toast-notification");
+    if (!t) return;
+    t.innerText = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+async function recommendSiteToFriend() {
+    const url = "https://product-bakone.pages.dev/";
+    const text = i18n[currentLang]?.["recommend-share-text"] || "Check out Photo Dream Travel:";
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: document.title,
+                text: text,
+                url: url
+            });
+            showToast(i18n[currentLang]?.["toast-share-ready"] || "Shared!");
+            return;
+        } catch (e) {
+            if (e && e.name === "AbortError") return;
+        }
+    }
+    try {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        showToast(i18n[currentLang]?.["toast-link-copied"] || "Invite link copied!");
+    } catch (_) {
+        showToast(url);
+    }
+}
+
+const showcasePresets = {
+    paris: {
+        placeId: "p1",
+        img: "/showcase/after_paris.jpg",
+        afterKey: "sc-after-paris",
+        captionKey: "sc-caption-paris"
+    },
+    swiss: {
+        placeId: "p19",
+        img: "/showcase/after_swiss.jpg",
+        afterKey: "sc-after-swiss",
+        captionKey: "sc-caption-swiss"
+    },
+    newyork: {
+        placeId: "p6",
+        img: "/showcase/after_newyork.jpg",
+        afterKey: "sc-after-newyork",
+        captionKey: "sc-caption-newyork"
+    },
+    kyoto: {
+        placeId: "p43",
+        img: "/showcase/after_kyoto.jpg",
+        afterKey: "sc-after-kyoto",
+        captionKey: "sc-caption-kyoto"
+    }
+};
+let currentShowcaseCity = "paris";
+
+function updateShowcaseUI() {
+    const preset = showcasePresets[currentShowcaseCity] || showcasePresets.paris;
+    const afterImg = document.getElementById("showcase-after-img");
+    const afterLabel = document.getElementById("showcase-after-label");
+    const captionEl = document.getElementById("showcase-caption");
+    if (afterImg) {
+        afterImg.style.display = "block";
+        if (afterImg.nextElementSibling) afterImg.nextElementSibling.style.display = "none";
+        afterImg.src = preset.img;
+        afterImg.alt = i18n[currentLang]?.[preset.afterKey] || preset.placeId;
+    }
+    if (afterLabel) {
+        afterLabel.setAttribute("data-i18n", preset.afterKey);
+        afterLabel.innerText = i18n[currentLang]?.[preset.afterKey] || afterLabel.innerText;
+    }
+    if (captionEl) {
+        captionEl.setAttribute("data-i18n", preset.captionKey);
+        captionEl.innerText = i18n[currentLang]?.[preset.captionKey] || captionEl.innerText;
+    }
+}
+
+function selectShowcase(cityKey, btn) {
+    if (!showcasePresets[cityKey]) return;
+    currentShowcaseCity = cityKey;
+    document.querySelectorAll('.showcase-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    updateShowcaseUI();
+}
+
+function openShowcaseDestination(withSample = false) {
+    const preset = showcasePresets[currentShowcaseCity] || showcasePresets.paris;
+    const p = places.find(x => x.id === preset.placeId) || places[0];
+    travelToDestination(p.id, p.customImage, withSample);
+}
+
+const popularGalleryItems = [
+    {
+        id: "p1",
+        thumb: "/showcase/after_paris.jpg",
+        tagline: { ko: "파리에서 인생샷", en: "Shot in Paris", ja: "パリで人生ショット", zh: "巴黎打卡大片" },
+        title: { ko: "파리, 프랑스 · 에펠탑", en: "Paris, France · Eiffel Tower", ja: "パリ・エッフェル塔", zh: "法国巴黎 · 埃菲尔铁塔" },
+        cta: { ko: "파리 배경으로 찍기 →", en: "Shoot with Paris →", ja: "パリ背景で撮影 →", zh: "用巴黎背景拍摄 →" }
+    },
+    {
+        id: "p19",
+        thumb: "/showcase/after_swiss.jpg",
+        tagline: { ko: "스위스에서 인생샷", en: "Shot in Switzerland", ja: "スイスで人生ショット", zh: "瑞士打卡大片" },
+        title: { ko: "스위스 · 알프스 & 취리히", en: "Switzerland · Alps & Zurich", ja: "スイス・アルプス＆チューリッヒ", zh: "瑞士 · 阿尔卑斯与苏黎世" },
+        cta: { ko: "스위스 배경으로 찍기 →", en: "Shoot with Swiss Alps →", ja: "スイス背景で撮影 →", zh: "用瑞士背景拍摄 →" }
+    },
+    {
+        id: "p6",
+        thumb: "/showcase/after_newyork.jpg",
+        tagline: { ko: "뉴욕에서 인생샷", en: "Shot in New York", ja: "ニューヨークで人生ショット", zh: "纽约打卡大片" },
+        title: { ko: "뉴욕, 미국 · 타임스퀘어", en: "New York, USA · Times Square", ja: "ニューヨーク・タイムズスクエア", zh: "美国纽约 · 时代广场" },
+        cta: { ko: "뉴욕 배경으로 찍기 →", en: "Shoot with New York →", ja: "NY背景で撮影 →", zh: "用纽约背景拍摄 →" }
+    },
+    {
+        id: "p43",
+        thumb: "/showcase/after_kyoto.jpg",
+        tagline: { ko: "일본에서 인생샷", en: "Shot in Kyoto", ja: "京都で人生ショット", zh: "日本京都打卡大片" },
+        title: { ko: "교토, 일본 · 벚꽃 명소", en: "Kyoto, Japan · Sakura Streets", ja: "京都・桜の名所", zh: "日本京都 · 樱花街道" },
+        cta: { ko: "교토 배경으로 찍기 →", en: "Shoot with Kyoto →", ja: "京都背景で撮影 →", zh: "用京都背景拍摄 →" }
+    },
+    {
+        id: "p13",
+        thumb: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?q=80&w=800&auto=format&fit=crop",
+        tagline: { ko: "그리스에서 인생샷", en: "Shot in Santorini", ja: "サントリーニで人生ショット", zh: "圣托里尼打卡大片" },
+        title: { ko: "산토리니, 그리스 · 이아 마을", en: "Santorini, Greece · Oia Cliff", ja: "サントリーニ・イア村", zh: "希腊圣托里尼 · 伊亚悬崖" },
+        cta: { ko: "산토리니 배경으로 찍기 →", en: "Shoot with Santorini →", ja: "サントリーニで撮影 →", zh: "用圣托里尼背景拍摄 →" }
+    },
+    {
+        id: "p15",
+        thumb: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?q=80&w=800&auto=format&fit=crop",
+        tagline: { ko: "몰디브에서 인생샷", en: "Shot in Maldives", ja: "モルディブで人生ショット", zh: "马尔代夫打卡大片" },
+        title: { ko: "몰디브 · 에메랄드 워터빌라", en: "Maldives · Emerald Lagoon", ja: "モルディブ・水上ヴィラ", zh: "马尔代夫 · 翡翠水上别墅" },
+        cta: { ko: "몰디브 배경으로 찍기 →", en: "Shoot with Maldives →", ja: "モルディブで撮影 →", zh: "用马尔代夫背景拍摄 →" }
+    }
+];
+
+let currentTodayEventPlaceId = "p1";
+
+function renderTodayEventAndPopular() {
+    const dayIdx = new Date().getDate() % popularGalleryItems.length;
+    const featured = popularGalleryItems[dayIdx];
+    currentTodayEventPlaceId = featured.id;
+
+    const eventTitle = document.getElementById("today-event-title");
+    const eventDesc = document.getElementById("today-event-desc");
+    if (eventTitle) {
+        const missionMap = {
+            ko: `오늘의 미션: ${featured.title.ko}에서 인생샷 남기기`,
+            en: `Today's Mission: Create Your Shot in ${featured.title.en}`,
+            ja: `本日のミッション：${featured.title.ja}で記念写真を撮ろう`,
+            zh: `今日推荐任务：打卡 ${featured.title.zh}`
+        };
+        eventTitle.innerText = missionMap[currentLang] || missionMap.ko;
+    }
+    if (eventDesc && i18n[currentLang]?.["event-default-desc"]) {
+        eventDesc.innerText = i18n[currentLang]["event-default-desc"];
+    }
+
+    const grid = document.getElementById("popular-gallery-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
+    popularGalleryItems.forEach(item => {
+        const p = places.find(x => x.id === item.id);
+        const fullImg = p?.customImage || item.thumb;
+        const card = document.createElement("div");
+        card.className = "popular-card";
+        card.onclick = () => travelToDestination(item.id, fullImg);
+
+        const img = document.createElement("img");
+        img.src = item.thumb;
+        img.alt = item.tagline[currentLang] || item.tagline.en;
+        img.setAttribute("referrerpolicy", "no-referrer");
+        img.onerror = () => {
+            if (p?.customImage && img.src !== p.customImage) {
+                img.src = p.customImage;
+            }
+        };
+
+        const body = document.createElement("div");
+        body.className = "popular-card-body";
+        const tag = document.createElement("span");
+        tag.className = "popular-tagline";
+        tag.innerText = item.tagline[currentLang] || item.tagline.en;
+        const h3 = document.createElement("h3");
+        h3.innerText = item.title[currentLang] || item.title.en;
+        const action = document.createElement("div");
+        action.className = "popular-card-action";
+        action.innerText = item.cta[currentLang] || item.cta.en;
+
+        body.appendChild(tag);
+        body.appendChild(h3);
+        body.appendChild(action);
+        card.appendChild(img);
+        card.appendChild(body);
+        grid.appendChild(card);
     });
+}
+
+function launchTodayEvent() {
+    const p = places.find(x => x.id === currentTodayEventPlaceId) || places[0];
+    travelToDestination(p.id, p.customImage);
 }
 
 function openModal(title,desc){
@@ -1533,14 +3695,33 @@ if(searchInput) {
     });
 }
 
-window.onclick = (e) => { if (e.target == document.getElementById("modal")) closeModal(); }
+window.onclick = (e) => {
+    if (e.target == document.getElementById("modal")) closeModal();
+    if (e.target == document.getElementById("sns-share-modal")) closeSnsShareModal();
+}
 
 try {
     initMouseEvents();
     initTouchEvents();
 } catch (e) { console.error("Event init skipped", e); }
 
-const savedLang = localStorage.getItem('preferredLang') || 'ko';
+function detectInitialLanguage() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const qLang = params.get('lang');
+        if (qLang && i18n[qLang]) return qLang;
+    } catch (_) {}
+    const stored = localStorage.getItem('preferredLang');
+    if (stored && i18n[stored]) return stored;
+    const navLang = (navigator.language || navigator.userLanguage || 'ko').toLowerCase();
+    if (navLang.startsWith('ko')) return 'ko';
+    if (navLang.startsWith('ja')) return 'ja';
+    if (navLang.startsWith('zh')) return 'zh';
+    if (navLang.startsWith('en')) return 'en';
+    return 'en';
+}
+
+const savedLang = detectInitialLanguage();
 changeLanguage(savedLang);
 
 // Expose functions globally on window
@@ -1554,10 +3735,27 @@ window.processUserPhoto = processUserPhoto;
 window.toggleWebcam = toggleWebcam;
 window.takeSnapshot = takeSnapshot;
 window.updateUserTransform = updateUserTransform;
+window.applyPrecisionFromCache = applyPrecisionFromCache;
+window.setStudioTool = setStudioTool;
+window.updateBrushSizeLabel = updateBrushSizeLabel;
+window.undoBrushStroke = undoBrushStroke;
 window.reprocessPhoto = reprocessPhoto;
 window.resetTransform = resetTransform;
 window.clearUserPhoto = clearUserPhoto;
 window.captureComposition = captureComposition;
+window.copyCompositeImageToClipboard = copyCompositeImageToClipboard;
+window.shareToSnsPlatform = shareToSnsPlatform;
+window.prepareExternalSnsShare = prepareExternalSnsShare;
+window.openSnsShareModal = openSnsShareModal;
+window.closeSnsShareModal = closeSnsShareModal;
+window.copySnsCaption = copySnsCaption;
+window.shareCompositePhoto = shareCompositePhoto;
+window.recommendSiteToFriend = recommendSiteToFriend;
+window.selectShowcase = selectShowcase;
+window.openShowcaseDestination = openShowcaseDestination;
+window.setStudioRatio = setStudioRatio;
+window.toggleSiteUrlWatermark = toggleSiteUrlWatermark;
+window.launchTodayEvent = launchTodayEvent;
 window.selectTheme = selectTheme;
 window.setFilter = setFilter;
 window.setStamp = setStamp;
@@ -1573,27 +3771,31 @@ function initAdSenseUnits() {
             // Monitor status changes (e.g. filled vs unfilled)
             if (wrapper && !ins._observed) {
                 ins._observed = true;
-                const checkAdStatus = () => {
+                const checkAdStatus = (isFinalCheck = false) => {
                     const status = ins.getAttribute('data-ad-status');
-                    const hasIframe = ins.querySelector('iframe');
-                    const isRendered = (status === 'filled') || (hasIframe && ins.offsetHeight > 20);
-                    
+                    const iframe = ins.querySelector('iframe');
+                    const iframeH = iframe ? Math.max(iframe.offsetHeight || 0, parseInt(iframe.style.height || '0', 10) || 0) : 0;
+                    const isFilled = status === 'filled' && (iframeH > 20 || ins.offsetHeight > 20);
+
                     if (status === 'unfilled') {
                         wrapper.classList.add('is-empty');
                         wrapper.classList.remove('has-ad');
-                    } else if (isRendered) {
+                    } else if (isFilled) {
                         wrapper.classList.add('has-ad');
                         wrapper.classList.remove('is-empty');
+                    } else if (isFinalCheck) {
+                        wrapper.classList.add('is-empty');
+                        wrapper.classList.remove('has-ad');
                     }
                 };
 
                 // Observer for attribute changes on ins
-                const observer = new MutationObserver(checkAdStatus);
+                const observer = new MutationObserver(() => checkAdStatus(false));
                 observer.observe(ins, { attributes: true, childList: true, subtree: true });
-                
-                // Backup check after delays
-                setTimeout(checkAdStatus, 1500);
-                setTimeout(checkAdStatus, 3500);
+
+                // Collapse if AdSense does not fill a real creative within timeout
+                setTimeout(() => checkAdStatus(false), 1500);
+                setTimeout(() => checkAdStatus(true), 4000);
             }
 
             if (!ins.getAttribute('data-adsbygoogle-status')) {

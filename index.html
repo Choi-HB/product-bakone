@@ -108,6 +108,7 @@
 <link rel="stylesheet" href="style.css">
 
 <!-- Libraries for Virtual Studio -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/body-pix"></script>
 <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
@@ -133,9 +134,58 @@
     </div>
 </nav>
 
-<header>
-    <h1 data-i18n="header-title">Photo Dream Travel</h1>
-    <p data-i18n="header-subtitle">Virtual Photo Studio - Travel the World in a Click!</p>
+<header class="hero-showcase">
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <p class="hero-brand-line" data-i18n="hero-brand">방구석 세계여행 포토스튜디오 · 포토 드림 트래블</p>
+            <h1 data-i18n="hero-title">여행 가지 않아도 괜찮아!<br>내 사진 한 장으로 세계 명소 인생샷</h1>
+            <p class="hero-lead" data-i18n="hero-subtitle">집에서 찍은 사진으로 파리, 스위스, 뉴욕, 도쿄까지! 살짝 합성 티가 나도 유쾌한 방구석 여행 인증샷의 재미를 바로 만들어 보세요.</p>
+            <div class="hero-cta-group">
+                <button type="button" class="hero-cta-primary" id="hero-try-selected-btn" onclick="openShowcaseDestination(false)" data-i18n="hero-cta-primary">지금 바로 내 사진 합성하기</button>
+                <button type="button" class="hero-cta-secondary" onclick="openShowcaseDestination(true)" data-i18n="hero-cta-sample">✨ 샘플 사진으로 바로 체험</button>
+                <button type="button" class="hero-cta-ghost" onclick="recommendSiteToFriend()" data-i18n="btn-recommend-friend">💌 친구에게 사이트 추천</button>
+            </div>
+            <p class="hero-trust-line" data-i18n="hero-trust">브라우저 로컬 AI 정밀 누끼 · 살짝 티 나도 유쾌한 합성 재미 · 서버 저장 없이 100% 무료</p>
+        </div>
+
+        <div class="showcase-panel">
+            <div class="showcase-tabs" role="tablist" aria-label="Before and After Showcase">
+                <button type="button" class="showcase-tab active" data-city="paris" onclick="selectShowcase('paris', this)" data-i18n="sc-tab-paris">파리에서 인생샷</button>
+                <button type="button" class="showcase-tab" data-city="swiss" onclick="selectShowcase('swiss', this)" data-i18n="sc-tab-swiss">스위스에서 인생샷</button>
+                <button type="button" class="showcase-tab" data-city="newyork" onclick="selectShowcase('newyork', this)" data-i18n="sc-tab-newyork">뉴욕에서 인생샷</button>
+                <button type="button" class="showcase-tab" data-city="kyoto" onclick="selectShowcase('kyoto', this)" data-i18n="sc-tab-kyoto">일본에서 인생샷</button>
+            </div>
+
+            <div class="showcase-compare">
+                <div class="showcase-frame">
+                    <div class="showcase-frame-head">
+                        <span class="showcase-step-label" data-i18n="sc-before-label">BEFORE · 집에서 찍은 평범한 내 사진</span>
+                    </div>
+                    <div class="showcase-img-wrap">
+                        <img src="/showcase/before_room.jpg" alt="집에서 찍은 평범한 내 사진" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="img-fallback-box" style="display:none;">Room Selfie</div>
+                    </div>
+                </div>
+
+                <div class="showcase-arrow" aria-hidden="true">→</div>
+
+                <div class="showcase-frame showcase-frame-after">
+                    <div class="showcase-frame-head">
+                        <span class="showcase-step-label" id="showcase-after-label" data-i18n="sc-after-paris">AFTER · 파리 에펠탑 앞에서</span>
+                    </div>
+                    <div class="showcase-img-wrap">
+                        <img id="showcase-after-img" src="/showcase/after_paris.jpg" alt="파리 에펠탑 합성 결과" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <div class="img-fallback-box" style="display:none;">Paris Landmark</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-panel-footer">
+                <span id="showcase-caption" data-i18n="sc-caption-paris">방구석 셀카 한 장으로 파리 에펠탑 앞 감성 여행 사진 완성</span>
+                <button type="button" class="showcase-launch-btn" onclick="openShowcaseDestination(false)" data-i18n="sc-launch-btn">이 명소 촬영하기 →</button>
+            </div>
+        </div>
+    </div>
 </header>
 
 <!-- Studio Section (Interactive utility canvas; ads excluded via google-anno-skip and adsbygoogle-noablate) -->
@@ -148,10 +198,32 @@
         <div id="composition-area" class="composition-area">
             <!-- Background is set via JS -->
             <canvas id="user-canvas" class="user-canvas"></canvas>
+            <div id="brush-cursor-ring" class="brush-cursor-ring" style="display:none;"></div>
             <div id="stamp-watermark" class="stamp-overlay-watermark">✈️ Photo Dream Travel</div>
+            <div id="site-url-watermark" class="site-url-watermark">product-bakone.pages.dev</div>
             <div id="loading-overlay" class="loading-overlay" style="display:none;">
                 <div class="spinner"></div>
                 <p data-i18n="studio-processing">Removing Background... (AI)</p>
+            </div>
+        </div>
+
+        <!-- Always-visible Studio SNS Share & Save Bar right below the canvas -->
+        <div id="studio-sns-bar" class="studio-sns-bar">
+            <div class="studio-sns-bar-head">
+                <strong data-i18n="sns-bar-title">📤 완성 사진 저장 &amp; 각종 SNS 공유</strong>
+                <span id="studio-sns-hint" class="studio-sns-hint" data-i18n="sns-bar-hint">사진을 올리거나 샘플로 합성한 뒤 원하는 SNS 버튼을 눌러 바로 공유하세요.</span>
+            </div>
+            <div class="studio-sns-buttons">
+                <button type="button" class="sns-action-btn sns-btn-save" onclick="captureComposition(true)" data-i18n="btn-save-and-share">💾 저장 + 공유창</button>
+                <button type="button" class="sns-action-btn sns-btn-copyimg" onclick="copyCompositeImageToClipboard()" data-i18n="sns-copy-image">📋 사진 복사</button>
+                <button type="button" class="sns-action-btn sns-btn-native" onclick="shareCompositePhoto()" data-i18n="sns-mobile-share">📱 모바일 공유</button>
+                <button type="button" class="sns-action-btn sns-btn-insta" onclick="shareToSnsPlatform('instagram')" data-i18n="sns-instagram">📸 인스타그램</button>
+                <button type="button" class="sns-action-btn sns-btn-tiktok" onclick="shareToSnsPlatform('tiktok')" data-i18n="sns-tiktok">🎵 틱톡</button>
+                <button type="button" class="sns-action-btn sns-btn-kakao" onclick="shareToSnsPlatform('kakao')" data-i18n="sns-kakao-blog">💬 카톡/블로그</button>
+                <a id="sns-link-x" class="sns-action-btn sns-btn-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('x', this)" data-i18n="sns-x">𝕏 X(트위터)</a>
+                <a id="sns-link-fb" class="sns-action-btn sns-btn-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('facebook', this)" data-i18n="sns-facebook">📘 페이스북</a>
+                <a id="sns-link-threads" class="sns-action-btn sns-btn-threads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('threads', this)" data-i18n="sns-threads">🧵 스레드</a>
+                <button type="button" class="sns-action-btn sns-btn-modal" onclick="openSnsShareModal()" data-i18n="sns-open-modal">🖼️ 미리보기·전체공유</button>
             </div>
         </div>
 
@@ -160,18 +232,38 @@
                 <button class="btn-primary" onclick="document.getElementById('user-upload').click()" data-i18n="btn-upload">👤 Upload My Photo</button>
                 <input type="file" id="user-upload" hidden accept="image/*" onchange="processUserPhoto(this)">
                 
-                <button type="button" class="btn-sample-model" onclick="loadSampleAiModel()" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 10px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 6px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);">✨ AI 모델 샘플 사진으로 체험하기</button>
+                <button type="button" class="btn-sample-model" onclick="loadSampleAiModel()" data-i18n="btn-sample-model">✨ AI 모델 샘플 사진으로 체험하기</button>
                 
                 <div class="webcam-controls">
                     <button id="webcam-btn" class="btn-secondary" onclick="toggleWebcam()" data-i18n="btn-webcam-on">📷 Use Webcam</button>
                     <button id="capture-btn" class="btn-capture" onclick="takeSnapshot()" style="display:none;" data-i18n="btn-capture">📸 Capture</button>
                 </div>
                 <video id="webcam-video" autoplay playsinline style="display:none;"></video>
-                <button id="download-comp-btn" class="btn-save" onclick="captureComposition()" style="display:none;" data-i18n="btn-save">💾 Save Photo</button>
+                <button id="download-comp-btn" class="btn-save" onclick="captureComposition(true)" style="display:none;" data-i18n="btn-save">💾 Save Photo</button>
+                <button id="share-comp-btn" class="btn-share-sns" onclick="openSnsShareModal()" style="display:none;" data-i18n="btn-share-sns">📤 SNS에 결과물 공유</button>
+                <button type="button" class="btn-recommend-inner" onclick="recommendSiteToFriend()" data-i18n="btn-recommend-friend">💌 친구에게 사이트 추천</button>
                 <button class="btn-exit-inner" onclick="closeStudio()" data-i18n="btn-exit">❌ Exit Studio</button>
             </div>
 
             <div id="adjust-controls" class="adjust-controls" style="display:none;">
+                <!-- Manual Touch-Up Brush & Drag Mode -->
+                <div class="brush-toolbar">
+                    <div class="brush-toolbar-head">
+                        <label data-i18n="studio-tool-label">🖌️ 터치 보정 &amp; 이동 도구:</label>
+                        <button type="button" id="undo-brush-btn" class="brush-undo-btn" onclick="undoBrushStroke()" disabled data-i18n="btn-undo-brush">↩️ 실행취소</button>
+                    </div>
+                    <div class="brush-mode-pills">
+                        <button type="button" class="brush-tool-btn active" data-mode="move" onclick="setStudioTool('move', this)" data-i18n="tool-move">✋ 위치 이동</button>
+                        <button type="button" class="brush-tool-btn" data-mode="erase" onclick="setStudioTool('erase', this)" data-i18n="tool-erase">🧽 지우개 붓</button>
+                        <button type="button" class="brush-tool-btn" data-mode="restore" onclick="setStudioTool('restore', this)" data-i18n="tool-restore">🖌️ 복원 붓</button>
+                    </div>
+                    <div id="brush-size-row" class="control-row brush-size-row" style="display:none;">
+                        <label data-i18n="ctrl-brush-size">⭕ 붓 크기:</label>
+                        <input type="range" id="brush-size" min="10" max="90" step="2" value="32" oninput="updateBrushSizeLabel(this.value)">
+                        <span id="brush-size-val" class="brush-size-val">32px</span>
+                    </div>
+                </div>
+
                 <div class="sliders-grid">
                     <div class="control-row">
                         <label data-i18n="ctrl-size">📏 Size:</label>
@@ -179,7 +271,7 @@
                     </div>
                     <div class="control-row">
                         <label data-i18n="ctrl-precision">✨ Precision:</label>
-                        <input type="range" id="user-threshold" min="0.1" max="0.9" step="0.05" value="0.6" onchange="reprocessPhoto()">
+                        <input type="range" id="user-threshold" min="0.15" max="0.94" step="0.02" value="0.48" oninput="applyPrecisionFromCache()" onchange="applyPrecisionFromCache()">
                     </div>
                     <div class="control-row">
                         <label data-i18n="ctrl-horiz">↔️ Horiz:</label>
@@ -188,6 +280,17 @@
                     <div class="control-row">
                         <label data-i18n="ctrl-vert">↕️ Vert:</label>
                         <input type="range" id="user-pos-y" min="-100" max="100" step="1" value="0" oninput="updateUserTransform()">
+                    </div>
+                </div>
+
+                <!-- SNS Aspect Ratio Presets -->
+                <div class="filter-row">
+                    <label data-i18n="studio-ratio-label">📐 SNS 공유용 비율:</label>
+                    <div class="filter-pills">
+                        <button type="button" class="ratio-btn active" onclick="setStudioRatio('auto', this)" data-i18n="ratio-auto">원본 비율</button>
+                        <button type="button" class="ratio-btn" onclick="setStudioRatio('1:1', this)" data-i18n="ratio-square">1:1 인스타 피드</button>
+                        <button type="button" class="ratio-btn" onclick="setStudioRatio('9:16', this)" data-i18n="ratio-reels">9:16 릴스/쇼츠</button>
+                        <button type="button" class="ratio-btn" onclick="setStudioRatio('16:9', this)" data-i18n="ratio-wide">16:9 와이드</button>
                     </div>
                 </div>
                 
@@ -215,13 +318,21 @@
                     </div>
                 </div>
 
+                <!-- Small Site URL Option -->
+                <div class="watermark-toggle-row">
+                    <label class="watermark-checkbox-label">
+                        <input type="checkbox" id="toggle-url-watermark" checked onchange="toggleSiteUrlWatermark(this.checked)">
+                        <span data-i18n="studio-url-toggle">사진 하단에 작은 사이트 주소 표시 (product-bakone.pages.dev)</span>
+                    </label>
+                </div>
+
                 <div class="control-btns">
                     <button class="btn-reset" onclick="resetTransform()" data-i18n="btn-reset-pos">Reset Pos</button>
                     <button class="btn-clear" onclick="clearUserPhoto()" data-i18n="btn-reset">Clear Photo</button>
                 </div>
             </div>
         </div>
-        <p class="studio-tip" data-i18n="studio-tip">* Clearer person photos yield better background removal results</p>
+        <p class="studio-tip" data-i18n="studio-tip">* 남은 배경이나 어색한 경계는 '🧽 지우개 붓'과 '✨ 정밀도'로 다듬어 보세요! 살짝 합성 티가 나도 유쾌한 방구석 여행 재미가 살아납니다.</p>
     </div>
 </section>
 
@@ -238,21 +349,123 @@
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
 
-    <!-- How it works guide -->
-    <section class="guide-section">
-        <div class="guide-card">
-            <h3 data-i18n="guide-how-title">💡 How to Use</h3>
-            <ul data-i18n="guide-how-list">
-                <li>Select your desired destination from the list</li>
-                <li>Turn on 'Webcam' or click 'Upload Photo' to load your image</li>
-                <li>AI automatically removes the background and composites it with the destination</li>
-                <li>Use sliders to adjust size and position</li>
-                <li>Click 'Save Photo' to keep your special memory</li>
-            </ul>
+    <!-- Simple 3-Step Guide -->
+    <section class="steps-guide-section">
+        <div class="section-head-block">
+            <h2 data-i18n="steps-title">딱 3단계로 완성하는 방구석 세계여행 인생샷</h2>
+            <p data-i18n="steps-subtitle">복잡한 편집 프로그램 없이 클릭 몇 번으로 자연스러운 여행 기념 사진을 만들어 보세요.</p>
         </div>
-        <div class="guide-card">
-            <h3 data-i18n="guide-tips-title">✈️ Travel Inspiration & Tips</h3>
-            <p data-i18n="guide-tips-text">Explore over 50 landmarks worldwide virtually. From the Eiffel Tower in Paris to the Northern Lights in Iceland, preview your next trip. Learn about history and culture through detailed information for each spot. Virtual travel is a great way to reduce stress and dream of new adventures.</p>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">STEP 01</div>
+                <h3 data-i18n="step1-title">원하는 세계 명소 선택</h3>
+                <p data-i18n="step1-desc">파리 에펠탑, 스위스 알프스, 뉴욕 타임스퀘어, 일본 교토 등 50여 개 랜드마크 중 떠나고 싶은 곳을 고르세요.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">STEP 02</div>
+                <h3 data-i18n="step2-title">내 사진 올리기 · AI 배경제거 &amp; 정밀 보정</h3>
+                <p data-i18n="step2-desc">셀카를 업로드하면 브라우저 로컬 AI가 배경을 지워줍니다. 남거나 지워진 부분은 '✨ 정밀도' 슬라이더와 '🧽 지우개 붓·🖌️ 복원 붓'으로 섬세하게 다듬어 합성 완성도를 높여보세요.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">STEP 03</div>
+                <h3 data-i18n="step3-title">비율·필터 조정 후 저장 &amp; 공유</h3>
+                <p data-i18n="step3-desc">인스타 1:1 또는 릴스 9:16 비율, 골든 아워 필터와 여행 스탬프를 더해 저장하고 SNS에 바로 공유하세요.</p>
+            </div>
+        </div>
+
+        <!-- Technical Differentiation Block -->
+        <div class="tech-diff-box">
+            <div class="tech-diff-header">
+                <h3 data-i18n="tech-diff-title">생성형 AI 이미지와 무엇이 다른가요?</h3>
+                <p data-i18n="tech-diff-lead">포토 드림 트래블은 AI가 가짜 얼굴을 새로 그려내는 서비스가 아닙니다. MediaPipe &amp; TensorFlow.js로 내 실제 모습만 분리해 올리기 때문에 살짝 합성한 듯한 유쾌한 B급 감성 재미까지 그대로 살아납니다.</p>
+            </div>
+            <div class="tech-diff-grid">
+                <div class="tech-diff-item">
+                    <strong data-i18n="tech-d1-title">1. 내 얼굴과 표정 왜곡 없이 100% 보존</strong>
+                    <p data-i18n="tech-d1-desc">생성형 AI처럼 닮았지만 다른 사람처럼 변하지 않습니다. 내 실제 사진 속 표정, 옷차림, 분위기를 그대로 세계 명소 배경 위에 올려 자연스러운 합성을 완성합니다.</p>
+                </div>
+                <div class="tech-diff-item">
+                    <strong data-i18n="tech-d2-title">2. 서버 전송 ZERO · 내 브라우저 안에서 즉시 처리</strong>
+                    <p data-i18n="tech-d2-desc">내 사진이 외부 서버로 절대 전송되거나 저장되지 않습니다. 모든 인체 세그멘테이션 연산이 내 기기에서 직접 실행되어 개인정보가 안전하게 보호됩니다.</p>
+                </div>
+                <div class="tech-diff-item">
+                    <strong data-i18n="tech-d3-title">3. 세밀한 위치·정밀도·색감 톤 매칭</strong>
+                    <p data-i18n="tech-d3-desc">단순 자동 결과물에 그치지 않고, 크기·위치 드래그, 경계 정밀도 슬라이더, 골든 아워·빈티지 필터로 배경 조명과 자연스럽게 어우러지도록 직접 다듬을 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Today's Landmark Event & Popular Photo Gallery -->
+    <section class="community-showcase-section">
+        <div id="today-event-banner" class="today-event-banner">
+            <div class="today-event-copy">
+                <p class="today-event-kicker" data-i18n="event-kicker">TODAY'S LANDMARK EVENT · 오늘의 명소 사진 이벤트</p>
+                <h2 id="today-event-title" data-i18n="event-default-title">오늘의 미션: 파리 에펠탑 앞에서 감성 여행 사진 남기기</h2>
+                <p id="today-event-desc" data-i18n="event-default-desc">오늘의 추천 명소 배경에 내 사진을 합성해 보세요. 골든 아워 필터와 사이트 주소 옵션을 켜고 친구들과 공유해 보세요!</p>
+            </div>
+            <div class="today-event-actions">
+                <button type="button" class="btn-event-go" id="today-event-btn" onclick="launchTodayEvent()" data-i18n="event-btn-go">오늘의 명소 촬영하기 →</button>
+                <button type="button" class="btn-event-invite" onclick="recommendSiteToFriend()" data-i18n="btn-recommend-friend">💌 친구에게 사이트 추천</button>
+            </div>
+        </div>
+
+        <div class="popular-gallery-block">
+            <div class="popular-gallery-head">
+                <div>
+                    <h2 data-i18n="popular-title">인기 명소 사진 갤러리 · 인생샷 베스트 6</h2>
+                    <p data-i18n="popular-subtitle">방문자들이 가장 많이 찾는 인기 여행지입니다. 마음에 드는 장소를 눌러 바로 스튜디오를 열어보세요.</p>
+                </div>
+                <button type="button" class="btn-recommend-inline" onclick="recommendSiteToFriend()" data-i18n="btn-copy-invite">🔗 초대 링크 복사하기</button>
+            </div>
+            <div id="popular-gallery-grid" class="popular-gallery-grid">
+                <!-- Dynamically localized cards hydrated by JS, with static fallback below -->
+                <div class="popular-card" onclick="travelToDestination('p1', 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1920&auto=format&fit=crop')">
+                    <img src="/showcase/after_paris.jpg" alt="파리에서 인생샷" referrerpolicy="no-referrer">
+                    <div class="popular-card-body">
+                        <span class="popular-tagline">파리에서 인생샷</span>
+                        <h3>파리, 프랑스 · 에펠탑</h3>
+                    </div>
+                </div>
+                <div class="popular-card" onclick="travelToDestination('p19', 'https://images.unsplash.com/photo-1664459937096-d395cd77f8b8?q=80&w=1920&auto=format&fit=crop')">
+                    <img src="/showcase/after_swiss.jpg" alt="스위스에서 인생샷" referrerpolicy="no-referrer">
+                    <div class="popular-card-body">
+                        <span class="popular-tagline">스위스에서 인생샷</span>
+                        <h3>스위스 · 알프스 &amp; 취리히</h3>
+                    </div>
+                </div>
+                <div class="popular-card" onclick="travelToDestination('p6', 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1920&auto=format&fit=crop')">
+                    <img src="/showcase/after_newyork.jpg" alt="뉴욕에서 인생샷" referrerpolicy="no-referrer">
+                    <div class="popular-card-body">
+                        <span class="popular-tagline">뉴욕에서 인생샷</span>
+                        <h3>뉴욕 · 타임스퀘어</h3>
+                    </div>
+                </div>
+                <div class="popular-card" onclick="travelToDestination('p43', 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?q=80&w=1920&auto=format&fit=crop')">
+                    <img src="/showcase/after_kyoto.jpg" alt="일본에서 인생샷" referrerpolicy="no-referrer">
+                    <div class="popular-card-body">
+                        <span class="popular-tagline">일본에서 인생샷</span>
+                        <h3>일본 교토 · 벚꽃 명소</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visible Landing Page SNS Share Hub -->
+        <div class="landing-sns-bar">
+            <div class="landing-sns-copy">
+                <strong data-i18n="landing-sns-title">📲 내가 만든 세계여행 인생샷, 각종 SNS에 바로 자랑하세요</strong>
+                <p data-i18n="landing-sns-desc">합성 완료 후 사진 복사 또는 저장 버튼으로 인스타그램, 틱톡, 카카오톡, 네이버 블로그, X, 페이스북, 스레드에 손쉽게 올릴 수 있습니다.</p>
+            </div>
+            <div class="landing-sns-actions">
+                <button type="button" class="sns-chip-btn sns-chip-insta" onclick="openShowcaseDestination(true)" data-i18n="landing-sns-try-sample">✨ 샘플 사진으로 SNS 공유 체험</button>
+                <a class="sns-chip-btn sns-chip-tiktok" href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer" data-i18n="sns-tiktok">🎵 틱톡</a>
+                <a class="sns-chip-btn sns-chip-x" href="https://twitter.com/intent/tweet?text=%EB%B0%A9%EA%B5%AC%EC%84%9D%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89%20%ED%8F%AC%ED%86%A0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20-%20%EB%82%B4%20%EC%82%AC%EC%A7%84%20%ED%95%9C%20%EC%9E%A5%EC%9C%BC%EB%A1%9C%20%ED%8C%8C%EB%A6%AC%C2%B7%EC%8A%A4%EC%9C%84%EC%8A%A4%C2%B7%EB%89%B4%EC%9A%95%20%EC%9D%B8%EC%83%9D%EC%83%B7!&url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" data-i18n="sns-x">𝕏 X(트위터)</a>
+                <a class="sns-chip-btn sns-chip-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" data-i18n="sns-facebook">📘 페이스북</a>
+                <a class="sns-chip-btn sns-chip-threads" href="https://www.threads.net/intent/post?text=%EB%B0%A9%EA%B5%AC%EC%84%9D%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89%20%ED%8F%AC%ED%86%A0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" data-i18n="sns-threads">🧵 스레드</a>
+                <a class="sns-chip-btn sns-chip-naver" href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F&title=%ED%8F%AC%ED%86%A0%20%EB%93%9C%EB%A6%BC%20%ED%8A%B8%EB%9E%98%EB%B8%94%20-%20%EB%B0%A9%EA%B5%AC%EC%84%9D%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89%20%ED%8F%AC%ED%86%A0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener noreferrer" data-i18n="sns-naver">🟩 네이버 공유</a>
+                <button type="button" class="sns-chip-btn sns-chip-copy" onclick="recommendSiteToFriend()" data-i18n="btn-copy-invite">🔗 초대 링크 복사하기</button>
+            </div>
         </div>
     </section>
 
@@ -553,6 +766,42 @@
     </div>
 </div>
 
+<!-- Result Preview & Multi-Platform SNS Share Modal -->
+<div id="sns-share-modal" class="modal adsbygoogle-noablate" google-anno-skip="true">
+    <div class="modal-content sns-share-modal-content">
+        <span class="close" onclick="closeSnsShareModal()">&times;</span>
+        <h2 data-i18n="sns-modal-title">📤 완성된 여행 사진 SNS 공유하기</h2>
+        <p class="sns-modal-subtitle" data-i18n="sns-modal-subtitle">아래 합성 사진을 저장하거나 복사한 뒤 원하는 SNS 플랫폼에 바로 올려보세요.</p>
+
+        <div class="sns-preview-wrap">
+            <img id="sns-share-preview-img" src="" alt="Composite preview" style="display:none;">
+            <div id="sns-share-empty-note" class="sns-share-empty-note" data-i18n="sns-modal-empty">아직 합성된 인물 사진이 없습니다. 배경 링크를 공유하거나 스튜디오에서 먼저 사진을 올려보세요.</div>
+        </div>
+
+        <div class="sns-caption-box">
+            <label for="sns-caption-text" data-i18n="sns-caption-label">✍️ 추천 해시태그 &amp; 글 문구 (수정 가능):</label>
+            <textarea id="sns-caption-text" rows="2"></textarea>
+            <button type="button" class="sns-copy-caption-btn" onclick="copySnsCaption()" data-i18n="sns-copy-caption">📋 글·해시태그 복사</button>
+        </div>
+
+        <div class="sns-platform-grid">
+            <button type="button" class="sns-plat-btn sns-btn-save" onclick="captureComposition(false)" data-i18n="btn-save">💾 사진 저장</button>
+            <button type="button" class="sns-plat-btn sns-btn-copyimg" onclick="copyCompositeImageToClipboard()" data-i18n="sns-copy-image">📋 사진 복사</button>
+            <button type="button" class="sns-plat-btn sns-btn-native" onclick="shareCompositePhoto()" data-i18n="sns-mobile-share">📱 모바일 공유</button>
+            <button type="button" class="sns-plat-btn sns-btn-insta" onclick="shareToSnsPlatform('instagram')" data-i18n="sns-instagram">📸 인스타그램</button>
+            <button type="button" class="sns-plat-btn sns-btn-tiktok" onclick="shareToSnsPlatform('tiktok')" data-i18n="sns-tiktok">🎵 틱톡</button>
+            <button type="button" class="sns-plat-btn sns-btn-kakao" onclick="shareToSnsPlatform('kakao')" data-i18n="sns-kakao-blog">💬 카톡/블로그</button>
+            <a id="modal-sns-x" class="sns-plat-btn sns-btn-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('x', this)" data-i18n="sns-x">𝕏 X(트위터)</a>
+            <a id="modal-sns-fb" class="sns-plat-btn sns-btn-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('facebook', this)" data-i18n="sns-facebook">📘 페이스북</a>
+            <a id="modal-sns-threads" class="sns-plat-btn sns-btn-threads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('threads', this)" data-i18n="sns-threads">🧵 스레드</a>
+            <a id="modal-sns-naver" class="sns-plat-btn sns-btn-naver" href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('naver', this)" data-i18n="sns-naver">🟩 네이버 공유</a>
+            <a id="modal-sns-reddit" class="sns-plat-btn sns-btn-reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('reddit', this)" data-i18n="sns-reddit">🟠 레딧(Reddit)</a>
+        </div>
+
+        <button type="button" class="btn-secondary" style="margin-top: 14px;" onclick="closeSnsShareModal()" data-i18n="btn-close">Close</button>
+    </div>
+</div>
+
 <footer>
     <div class="policy-links">
         <a href="index.html" data-i18n="nav-home">Home</a> |
@@ -563,6 +812,8 @@
     </div>
     <p data-i18n="footer-copyright">© 2026 Photo Dream Travel. All rights reserved.</p>
 </footer>
+
+<div id="toast-notification" class="toast-notification" role="status" aria-live="polite"></div>
 
 <script src="main.js"></script>
 
