@@ -122,6 +122,7 @@ const i18n = {
         "btn-copy-invite": "🔗 초대 링크 복사하기",
         "btn-sample-model": "✨ AI 모델 샘플 사진으로 체험하기",
         "btn-share-sns": "📤 SNS에 결과물 공유",
+        "btn-save-share-unified": "📤 완성 사진 & 각종 SNS 공유",
         "sc-tab-paris": "파리에서 인생샷",
         "sc-tab-swiss": "스위스에서 인생샷",
         "sc-tab-newyork": "뉴욕에서 인생샷",
@@ -329,6 +330,7 @@ const i18n = {
         "btn-copy-invite": "🔗 Copy Invite Link",
         "btn-sample-model": "✨ Try With Sample AI Model Photo",
         "btn-share-sns": "📤 Share Result to Social",
+        "btn-save-share-unified": "📤 Save & Share Photo to SNS",
         "sc-tab-paris": "Shot in Paris",
         "sc-tab-swiss": "Shot in Swiss Alps",
         "sc-tab-newyork": "Shot in New York",
@@ -536,6 +538,7 @@ const i18n = {
         "btn-copy-invite": "🔗 招待リンクをコピー",
         "btn-sample-model": "✨ AIサンプル写真で試してみる",
         "btn-share-sns": "📤 SNSで結果をシェア",
+        "btn-save-share-unified": "📤 完成写真・各種SNSシェア",
         "sc-tab-paris": "パリで一枚",
         "sc-tab-swiss": "スイスで一枚",
         "sc-tab-newyork": "ニューヨークで一枚",
@@ -743,6 +746,7 @@ const i18n = {
         "btn-copy-invite": "🔗 复制邀请链接",
         "btn-sample-model": "✨ 使用AI示例照片体验",
         "btn-share-sns": "📤 分享结果到社交平台",
+        "btn-save-share-unified": "📤 保存成品与各社交平台分享",
         "sc-tab-paris": "巴黎打卡照",
         "sc-tab-swiss": "瑞士打卡照",
         "sc-tab-newyork": "纽约打卡照",
@@ -1833,17 +1837,33 @@ async function processUserPhoto(input) {
 async function loadSampleAiModel() {
     const o = document.getElementById("loading-overlay");
     if (o) o.style.display = "flex";
-    const img = new Image();
-    img.crossOrigin = "anonymous";
-    img.onload = async () => {
-        currentUserImg = img;
-        await performBackgroundRemoval(img);
+    const candidates = [
+        "/promo/scene1_room_selfie.jpg",
+        "/public/promo/scene1_room_selfie.jpg",
+        "promo/scene1_room_selfie.jpg",
+        "/showcase/before_room.jpg",
+        "/public/showcase/before_room.jpg"
+    ];
+    let idx = 0;
+    const tryLoad = () => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = async () => {
+            currentUserImg = img;
+            await performBackgroundRemoval(img);
+        };
+        img.onerror = () => {
+            idx++;
+            if (idx < candidates.length) {
+                tryLoad();
+            } else {
+                if (o) o.style.display = "none";
+                showToast(i18n[currentLang]?.["alert-error"] || "AI 샘플 이미지를 불러올 수 없습니다.");
+            }
+        };
+        img.src = candidates[idx];
     };
-    img.onerror = () => {
-        if (o) o.style.display = "none";
-        alert("AI 샘플 이미지를 불러올 수 없습니다.");
-    };
-    img.src = "/promo/scene1_room_selfie.jpg";
+    tryLoad();
 }
 window.loadSampleAiModel = loadSampleAiModel;
 
@@ -3350,7 +3370,11 @@ function prepareExternalSnsShare(platform, anchorEl) {
     const encText = encodeURIComponent(caption);
 
     if (anchorEl) {
-        if (platform === "x") {
+        if (platform === "instagram") {
+            anchorEl.href = "https://www.instagram.com/";
+        } else if (platform === "tiktok") {
+            anchorEl.href = "https://www.tiktok.com/upload";
+        } else if (platform === "x") {
             anchorEl.href = `https://twitter.com/intent/tweet?text=${encText}`;
         } else if (platform === "facebook") {
             anchorEl.href = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`;
@@ -3366,7 +3390,7 @@ function prepareExternalSnsShare(platform, anchorEl) {
         }
     }
 
-    // If user already has a composite in the studio, save & copy image asynchronously without blocking link navigation
+    // Save & copy composite image + caption in background without blocking external navigation
     if (isStudioOpen) {
         renderCompositionToCanvas().then(async cv => {
             if (!cv) return;
@@ -3378,10 +3402,20 @@ function prepareExternalSnsShare(platform, anchorEl) {
                 const blob = await new Promise(res => cv.toBlob(res, "image/png"));
                 if (blob && navigator.clipboard && typeof ClipboardItem !== "undefined") {
                     await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+                } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(caption);
                 }
-            } catch (_) {}
+            } catch (_) {
+                try { await navigator.clipboard.writeText(caption); } catch (_) {}
+            }
         });
-        showToast(i18n[currentLang]?.["toast-external-ready"] || "Photo saved & copied!");
+        if (platform === "instagram") {
+            showToast(i18n[currentLang]?.["toast-insta-ready"] || "Photo saved! Upload directly on Instagram.");
+        } else if (platform === "tiktok") {
+            showToast(i18n[currentLang]?.["toast-tiktok-ready"] || "Photo saved! Upload directly on TikTok.");
+        } else {
+            showToast(i18n[currentLang]?.["toast-external-ready"] || "Photo saved & copied!");
+        }
     }
     return true;
 }
@@ -3430,7 +3464,7 @@ async function copySnsCaption() {
     }
 }
 
-async function shareCompositePhoto() {
+async function shareCompositeNativeOnly() {
     const cv = await renderCompositionToCanvas();
     const shareUrl = "https://product-bakone.pages.dev/";
     const cityName = document.getElementById("selected-city-name")?.innerText || "Photo Dream Travel";
@@ -3455,8 +3489,33 @@ async function shareCompositePhoto() {
             if (e && e.name === "AbortError") return;
         }
     }
+    await copyCompositeImageToClipboard();
+}
 
-    // Desktop or browsers without Web Share API: open full SNS Share Modal with rendered preview + all platform buttons
+async function shareCompositePhoto() {
+    const cv = await renderCompositionToCanvas();
+    const cityName = document.getElementById("selected-city-name")?.innerText || "Photo Dream Travel";
+    const shareTitle = `Photo Dream Travel · ${cityName}`;
+    const shareText = document.getElementById("sns-caption-text")?.value?.trim() || getDefaultSnsCaption();
+
+    // On mobile browsers supporting native file sharing, show the device app-picker directly
+    if (cv && navigator.share && navigator.canShare) {
+        try {
+            const blob = await new Promise(res => cv.toBlob(res, "image/png"));
+            if (blob) {
+                const file = new File([blob], `travel-${Date.now()}.png`, { type: "image/png" });
+                if (navigator.canShare({ files: [file] })) {
+                    await navigator.share({ files: [file], title: shareTitle, text: shareText });
+                    showToast(i18n[currentLang]?.["toast-share-ready"] || "Shared!");
+                    return;
+                }
+            }
+        } catch (e) {
+            if (e && e.name === "AbortError") return;
+        }
+    }
+
+    // On PC / unsupported browsers: open the unified SNS Share & Save Modal with all platforms
     await openSnsShareModal(cv);
 }
 
@@ -3527,6 +3586,7 @@ function updateShowcaseUI() {
     const afterLabel = document.getElementById("showcase-after-label");
     const captionEl = document.getElementById("showcase-caption");
     if (afterImg) {
+        afterImg.dataset.retried = "";
         afterImg.style.display = "block";
         if (afterImg.nextElementSibling) afterImg.nextElementSibling.style.display = "none";
         afterImg.src = preset.img;
@@ -3638,6 +3698,11 @@ function renderTodayEventAndPopular() {
         img.alt = item.tagline[currentLang] || item.tagline.en;
         img.setAttribute("referrerpolicy", "no-referrer");
         img.onerror = () => {
+            if (!img.dataset.retried && item.thumb.startsWith("/showcase/")) {
+                img.dataset.retried = "1";
+                img.src = item.thumb.replace("/showcase/", "/public/showcase/");
+                return;
+            }
             if (p?.customImage && img.src !== p.customImage) {
                 img.src = p.customImage;
             }
@@ -3750,6 +3815,7 @@ window.openSnsShareModal = openSnsShareModal;
 window.closeSnsShareModal = closeSnsShareModal;
 window.copySnsCaption = copySnsCaption;
 window.shareCompositePhoto = shareCompositePhoto;
+window.shareCompositeNativeOnly = shareCompositeNativeOnly;
 window.recommendSiteToFriend = recommendSiteToFriend;
 window.selectShowcase = selectShowcase;
 window.openShowcaseDestination = openShowcaseDestination;

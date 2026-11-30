@@ -162,7 +162,7 @@
                         <span class="showcase-step-label" data-i18n="sc-before-label">BEFORE · 집에서 찍은 평범한 내 사진</span>
                     </div>
                     <div class="showcase-img-wrap">
-                        <img src="/showcase/before_room.jpg" alt="집에서 찍은 평범한 내 사진" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <img src="/showcase/before_room.jpg" alt="집에서 찍은 평범한 내 사진" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='/public/showcase/before_room.jpg';return;}this.style.display='none';this.nextElementSibling.style.display='flex';">
                         <div class="img-fallback-box" style="display:none;">Room Selfie</div>
                     </div>
                 </div>
@@ -174,7 +174,7 @@
                         <span class="showcase-step-label" id="showcase-after-label" data-i18n="sc-after-paris">AFTER · 파리 에펠탑 앞에서</span>
                     </div>
                     <div class="showcase-img-wrap">
-                        <img id="showcase-after-img" src="/showcase/after_paris.jpg" alt="파리 에펠탑 합성 결과" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                        <img id="showcase-after-img" src="/showcase/after_paris.jpg" alt="파리 에펠탑 합성 결과" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried&&this.src.indexOf('/public/')===-1){this.dataset.retried='1';this.src=this.src.replace('/showcase/','/public/showcase/');return;}this.style.display='none';this.nextElementSibling.style.display='flex';">
                         <div class="img-fallback-box" style="display:none;">Paris Landmark</div>
                     </div>
                 </div>
@@ -207,26 +207,6 @@
             </div>
         </div>
 
-        <!-- Always-visible Studio SNS Share & Save Bar right below the canvas -->
-        <div id="studio-sns-bar" class="studio-sns-bar">
-            <div class="studio-sns-bar-head">
-                <strong data-i18n="sns-bar-title">📤 완성 사진 저장 &amp; 각종 SNS 공유</strong>
-                <span id="studio-sns-hint" class="studio-sns-hint" data-i18n="sns-bar-hint">사진을 올리거나 샘플로 합성한 뒤 원하는 SNS 버튼을 눌러 바로 공유하세요.</span>
-            </div>
-            <div class="studio-sns-buttons">
-                <button type="button" class="sns-action-btn sns-btn-save" onclick="captureComposition(true)" data-i18n="btn-save-and-share">💾 저장 + 공유창</button>
-                <button type="button" class="sns-action-btn sns-btn-copyimg" onclick="copyCompositeImageToClipboard()" data-i18n="sns-copy-image">📋 사진 복사</button>
-                <button type="button" class="sns-action-btn sns-btn-native" onclick="shareCompositePhoto()" data-i18n="sns-mobile-share">📱 모바일 공유</button>
-                <button type="button" class="sns-action-btn sns-btn-insta" onclick="shareToSnsPlatform('instagram')" data-i18n="sns-instagram">📸 인스타그램</button>
-                <button type="button" class="sns-action-btn sns-btn-tiktok" onclick="shareToSnsPlatform('tiktok')" data-i18n="sns-tiktok">🎵 틱톡</button>
-                <button type="button" class="sns-action-btn sns-btn-kakao" onclick="shareToSnsPlatform('kakao')" data-i18n="sns-kakao-blog">💬 카톡/블로그</button>
-                <a id="sns-link-x" class="sns-action-btn sns-btn-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('x', this)" data-i18n="sns-x">𝕏 X(트위터)</a>
-                <a id="sns-link-fb" class="sns-action-btn sns-btn-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('facebook', this)" data-i18n="sns-facebook">📘 페이스북</a>
-                <a id="sns-link-threads" class="sns-action-btn sns-btn-threads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('threads', this)" data-i18n="sns-threads">🧵 스레드</a>
-                <button type="button" class="sns-action-btn sns-btn-modal" onclick="openSnsShareModal()" data-i18n="sns-open-modal">🖼️ 미리보기·전체공유</button>
-            </div>
-        </div>
-
         <div class="studio-controls">
             <div class="upload-zone">
                 <button class="btn-primary" onclick="document.getElementById('user-upload').click()" data-i18n="btn-upload">👤 Upload My Photo</button>
@@ -239,8 +219,7 @@
                     <button id="capture-btn" class="btn-capture" onclick="takeSnapshot()" style="display:none;" data-i18n="btn-capture">📸 Capture</button>
                 </div>
                 <video id="webcam-video" autoplay playsinline style="display:none;"></video>
-                <button id="download-comp-btn" class="btn-save" onclick="captureComposition(true)" style="display:none;" data-i18n="btn-save">💾 Save Photo</button>
-                <button id="share-comp-btn" class="btn-share-sns" onclick="openSnsShareModal()" style="display:none;" data-i18n="btn-share-sns">📤 SNS에 결과물 공유</button>
+                <button id="share-comp-btn" type="button" class="btn-share-sns" onclick="shareCompositePhoto()" style="display:none;" data-i18n="btn-save-share-unified">📤 완성 사진 &amp; 각종 SNS 공유</button>
                 <button type="button" class="btn-recommend-inner" onclick="recommendSiteToFriend()" data-i18n="btn-recommend-friend">💌 친구에게 사이트 추천</button>
                 <button class="btn-exit-inner" onclick="closeStudio()" data-i18n="btn-exit">❌ Exit Studio</button>
             </div>
@@ -421,50 +400,33 @@
             <div id="popular-gallery-grid" class="popular-gallery-grid">
                 <!-- Dynamically localized cards hydrated by JS, with static fallback below -->
                 <div class="popular-card" onclick="travelToDestination('p1', 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1920&auto=format&fit=crop')">
-                    <img src="/showcase/after_paris.jpg" alt="파리에서 인생샷" referrerpolicy="no-referrer">
+                    <img src="/showcase/after_paris.jpg" alt="파리에서 인생샷" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='/public/showcase/after_paris.jpg';}">
                     <div class="popular-card-body">
                         <span class="popular-tagline">파리에서 인생샷</span>
                         <h3>파리, 프랑스 · 에펠탑</h3>
                     </div>
                 </div>
                 <div class="popular-card" onclick="travelToDestination('p19', 'https://images.unsplash.com/photo-1664459937096-d395cd77f8b8?q=80&w=1920&auto=format&fit=crop')">
-                    <img src="/showcase/after_swiss.jpg" alt="스위스에서 인생샷" referrerpolicy="no-referrer">
+                    <img src="/showcase/after_swiss.jpg" alt="스위스에서 인생샷" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='/public/showcase/after_swiss.jpg';}">
                     <div class="popular-card-body">
                         <span class="popular-tagline">스위스에서 인생샷</span>
                         <h3>스위스 · 알프스 &amp; 취리히</h3>
                     </div>
                 </div>
                 <div class="popular-card" onclick="travelToDestination('p6', 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=1920&auto=format&fit=crop')">
-                    <img src="/showcase/after_newyork.jpg" alt="뉴욕에서 인생샷" referrerpolicy="no-referrer">
+                    <img src="/showcase/after_newyork.jpg" alt="뉴욕에서 인생샷" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='/public/showcase/after_newyork.jpg';}">
                     <div class="popular-card-body">
                         <span class="popular-tagline">뉴욕에서 인생샷</span>
                         <h3>뉴욕 · 타임스퀘어</h3>
                     </div>
                 </div>
                 <div class="popular-card" onclick="travelToDestination('p43', 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?q=80&w=1920&auto=format&fit=crop')">
-                    <img src="/showcase/after_kyoto.jpg" alt="일본에서 인생샷" referrerpolicy="no-referrer">
+                    <img src="/showcase/after_kyoto.jpg" alt="일본에서 인생샷" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='/public/showcase/after_kyoto.jpg';}">
                     <div class="popular-card-body">
                         <span class="popular-tagline">일본에서 인생샷</span>
                         <h3>일본 교토 · 벚꽃 명소</h3>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- Visible Landing Page SNS Share Hub -->
-        <div class="landing-sns-bar">
-            <div class="landing-sns-copy">
-                <strong data-i18n="landing-sns-title">📲 내가 만든 세계여행 인생샷, 각종 SNS에 바로 자랑하세요</strong>
-                <p data-i18n="landing-sns-desc">합성 완료 후 사진 복사 또는 저장 버튼으로 인스타그램, 틱톡, 카카오톡, 네이버 블로그, X, 페이스북, 스레드에 손쉽게 올릴 수 있습니다.</p>
-            </div>
-            <div class="landing-sns-actions">
-                <button type="button" class="sns-chip-btn sns-chip-insta" onclick="openShowcaseDestination(true)" data-i18n="landing-sns-try-sample">✨ 샘플 사진으로 SNS 공유 체험</button>
-                <a class="sns-chip-btn sns-chip-tiktok" href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer" data-i18n="sns-tiktok">🎵 틱톡</a>
-                <a class="sns-chip-btn sns-chip-x" href="https://twitter.com/intent/tweet?text=%EB%B0%A9%EA%B5%AC%EC%84%9D%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89%20%ED%8F%AC%ED%86%A0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20-%20%EB%82%B4%20%EC%82%AC%EC%A7%84%20%ED%95%9C%20%EC%9E%A5%EC%9C%BC%EB%A1%9C%20%ED%8C%8C%EB%A6%AC%C2%B7%EC%8A%A4%EC%9C%84%EC%8A%A4%C2%B7%EB%89%B4%EC%9A%95%20%EC%9D%B8%EC%83%9D%EC%83%B7!&url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" data-i18n="sns-x">𝕏 X(트위터)</a>
-                <a class="sns-chip-btn sns-chip-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" data-i18n="sns-facebook">📘 페이스북</a>
-                <a class="sns-chip-btn sns-chip-threads" href="https://www.threads.net/intent/post?text=%EB%B0%A9%EA%B5%AC%EC%84%9D%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89%20%ED%8F%AC%ED%86%A0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%20https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" data-i18n="sns-threads">🧵 스레드</a>
-                <a class="sns-chip-btn sns-chip-naver" href="https://share.naver.com/web/shareView?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F&title=%ED%8F%AC%ED%86%A0%20%EB%93%9C%EB%A6%BC%20%ED%8A%B8%EB%9E%98%EB%B8%94%20-%20%EB%B0%A9%EA%B5%AC%EC%84%9D%20%EC%84%B8%EA%B3%84%EC%97%AC%ED%96%89%20%ED%8F%AC%ED%86%A0%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4" target="_blank" rel="noopener noreferrer" data-i18n="sns-naver">🟩 네이버 공유</a>
-                <button type="button" class="sns-chip-btn sns-chip-copy" onclick="recommendSiteToFriend()" data-i18n="btn-copy-invite">🔗 초대 링크 복사하기</button>
             </div>
         </div>
     </section>
@@ -787,9 +749,9 @@
         <div class="sns-platform-grid">
             <button type="button" class="sns-plat-btn sns-btn-save" onclick="captureComposition(false)" data-i18n="btn-save">💾 사진 저장</button>
             <button type="button" class="sns-plat-btn sns-btn-copyimg" onclick="copyCompositeImageToClipboard()" data-i18n="sns-copy-image">📋 사진 복사</button>
-            <button type="button" class="sns-plat-btn sns-btn-native" onclick="shareCompositePhoto()" data-i18n="sns-mobile-share">📱 모바일 공유</button>
-            <button type="button" class="sns-plat-btn sns-btn-insta" onclick="shareToSnsPlatform('instagram')" data-i18n="sns-instagram">📸 인스타그램</button>
-            <button type="button" class="sns-plat-btn sns-btn-tiktok" onclick="shareToSnsPlatform('tiktok')" data-i18n="sns-tiktok">🎵 틱톡</button>
+            <button type="button" class="sns-plat-btn sns-btn-native" onclick="shareCompositeNativeOnly()" data-i18n="sns-mobile-share">📱 모바일 공유</button>
+            <a id="modal-sns-insta" class="sns-plat-btn sns-btn-insta" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('instagram', this)" data-i18n="sns-instagram">📸 인스타그램</a>
+            <a id="modal-sns-tiktok" class="sns-plat-btn sns-btn-tiktok" href="https://www.tiktok.com/upload" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('tiktok', this)" data-i18n="sns-tiktok">🎵 틱톡</a>
             <button type="button" class="sns-plat-btn sns-btn-kakao" onclick="shareToSnsPlatform('kakao')" data-i18n="sns-kakao-blog">💬 카톡/블로그</button>
             <a id="modal-sns-x" class="sns-plat-btn sns-btn-x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('x', this)" data-i18n="sns-x">𝕏 X(트위터)</a>
             <a id="modal-sns-fb" class="sns-plat-btn sns-btn-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('facebook', this)" data-i18n="sns-facebook">📘 페이스북</a>
