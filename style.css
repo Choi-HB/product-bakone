@@ -560,15 +560,21 @@ footer {
     text-align: center;
 }
 
+@media(max-width: 768px) {
+    .studio-controls {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .adjust-controls {
+        order: -1;
+    }
+}
+
 @media(max-width: 600px) {
     .studio-container {
         padding: 15px;
         margin: 10px auto 30px auto;
         width: calc(100% - 10px);
-    }
-    .studio-controls {
-        grid-template-columns: 1fr;
-        gap: 15px;
     }
     .composition-area {
         min-height: 220px;
