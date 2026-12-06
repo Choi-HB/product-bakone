@@ -117,7 +117,7 @@
 
 <nav>
     <div class="nav-links">
-        <a href="index.html" data-i18n="nav-home">Home</a>
+        <a href="index.html" class="nav-active" data-i18n="nav-home">Home</a>
         <a href="#travel-planner" data-i18n="nav-planner">Travel Planner</a>
         <a href="#places" data-i18n="nav-destinations">Landmarks</a>
         <a href="#travel-guide" data-i18n="nav-guide">Travel Guides</a>
@@ -191,7 +191,7 @@
 <!-- Studio Section (Interactive utility canvas; ads excluded via google-anno-skip and adsbygoogle-noablate) -->
 <section id="studio-section" class="studio-overlay adsbygoogle-noablate" google-anno-skip="true" style="display:none;">
     <div class="studio-container">
-        <button class="btn-exit" onclick="closeStudio()" data-i18n="btn-exit">❌ Exit Studio</button>
+        <button type="button" class="btn-exit" onclick="closeStudio(event)" data-i18n="btn-exit">❌ Exit Studio</button>
         <h2 data-i18n="studio-title">📸 Virtual Photo Studio</h2>
         <p><span data-i18n="studio-selected">Selected Destination:</span> <strong id="selected-city-name"></strong></p>
         
@@ -221,7 +221,7 @@
                 <video id="webcam-video" autoplay playsinline style="display:none;"></video>
                 <button id="share-comp-btn" type="button" class="btn-share-sns" onclick="shareCompositePhoto()" style="display:none;" data-i18n="btn-save-share-unified">📤 완성 사진 &amp; 각종 SNS 공유</button>
                 <button type="button" class="btn-recommend-inner" onclick="recommendSiteToFriend()" data-i18n="btn-recommend-friend">💌 친구에게 사이트 추천</button>
-                <button class="btn-exit-inner" onclick="closeStudio()" data-i18n="btn-exit">❌ Exit Studio</button>
+                <button type="button" class="btn-exit-inner" onclick="closeStudio(event)" data-i18n="btn-exit">❌ Exit Studio</button>
             </div>
 
             <div id="adjust-controls" class="adjust-controls" style="display:none;">
@@ -721,17 +721,17 @@
 <!-- Info Modal (Interactive modal; ads excluded) -->
 <div id="modal" class="modal adsbygoogle-noablate" google-anno-skip="true">
     <div class="modal-content">
-        <span class="close" onclick="closeModal()">&times;</span>
+        <span class="close" onclick="closeModal(event)">&times;</span>
         <h2 id="modalTitle"></h2>
         <p id="modalDesc"></p>
-        <button class="btn-primary" onclick="closeModal()" data-i18n="btn-close">Close</button>
+        <button type="button" class="btn-primary" onclick="closeModal(event)" data-i18n="btn-close">Close</button>
     </div>
 </div>
 
 <!-- Result Preview & Multi-Platform SNS Share Modal -->
 <div id="sns-share-modal" class="modal adsbygoogle-noablate" google-anno-skip="true">
     <div class="modal-content sns-share-modal-content">
-        <span class="close" onclick="closeSnsShareModal()">&times;</span>
+        <span class="close" onclick="closeSnsShareModal(event)">&times;</span>
         <h2 data-i18n="sns-modal-title">📤 완성된 여행 사진 SNS 공유하기</h2>
         <p class="sns-modal-subtitle" data-i18n="sns-modal-subtitle">아래 합성 사진을 저장하거나 복사한 뒤 원하는 SNS 플랫폼에 바로 올려보세요.</p>
 
@@ -760,7 +760,7 @@
             <a id="modal-sns-reddit" class="sns-plat-btn sns-btn-reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Fproduct-bakone.pages.dev%2F" target="_blank" rel="noopener noreferrer" onclick="return prepareExternalSnsShare('reddit', this)" data-i18n="sns-reddit">🟠 레딧(Reddit)</a>
         </div>
 
-        <button type="button" class="btn-secondary" style="margin-top: 14px;" onclick="closeSnsShareModal()" data-i18n="btn-close">Close</button>
+        <button type="button" class="btn-secondary" style="margin-top: 14px;" onclick="closeSnsShareModal(event)" data-i18n="btn-close">Close</button>
     </div>
 </div>
 

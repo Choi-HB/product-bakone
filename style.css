@@ -77,11 +77,14 @@ nav a {
     font-weight: 500;
     font-size: 14px;
     white-space: nowrap;
+    touch-action: manipulation;
     transition: color 0.2s;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.nav-active {
     color: #2563eb;
+    font-weight: 700;
 }
 
 .nav-orange {
@@ -311,6 +314,22 @@ footer {
     color: white;
     text-decoration: none;
     margin: 0 10px;
+    touch-action: manipulation;
+}
+
+body.studio-modal-open {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body.closing-modal-guard nav,
+body.closing-modal-guard main,
+body.closing-modal-guard footer {
+    pointer-events: none !important;
 }
 
 @media(max-width: 768px) {
@@ -361,6 +380,7 @@ footer {
     z-index: 3000;
     overflow-y: auto;
     overflow-x: hidden;
+    overscroll-behavior: contain;
     padding: 20px 15px;
     display: none;
     flex-direction: column;
@@ -392,6 +412,7 @@ footer {
     color: white;
     cursor: pointer;
     font-weight: 600;
+    touch-action: manipulation;
     z-index: 4000;
 }
 
@@ -551,6 +572,7 @@ footer {
     font-weight: 600;
     width: 100%;
     margin-top: 10px;
+    touch-action: manipulation;
 }
 
 .studio-tip {
@@ -576,6 +598,11 @@ footer {
         margin: 10px auto 30px auto;
         width: calc(100% - 10px);
     }
+    .studio-container h2 {
+        padding-right: 115px;
+        font-size: 1.25rem;
+        margin-top: 2px;
+    }
     .composition-area {
         min-height: 220px;
         max-height: 45vh;
@@ -590,7 +617,12 @@ footer {
         border-radius: 10px;
     }
     .btn-exit {
-        display: none;
+        display: inline-flex;
+        align-items: center;
+        right: 14px;
+        top: 14px;
+        padding: 7px 11px;
+        font-size: 12.5px;
     }
 }
 

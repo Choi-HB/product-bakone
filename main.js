@@ -1548,8 +1548,70 @@ let currentStudioBgNatW = 1600;
 let currentStudioBgNatH = 1000;
 let currentStudioRatio = "auto";
 let showSiteUrlWatermark = true;
+let savedScrollBeforeStudio = 0;
+let isBodyLockedForStudio = false;
+let pushedStudioHistory = false;
+let ignoreNextStudioPopstate = false;
+let closingGuardTimer = null;
+
+function activateModalCloseGuard(ms = 450) {
+    document.body.classList.add("closing-modal-guard");
+    if (closingGuardTimer) clearTimeout(closingGuardTimer);
+    closingGuardTimer = setTimeout(() => {
+        document.body.classList.remove("closing-modal-guard");
+        closingGuardTimer = null;
+    }, ms);
+}
+
+function lockBodyScrollForStudio() {
+    if (isBodyLockedForStudio) return;
+    isBodyLockedForStudio = true;
+    document.body.classList.add("studio-modal-open");
+    document.body.style.top = `-${savedScrollBeforeStudio}px`;
+}
+
+function getSafeRestoreScrollY() {
+    let y = Number.isFinite(savedScrollBeforeStudio) ? Math.max(0, savedScrollBeforeStudio) : 0;
+    const footer = document.querySelector("footer");
+    if (footer) {
+        const footerLimit = Math.max(0, footer.offsetTop - window.innerHeight + 40);
+        if (y > footerLimit) {
+            y = 0;
+        }
+    }
+    return y;
+}
+
+function unlockBodyScrollForStudio() {
+    const restoreY = getSafeRestoreScrollY();
+    if (isBodyLockedForStudio) {
+        isBodyLockedForStudio = false;
+        document.body.classList.remove("studio-modal-open");
+        document.body.style.top = "";
+    }
+    document.body.style.overflow = "";
+    window.scrollTo({ top: restoreY, left: 0, behavior: "auto" });
+    requestAnimationFrame(() => {
+        window.scrollTo({ top: restoreY, left: 0, behavior: "auto" });
+    });
+}
+
+function pushStudioHistoryState() {
+    if (pushedStudioHistory) return;
+    try {
+        window.history.pushState(
+            { studioOpen: true },
+            "",
+            window.location.pathname + window.location.search + window.location.hash
+        );
+        pushedStudioHistory = true;
+    } catch (_) {}
+}
 
 function travelToDestination(id, imgSrc, autoSample = false) {
+    if (!isStudioOpen && !isBodyLockedForStudio) {
+        savedScrollBeforeStudio = window.scrollY || window.pageYOffset || 0;
+    }
     isStudioOpen = true;
     resetStudioUI();
     const p = places.find(x => x.id === id) || places[0];
@@ -1563,33 +1625,31 @@ function travelToDestination(id, imgSrc, autoSample = false) {
         sc.innerText = p.name[currentLang] || p.name.ko;
         sc.setAttribute("data-place-id", p.id);
     }
+    const openStudioOverlay = () => {
+        if (!isStudioOpen) return;
+        applyStudioAspectRatio();
+        ca.style.backgroundImage = `url('${resolvedSrc}')`;
+        lockBodyScrollForStudio();
+        pushStudioHistoryState();
+        s.style.display = "flex";
+        s.scrollTop = 0;
+        if (autoSample) {
+            loadSampleAiModel();
+        }
+    };
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = function() {
         if (!isStudioOpen) return;
         currentStudioBgNatW = img.naturalWidth || 1600;
         currentStudioBgNatH = img.naturalHeight || 1000;
-        applyStudioAspectRatio();
-        ca.style.backgroundImage = `url('${resolvedSrc}')`;
-        s.style.display = "flex";
-        s.scrollTop = 0;
-        document.body.style.overflow = "hidden";
-        if (autoSample) {
-            loadSampleAiModel();
-        }
+        openStudioOverlay();
     };
     img.onerror = function() {
         if (!isStudioOpen) return;
         currentStudioBgNatW = 1600;
         currentStudioBgNatH = 1000;
-        applyStudioAspectRatio();
-        ca.style.backgroundImage = `url('${resolvedSrc}')`;
-        s.style.display = "flex";
-        s.scrollTop = 0;
-        document.body.style.overflow = "hidden";
-        if (autoSample) {
-            loadSampleAiModel();
-        }
+        openStudioOverlay();
     };
     img.src = resolvedSrc;
 }
@@ -1614,7 +1674,7 @@ async function toggleWebcam() {
             b.innerText = i18n[currentLang]["btn-webcam-off"];
             c.style.display = 'inline-block';
         } catch (e) {
-            alert('Webcam access failed: ' + e.message);
+            showToast('Webcam access failed: ' + e.message);
         }
     }
 }
@@ -1635,13 +1695,22 @@ function takeSnapshot() {
     img.src = data;
 }
 
-function closeStudio() {
+function closeStudio(e, fromPopstate = false) {
+    if (e) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (typeof e.stopPropagation === "function") e.stopPropagation();
+    }
+    activateModalCloseGuard(450);
     isStudioOpen = false;
     const s = document.getElementById("studio-section");
     const o = document.getElementById("loading-overlay");
+    const snsModal = document.getElementById("sns-share-modal");
+    if (snsModal) snsModal.style.display = "none";
     if (s) s.style.display = "none";
     if (o) o.style.display = "none";
-    document.body.style.overflow = "auto";
+    unlockBodyScrollForStudio();
+    savedScrollBeforeStudio = 0;
+
     currentUserImg = null;
     cachedSegmentation = null;
     if (webcamStream) {
@@ -1649,6 +1718,21 @@ function closeStudio() {
         webcamStream = null;
     }
     resetStudioUI();
+
+    if (!fromPopstate && pushedStudioHistory) {
+        pushedStudioHistory = false;
+        if (window.history.state && window.history.state.studioOpen) {
+            ignoreNextStudioPopstate = true;
+            setTimeout(() => { ignoreNextStudioPopstate = false; }, 350);
+            try {
+                window.history.back();
+            } catch (_) {
+                ignoreNextStudioPopstate = false;
+            }
+        }
+    } else if (fromPopstate) {
+        pushedStudioHistory = false;
+    }
 }
 
 let currentFilter = 'normal';
@@ -1761,7 +1845,7 @@ function selectTheme(themeKey, btn) {
                 tag.innerText = `📍 ${p.name[currentLang]}`;
                 tag.onclick = () => {
                     const el = document.getElementById(`card-${p.id}`) || document.getElementById("places");
-                    if (el) el.scrollIntoView({ behavior: "smooth" });
+                    if (el) el.scrollIntoView({ behavior: "auto" });
                     travelToDestination(p.id, p.customImage || `https://picsum.photos/seed/${p.id}/1920/1080`);
                 };
                 tagsContainer.appendChild(tag);
@@ -3448,7 +3532,12 @@ async function openSnsShareModal(preRenderedCanvas = null) {
     }
 }
 
-function closeSnsShareModal() {
+function closeSnsShareModal(e) {
+    if (e) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (typeof e.stopPropagation === "function") e.stopPropagation();
+    }
+    activateModalCloseGuard(350);
     const modal = document.getElementById("sns-share-modal");
     if (modal) modal.style.display = "none";
 }
@@ -3734,15 +3823,26 @@ function launchTodayEvent() {
 }
 
 function openModal(title,desc){
+    if (!isStudioOpen && !isBodyLockedForStudio) {
+        savedScrollBeforeStudio = window.scrollY || window.pageYOffset || 0;
+        lockBodyScrollForStudio();
+    }
     document.getElementById("modalTitle").innerText=title;
     document.getElementById("modalDesc").innerText=desc;
     document.getElementById("modal").style.display="flex";
-    document.body.style.overflow = "hidden";
 }
 
-function closeModal(){
+function closeModal(e){
+    if (e) {
+        if (typeof e.preventDefault === "function") e.preventDefault();
+        if (typeof e.stopPropagation === "function") e.stopPropagation();
+    }
+    activateModalCloseGuard(350);
     document.getElementById("modal").style.display="none";
-    document.body.style.overflow = "auto";
+    if (!isStudioOpen) {
+        unlockBodyScrollForStudio();
+        savedScrollBeforeStudio = 0;
+    }
 }
 
 function filterRegion(reg, btn){
@@ -3761,9 +3861,23 @@ if(searchInput) {
 }
 
 window.onclick = (e) => {
-    if (e.target == document.getElementById("modal")) closeModal();
-    if (e.target == document.getElementById("sns-share-modal")) closeSnsShareModal();
+    if (e.target == document.getElementById("modal")) closeModal(e);
+    if (e.target == document.getElementById("sns-share-modal")) closeSnsShareModal(e);
 }
+
+window.addEventListener("popstate", () => {
+    if (ignoreNextStudioPopstate) {
+        ignoreNextStudioPopstate = false;
+        return;
+    }
+    const snsModal = document.getElementById("sns-share-modal");
+    if (snsModal && snsModal.style.display === "flex") {
+        closeSnsShareModal();
+    }
+    if (isStudioOpen) {
+        closeStudio(null, true);
+    }
+});
 
 try {
     initMouseEvents();
