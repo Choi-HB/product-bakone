@@ -2,6 +2,7 @@ const i18n = {
     ko: {
         "nav-home": "홈", "nav-planner": "여행 플래너", "nav-destinations": "세계 명소 도감", "nav-guide": "여행 가이드",
         "nav-about": "소개", "nav-contact": "문의", "nav-privacy": "개인정보보호", "nav-terms": "이용약관",
+        "mnav-home": "홈", "mnav-planner": "테마", "mnav-places": "명소", "mnav-guide": "가이드", "mnav-menu": "전체메뉴", "mnav-drawer-title": "전체 메뉴 및 언어",
         "header-title": "포토 드림 트래블", "header-subtitle": "가상 포토 스튜디오 - 클릭 한 번으로 세계 여행!",
         "planner-title": "🧭 스마트 여행 테마 디스커버리", "planner-subtitle": "선호하는 여행 스타일을 선택하여 맞춤형 세계 랜드마크와 사진 일정을 확인하세요.",
         "studio-title": "📸 가상 포토 스튜디오", "studio-selected": "선택된 여행지:", "studio-processing": "배경 제거 중... (AI)",
@@ -211,6 +212,7 @@ const i18n = {
     en: {
         "nav-home": "Home", "nav-planner": "Travel Planner", "nav-destinations": "Landmarks", "nav-guide": "Travel Guides",
         "nav-about": "About", "nav-contact": "Contact", "nav-privacy": "Privacy", "nav-terms": "Terms",
+        "mnav-home": "Home", "mnav-planner": "Themes", "mnav-places": "Places", "mnav-guide": "Guide", "mnav-menu": "Menu", "mnav-drawer-title": "All Menu & Language",
         "header-title": "Photo Dream Travel", "header-subtitle": "Virtual Photo Studio - Travel the World in a Click!",
         "planner-title": "🧭 Smart Travel Theme Discovery", "planner-subtitle": "Select your preferred travel style to discover curated world landmarks and photography itineraries.",
         "studio-title": "📸 Virtual Photo Studio", "studio-selected": "Selected Destination:", "studio-processing": "Removing Background... (AI)",
@@ -420,6 +422,7 @@ const i18n = {
     ja: {
         "nav-home": "ホーム", "nav-planner": "旅行プランナー", "nav-destinations": "名所図鑑", "nav-guide": "旅行ガイド",
         "nav-about": "紹介", "nav-contact": "お問い合わせ", "nav-privacy": "個人情報保護", "nav-terms": "利用規約",
+        "mnav-home": "ホーム", "mnav-planner": "テーマ", "mnav-places": "名所", "mnav-guide": "ガイド", "mnav-menu": "メニュー", "mnav-drawer-title": "メニュー＆言語",
         "header-title": "フォト・ドリーム・トラベル", "header-subtitle": "仮想フォトスタジオ - クリック一つで世界旅行！",
         "planner-title": "🧭 スマート旅行テーマディスカバリー", "planner-subtitle": "お好みの旅行スタイルを選択して、おすすめの世界のランドマークと写真日程をご確認ください。",
         "studio-title": "📸 仮想フォトスタジオ", "studio-selected": "選択された目的地:", "studio-processing": "背景を 削除中... (AI)",
@@ -629,6 +632,7 @@ const i18n = {
     zh: {
         "nav-home": "首页", "nav-planner": "旅游规划师", "nav-destinations": "世界名胜图鉴", "nav-guide": "旅游指南",
         "nav-about": "关于", "nav-contact": "联系我们", "nav-privacy": "隐私政策", "nav-terms": "使用条款",
+        "mnav-home": "首页", "mnav-planner": "主题", "mnav-places": "名胜", "mnav-guide": "指南", "mnav-menu": "菜单", "mnav-drawer-title": "全部菜单与语言",
         "header-title": "拍照梦想旅游", "header-subtitle": "虚拟摄影棚 - 点击一下即可环游世界！",
         "planner-title": "🧭 智能旅游主题探索", "planner-subtitle": "选择您偏好的旅行风格，发现精选的世界地标和摄影路线。",
         "studio-title": "📸 虚拟摄影棚", "studio-selected": "选定的目的地:", "studio-processing": "正在移除背景... (AI)",
@@ -1452,6 +1456,9 @@ function changeLanguage(lang) {
     langRadios.forEach(radio => {
         if (radio.value === lang) radio.checked = true;
     });
+    document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+    });
 
     if (currentThemeKey) {
         selectTheme(currentThemeKey);
@@ -1613,6 +1620,7 @@ function pushStudioHistoryState() {
 }
 
 function travelToDestination(id, imgSrc, autoSample = false) {
+    if (typeof closeMobileMenuDrawer === "function") closeMobileMenuDrawer();
     if (!isStudioOpen && !isBodyLockedForStudio) {
         savedScrollBeforeStudio = window.scrollY || window.pageYOffset || 0;
     }
@@ -3870,6 +3878,7 @@ window.onclick = (e) => {
 }
 
 window.addEventListener("popstate", () => {
+    if (typeof closeMobileMenuDrawer === "function") closeMobileMenuDrawer();
     if (ignoreNextStudioPopstate) {
         ignoreNextStudioPopstate = false;
         return;
@@ -3904,10 +3913,120 @@ function detectInitialLanguage() {
     return 'en';
 }
 
+function toggleMobileMenuDrawer(forceOpen) {
+    const drawer = document.getElementById("mobile-menu-drawer");
+    const backdrop = document.getElementById("mobile-menu-backdrop");
+    const toggleBtn = document.getElementById("mobile-nav-menu-btn");
+    if (!drawer || !backdrop) return;
+    const shouldOpen = typeof forceOpen === "boolean" ? forceOpen : !drawer.classList.contains("open");
+    drawer.classList.toggle("open", shouldOpen);
+    backdrop.classList.toggle("open", shouldOpen);
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+}
+
+function closeMobileMenuDrawer() {
+    toggleMobileMenuDrawer(false);
+}
+
+function initMobileBottomNav() {
+    if (typeof document === "undefined" || !document.body) return;
+    if (document.getElementById("mobile-bottom-nav")) return;
+
+    const path = (window.location.pathname || "").toLowerCase();
+    const file = path.split("/").pop() || "index.html";
+    const isIndex = file === "" || file === "index.html";
+    const prefix = isIndex ? "" : "index.html";
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "mobile-menu-backdrop";
+    backdrop.className = "mobile-menu-backdrop";
+    backdrop.onclick = () => closeMobileMenuDrawer();
+
+    const drawer = document.createElement("div");
+    drawer.id = "mobile-menu-drawer";
+    drawer.className = "mobile-menu-drawer";
+    drawer.setAttribute("role", "dialog");
+    drawer.setAttribute("aria-label", "Mobile Menu");
+    drawer.innerHTML = `
+        <div class="mobile-drawer-head">
+            <strong data-i18n="mnav-drawer-title">전체 메뉴 및 언어</strong>
+            <button type="button" class="mobile-drawer-close" onclick="closeMobileMenuDrawer()" data-i18n="btn-close">닫기</button>
+        </div>
+        <div class="mobile-drawer-grid">
+            <a href="index.html" class="mobile-drawer-link${isIndex ? " active" : ""}" data-i18n="nav-home">홈</a>
+            <a href="${prefix}#travel-planner" class="mobile-drawer-link" data-i18n="nav-planner">여행 플래너</a>
+            <a href="${prefix}#places" class="mobile-drawer-link" data-i18n="nav-destinations">세계 명소 도감</a>
+            <a href="${prefix}#travel-guide" class="mobile-drawer-link" data-i18n="nav-guide">여행 가이드</a>
+            <a href="about.html" class="mobile-drawer-link${file === "about.html" ? " active" : ""}" data-i18n="nav-about">소개</a>
+            <a href="contact.html" class="mobile-drawer-link${file === "contact.html" ? " active" : ""}" data-i18n="nav-contact">문의</a>
+            <a href="privacy.html" class="mobile-drawer-link${file === "privacy.html" ? " active" : ""}" data-i18n="nav-privacy">개인정보보호</a>
+            <a href="terms.html" class="mobile-drawer-link${file === "terms.html" ? " active" : ""}" data-i18n="nav-terms">이용약관</a>
+        </div>
+        <div class="mobile-drawer-lang">
+            <button type="button" class="mobile-lang-btn" data-lang="ko" onclick="changeLanguage('ko'); closeMobileMenuDrawer();">KO</button>
+            <button type="button" class="mobile-lang-btn" data-lang="en" onclick="changeLanguage('en'); closeMobileMenuDrawer();">EN</button>
+            <button type="button" class="mobile-lang-btn" data-lang="ja" onclick="changeLanguage('ja'); closeMobileMenuDrawer();">JP</button>
+            <button type="button" class="mobile-lang-btn" data-lang="zh" onclick="changeLanguage('zh'); closeMobileMenuDrawer();">CN</button>
+        </div>
+    `;
+    drawer.querySelectorAll(".mobile-drawer-link").forEach(a => {
+        a.addEventListener("click", () => closeMobileMenuDrawer());
+    });
+
+    const navBar = document.createElement("div");
+    navBar.id = "mobile-bottom-nav";
+    navBar.className = "mobile-bottom-nav";
+    navBar.setAttribute("role", "navigation");
+    navBar.setAttribute("aria-label", "Mobile Bottom Navigation");
+    navBar.innerHTML = `
+        <a href="index.html" class="mobile-nav-item${isIndex ? " active" : ""}" data-mnav="home">
+            <span class="mnav-icon" aria-hidden="true">🏠</span>
+            <span class="mnav-label" data-i18n="mnav-home">홈</span>
+        </a>
+        <a href="${prefix}#travel-planner" class="mobile-nav-item" data-mnav="planner">
+            <span class="mnav-icon" aria-hidden="true">🧭</span>
+            <span class="mnav-label" data-i18n="mnav-planner">테마</span>
+        </a>
+        <a href="${prefix}#places" class="mobile-nav-item" data-mnav="places">
+            <span class="mnav-icon" aria-hidden="true">🌍</span>
+            <span class="mnav-label" data-i18n="mnav-places">명소</span>
+        </a>
+        <a href="${prefix}#travel-guide" class="mobile-nav-item" data-mnav="guide">
+            <span class="mnav-icon" aria-hidden="true">📖</span>
+            <span class="mnav-label" data-i18n="mnav-guide">가이드</span>
+        </a>
+        <button type="button" id="mobile-nav-menu-btn" class="mobile-nav-item${!isIndex ? " active" : ""}" data-mnav="menu" aria-expanded="false" onclick="toggleMobileMenuDrawer()">
+            <span class="mnav-icon" aria-hidden="true">☰</span>
+            <span class="mnav-label" data-i18n="mnav-menu">전체메뉴</span>
+        </button>
+    `;
+
+    navBar.querySelectorAll("a.mobile-nav-item").forEach(link => {
+        link.addEventListener("click", (e) => {
+            closeMobileMenuDrawer();
+            const key = link.getAttribute("data-mnav");
+            navBar.querySelectorAll(".mobile-nav-item").forEach(el => el.classList.remove("active"));
+            link.classList.add("active");
+            if (isIndex && key === "home") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        });
+    });
+
+    document.body.appendChild(backdrop);
+    document.body.appendChild(drawer);
+    document.body.appendChild(navBar);
+}
+
+initMobileBottomNav();
+
 const savedLang = detectInitialLanguage();
 changeLanguage(savedLang);
 
 // Expose functions globally on window
+window.toggleMobileMenuDrawer = toggleMobileMenuDrawer;
+window.closeMobileMenuDrawer = closeMobileMenuDrawer;
 window.changeLanguage = changeLanguage;
 window.filterRegion = filterRegion;
 window.travelToDestination = travelToDestination;
