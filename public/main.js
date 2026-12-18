@@ -1,6 +1,6 @@
 const i18n = {
     ko: {
-        "nav-home": "홈", "nav-planner": "여행 플래너", "nav-destinations": "세계 명소 도감", "nav-guide": "여행 가이드",
+        "nav-home": "홈", "nav-planner": "여행 플래너", "nav-landmark-guides": "명소 가이드", "nav-destinations": "세계 명소 도감", "nav-guide": "여행 가이드",
         "nav-about": "소개", "nav-contact": "문의", "nav-privacy": "개인정보보호", "nav-terms": "이용약관",
         "mnav-home": "홈", "mnav-planner": "테마", "mnav-places": "명소", "mnav-guide": "가이드", "mnav-menu": "전체메뉴", "mnav-drawer-title": "전체 메뉴 및 언어",
         "header-title": "포토 드림 트래블", "header-subtitle": "가상 포토 스튜디오 - 클릭 한 번으로 세계 여행!",
@@ -9,7 +9,7 @@ const i18n = {
         "studio-tip": "* 남은 배경이나 어색한 경계는 '🧽 지우개 붓'과 '✨ 정밀도'로 다듬어 보세요! 살짝 합성 티가 나도 유쾌한 방구석 여행 재미가 살아납니다.",
         "ctrl-size": "📏 크기:", "ctrl-horiz": "↔️ 좌우:", "ctrl-vert": "↕️ 상하:", "ctrl-precision": "✨ 정밀도:",
         "btn-reset-pos": "위치 초기화", "btn-reset": "사진 삭제", "btn-upload": "👤 내 사진 업로드", "btn-save": "💾 사진 저장", "btn-exit": "❌ 스튜디오 종료",
-        "btn-close": "닫기", "btn-travel": "여행(사진)", "btn-details": "상세 정보",
+        "btn-close": "닫기", "btn-travel": "여행(사진)", "btn-details": "상세 정보", "btn-guide": "명소 사진 가이드 →",
         "btn-webcam-on": "📷 웹캠 사용", "btn-webcam-off": "🛑 웹캠 중지", "btn-capture": "📸 찰칵",
         "search-placeholder": "도시 또는 목적지 검색...",
         "filter-all": "전체", "filter-asia": "아시아", "filter-europe": "유럽", "filter-america": "아메리카", "filter-other": "기타",
@@ -22,7 +22,7 @@ const i18n = {
         "seo-title-1": "AI 기반 가상 여행으로 세상을 경험하세요",
         "seo-desc-1": "포토 드림 트래블에 오신 것을 환영합니다! 집을 떠나지 않고도 세상을 경험할 수 있는 최고의 여행지입니다. 혁신적인 AI 기반 가상 포토 스튜디오를 통해 여러분의 모습을 50개 이상의 숨막히는 전 세계 랜드마크와 매끄럽게 합성할 수 있습니다. 파리의 에펠탑 앞에 서거나, 로마의 유서 깊은 거리를 탐험하거나, 아이슬란드의 오로라를 목격하는 꿈을 꾸신다면, 우리의 첨단 배경 제거 기술을 통해 단 몇 번의 클릭만으로 그 꿈을 이룰 수 있습니다.",
         "seo-title-2": "AI 배경 제거 기술의 원리",
-        "seo-desc-2": "우리는 웹 브라우저에서 직접 최첨단 기계 학습 모델을 활용합니다. TensorFlow.js와 BodyPix 모델을 사용하여 인물을 정확하게 감지하고 높은 정밀도로 배경을 매끄럽게 추출합니다. 외부 서버에 이미지를 업로드하지 않고 모든 처리 과정이 기기 내에서 안전하게 이루어지므로 개인 정보가 완벽하게 보호됩니다. 그 결과 크기 조정과 즉시 저장이 가능한 깔끔하고 사실적인 합성 사진이 완성됩니다.",
+        "seo-desc-2": "포토 드림 트래블은 웹 브라우저에서 직접 실행되는 인물 분리 모델을 활용합니다. MediaPipe와 TensorFlow.js 기반 AI가 얼굴과 상체 윤곽을 감지해 배경을 매끄럽게 제거합니다. 사진은 외부 서버로 업로드되거나 저장되지 않고 내 기기 안에서만 처리되므로 개인정보가 안전하게 보호됩니다. 크기와 위치를 조절하고 필터를 입힌 뒤 바로 저장할 수 있습니다.",
         "seo-title-3": "가상 여행의 이점",
         "seo-desc-3": "가상 여행은 단순한 사진 편집 도구 그 이상입니다. 이는 글로벌 교육, 문화적 이해, 그리고 정신적 웰빙을 위한 관문입니다. 각 여행지에 대한 자세한 정보를 탐색함으로써 역사적 의미와 문화 유산에 대해 배울 수 있습니다. 또한 향후 실제 휴가를 위한 훌륭한 계획 도구이자, 물리적 또는 재정적 제약에 관계없이 여행에 대한 갈증을 해소할 수 있는 스트레스 없는 완벽한 방법입니다.",
         "seo-title-4": "완벽한 가상 사진을 위한 팁",
@@ -210,7 +210,7 @@ const i18n = {
         "toast-brush-restore-hint": "복원 붓 모드입니다. 지워진 머리카락이나 손 부분을 문질러 복원하세요!"
     },
     en: {
-        "nav-home": "Home", "nav-planner": "Travel Planner", "nav-destinations": "Landmarks", "nav-guide": "Travel Guides",
+        "nav-home": "Home", "nav-planner": "Travel Planner", "nav-landmark-guides": "Landmark Guides", "nav-destinations": "Landmarks", "nav-guide": "Travel Guides",
         "nav-about": "About", "nav-contact": "Contact", "nav-privacy": "Privacy", "nav-terms": "Terms",
         "mnav-home": "Home", "mnav-planner": "Themes", "mnav-places": "Places", "mnav-guide": "Guide", "mnav-menu": "Menu", "mnav-drawer-title": "All Menu & Language",
         "header-title": "Photo Dream Travel", "header-subtitle": "Virtual Photo Studio - Travel the World in a Click!",
@@ -219,7 +219,7 @@ const i18n = {
         "studio-tip": "* Clean up any tricky spots with '🧽 Eraser Brush' & '✨ Precision'! Even a playful cutout vibe adds to the fun of an instant travel snapshot.",
         "ctrl-size": "📏 Size:", "ctrl-horiz": "↔️ Horiz:", "ctrl-vert": "↕️ Vert:", "ctrl-precision": "✨ Precision:",
         "btn-reset-pos": "Reset Pos", "btn-reset": "Clear Photo", "btn-upload": "👤 Upload My Photo", "btn-save": "💾 Save Photo", "btn-exit": "❌ Exit Studio",
-        "btn-close": "Close", "btn-travel": "Travel Here", "btn-details": "Details",
+        "btn-close": "Close", "btn-travel": "Travel Here", "btn-details": "Details", "btn-guide": "Landmark Photo Guide →",
         "btn-webcam-on": "📷 Use Webcam", "btn-webcam-off": "🛑 Stop Webcam", "btn-capture": "📸 Capture",
         "search-placeholder": "Search destination...",
         "filter-all": "All", "filter-asia": "Asia", "filter-europe": "Europe", "filter-america": "America", "filter-other": "Other",
@@ -232,7 +232,7 @@ const i18n = {
         "seo-title-1": "Experience the World with AI-Powered Virtual Travel",
         "seo-desc-1": "Welcome to Photo Dream Travel, your ultimate destination for experiencing the world without leaving your home. Our innovative AI-powered virtual photo studio allows you to seamlessly integrate your portraits into over 50 breathtaking global landmarks. Whether you dream of standing before the Eiffel Tower in Paris, exploring the historic streets of Rome, or witnessing the Northern Lights in Iceland, our advanced background removal technology makes it possible in just a few clicks.",
         "seo-title-2": "How Our AI Background Removal Works",
-        "seo-desc-2": "We utilize state-of-the-art machine learning models directly in your browser. Using TensorFlow.js and the BodyPix model, our platform accurately detects human figures and smoothly extracts the background with high precision. This ensures that your privacy is completely protected—no images are uploaded to external servers for processing; everything happens securely on your own device. The result is a clean, realistic composite photo that you can adjust, scale, and save instantly.",
+        "seo-desc-2": "We use machine learning models that run directly in your browser. MediaPipe and TensorFlow.js-based segmentation detects the person's outline and smoothly separates the background. Your photos are never uploaded to external servers; everything happens locally on your device. The result is a clean composite photo that you can adjust, scale, filter, and save instantly.",
         "seo-title-3": "Benefits of Virtual Travel",
         "seo-desc-3": "Virtual travel is more than just a fun photo editing tool; it is a gateway to global education, cultural appreciation, and mental well-being. By exploring detailed information about each destination, users can learn about historical significance and cultural heritage. It serves as an excellent planning tool for future real-world vacations and provides a stress-free, accessible way to satisfy your wanderlust, regardless of physical or financial constraints.",
         "seo-title-4": "Tips for the Perfect Virtual Photo",
@@ -420,7 +420,7 @@ const i18n = {
         "toast-brush-restore-hint": "Restore Brush active — paint over missing hair or hands to bring them back!"
     },
     ja: {
-        "nav-home": "ホーム", "nav-planner": "旅行プランナー", "nav-destinations": "名所図鑑", "nav-guide": "旅行ガイド",
+        "nav-home": "ホーム", "nav-planner": "旅行プランナー", "nav-landmark-guides": "名所ガイド", "nav-destinations": "名所図鑑", "nav-guide": "旅行ガイド",
         "nav-about": "紹介", "nav-contact": "お問い合わせ", "nav-privacy": "個人情報保護", "nav-terms": "利用規約",
         "mnav-home": "ホーム", "mnav-planner": "テーマ", "mnav-places": "名所", "mnav-guide": "ガイド", "mnav-menu": "メニュー", "mnav-drawer-title": "メニュー＆言語",
         "header-title": "フォト・ドリーム・トラベル", "header-subtitle": "仮想フォトスタジオ - クリック一つで世界旅行！",
@@ -429,7 +429,7 @@ const i18n = {
         "studio-tip": "* 気になる背景は「🧽 消しゴム」や「✨ 精度」でさっと調整できます！少し合成感があってもおうち旅行ならではの楽しさが魅力です。",
         "ctrl-size": "📏 サイズ:", "ctrl-horiz": "↔️ 左右:", "ctrl-vert": "↕️ 上下:", "ctrl-precision": "✨ 精度:",
         "btn-reset-pos": "位置リセット", "btn-reset": "写真クリア", "btn-upload": "👤 写真をアップロード", "btn-save": "💾 写真を保存", "btn-exit": "❌ スタジオ終了",
-        "btn-close": "閉じる", "btn-travel": "ここへ旅行 (写真)", "btn-details": "詳細情報",
+        "btn-close": "閉じる", "btn-travel": "ここへ旅行 (写真)", "btn-details": "詳細情報", "btn-guide": "名所フォトガイド →",
         "btn-webcam-on": "📷 ウェブカメラ使用", "btn-webcam-off": "🛑 ウェブカメラ停止", "btn-capture": "📸 キャプチャ",
         "search-placeholder": "都市または目的地を検索...",
         "filter-all": "すべて", "filter-asia": "アジア", "filter-europe": "ヨーロッパ", "filter-america": "アメリカ", "filter-other": "その他",
@@ -442,7 +442,7 @@ const i18n = {
         "seo-title-1": "AIを活用したバーチャルトラベルで世界を体験",
         "seo-desc-1": "フォト・ドリーム・トラベルへようこそ！自宅にいながら世界を体験できる最高の目的地です。革新的なAIバーチャルフォトスタジオを使えば、50以上の息を呑むような世界のランドマークにあなたのポートレートをシームレスに合成できます。パリのエッフェル塔の前に立ったり、ローマの歴史的な街並みを探索したり、アイスランドのオーロラを見たりと、高度な背景除去技術によってわずか数クリックで夢が叶います。",
         "seo-title-2": "AI背景除去技術の仕組み",
-        "seo-desc-2": "最先端の機械学習モデルをブラウザ上で直接活用しています。TensorFlow.jsとBodyPixモデルを使用して人物を正確に検出し、高い精度で背景をスムーズに抽出します。画像が外部サーバーにアップロードされることはなく、すべてデバイス上で安全に処理されるため、プライバシーは完全に保護されます。その結果、サイズ調整や即時保存が可能な、きれいでリアルな合成写真が完成します。",
+        "seo-desc-2": "最先端の機械学習モデルをブラウザ上で直接活用しています。MediaPipeとTensorFlow.jsベースのモデルで人物の輪郭を検出し、背景をスムーズに抽出します。画像が外部サーバーにアップロードされることはなく、すべてデバイス上で安全に処理されるため、プライバシーは完全に保護されます。その結果、サイズ調整や即時保存が可能な、きれいでリアルな合成写真が完成します。",
         "seo-title-3": "バーチャルトラベルのメリット",
         "seo-desc-3": "バーチャルトラベルは、単なる楽しい写真編集ツール以上のものです。グローバルな教育、文化への理解、そして精神的な健康への入り口でもあります。各目的地の詳細情報を探索することで、歴史的意義や文化遺産について学ぶことができます。将来の実際の休暇のための素晴らしい計画ツールとして機能し、物理的または経済的な制약に関係なく、旅行への欲求を満たすストレスフリーでアクセスしやすい方法を提供します。",
         "seo-title-4": "完璧なバーチャル写真のためのヒント",
@@ -630,7 +630,7 @@ const i18n = {
         "toast-brush-restore-hint": "復元ブラシモードです。消えた髪や手などをなぞって戻せます！"
     },
     zh: {
-        "nav-home": "首页", "nav-planner": "旅游规划师", "nav-destinations": "世界名胜图鉴", "nav-guide": "旅游指南",
+        "nav-home": "首页", "nav-planner": "旅游规划师", "nav-landmark-guides": "景点指南", "nav-destinations": "世界名胜图鉴", "nav-guide": "旅游指南",
         "nav-about": "关于", "nav-contact": "联系我们", "nav-privacy": "隐私政策", "nav-terms": "使用条款",
         "mnav-home": "首页", "mnav-planner": "主题", "mnav-places": "名胜", "mnav-guide": "指南", "mnav-menu": "菜单", "mnav-drawer-title": "全部菜单与语言",
         "header-title": "拍照梦想旅游", "header-subtitle": "虚拟摄影棚 - 点击一下即可环游世界！",
@@ -639,7 +639,7 @@ const i18n = {
         "studio-tip": "* 多余背景可用「🧽 橡皮擦画笔」和「✨ 精度」轻松修整！带点趣味合成感也是宅家环游世界独有的快乐。",
         "ctrl-size": "📏 大小:", "ctrl-horiz": "↔️ 左右:", "ctrl-vert": "↕️ 上下:", "ctrl-precision": "✨ 精度:",
         "btn-reset-pos": "重置位置", "btn-reset": "清除照片", "btn-upload": "👤 上传我的照片", "btn-save": "💾 保存照片", "btn-exit": "❌ 退出摄影棚",
-        "btn-close": "关闭", "btn-travel": "去这里旅行 (照片)", "btn-details": "详细信息",
+        "btn-close": "关闭", "btn-travel": "去这里旅行 (照片)", "btn-details": "详细信息", "btn-guide": "景点拍照指南 →",
         "btn-webcam-on": "📷 使用摄像头", "btn-webcam-off": "🛑 停止摄像头", "btn-capture": "📸 拍照",
         "search-placeholder": "搜索城市 or 目的地...",
         "filter-all": "全部", "filter-asia": "亚洲", "filter-europe": "欧洲", "filter-america": "美洲", "filter-other": "其他",
@@ -652,7 +652,7 @@ const i18n = {
         "seo-title-1": "体验由人工智能驱动的虚拟旅行",
         "seo-desc-1": "欢迎来到“拍照片梦想旅行”，这是您足不出户体验世界的终极目的地。我们创新的AI虚拟摄影棚允许您将人像无缝融入全球50多个令人叹为观止的地标建筑中。无论您是梦想站在巴黎埃菲尔铁塔前，探索罗马的历史街道，还是见证冰岛的北极光，我们先进的背景移除技术都能只需点击几下即可实现。",
         "seo-title-2": "AI背景移除技术如何工作",
-        "seo-desc-2": "我们直接在您的浏览器中利用最先进的机器学习模型。使用TensorFlow.js和BodyPix模型，我们的平台可以准确检测人物轮廓，并以高精度平滑地提取背景。这确保了您的隐私得到完全保护——没有图像会被上传到外部服务器进行处理；一切都在您自己的设备上安全地进行。结果是一张干净、逼真的合成照片，您可以立即调整、缩放并保存。",
+        "seo-desc-2": "我们直接在您的浏览器中利用最先进的机器学习模型。使用基于MediaPipe和TensorFlow.js的模型，我们的平台可以准确检测人物轮廓，并平滑地提取背景。这确保了您的隐私得到完全保护——没有图像会被上传到外部服务器进行处理；一切都在您自己的设备上安全地进行。结果是一张干净、逼真的合成照片，您可以立即调整、缩放并保存。",
         "seo-title-3": "虚拟旅行的好处",
         "seo-desc-3": "虚拟旅行不仅仅是一个有趣的照片编辑工具；它是通往全球教育、文化欣赏和心理健康的门户。通过探索每个目的地的详细信息，用户可以了解历史意义和文化遗产。它是未来现实度假的绝佳规划工具，并提供了一种无压力、可访问的方式来满足您的漫游欲望，无论身体或财务状况如何。",
         "seo-title-4": "完美虚拟照片的提示",
@@ -1311,6 +1311,16 @@ extraPlaces.forEach(p => {
 });
 
 const container = document.getElementById("places");
+const landmarkGuidePages = {
+    p1: "destinations/paris-eiffel-tower.html",
+    p2: "destinations/london-big-ben.html",
+    p3: "destinations/rome-colosseum.html",
+    p4: "destinations/seoul-gyeongbokgung.html",
+    p5: "destinations/tokyo-shibuya.html",
+    p6: "destinations/new-york-times-square.html",
+    p19: "destinations/swiss-alps.html",
+    p43: "destinations/kyoto.html"
+};
 let net = null;
 let mcSegmenter = null;
 let mcInitPromise = null;
@@ -1548,7 +1558,16 @@ function render(data){
         b2.style.background = "#6b7280";
         b2.onclick=()=>openModal(p.name[currentLang], p.desc[currentLang]);
         f.appendChild(b1); f.appendChild(b2);
-        cnt.appendChild(t); cnt.appendChild(descP); cnt.appendChild(f);
+        cnt.appendChild(t); cnt.appendChild(descP);
+        const guideHref = landmarkGuidePages[p.id];
+        if (guideHref) {
+            const guideLink = document.createElement("a");
+            guideLink.className = "card-guide-link";
+            guideLink.href = guideHref;
+            guideLink.innerText = i18n[currentLang]?.["btn-guide"] || "명소 사진 가이드 →";
+            cnt.appendChild(guideLink);
+        }
+        cnt.appendChild(f);
         card.appendChild(img); card.appendChild(cp); card.appendChild(cnt);
         container.appendChild(card);
     });
@@ -3955,6 +3974,7 @@ function initMobileBottomNav() {
         <div class="mobile-drawer-grid">
             <a href="index.html" class="mobile-drawer-link${isIndex ? " active" : ""}" data-i18n="nav-home">홈</a>
             <a href="${prefix}#travel-planner" class="mobile-drawer-link" data-i18n="nav-planner">여행 플래너</a>
+            <a href="${prefix}#landmark-guides" class="mobile-drawer-link" data-i18n="nav-landmark-guides">명소 가이드</a>
             <a href="${prefix}#places" class="mobile-drawer-link" data-i18n="nav-destinations">세계 명소 도감</a>
             <a href="${prefix}#travel-guide" class="mobile-drawer-link" data-i18n="nav-guide">여행 가이드</a>
             <a href="about.html" class="mobile-drawer-link${file === "about.html" ? " active" : ""}" data-i18n="nav-about">소개</a>
